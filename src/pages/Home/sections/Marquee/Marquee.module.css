@@ -1,0 +1,41 @@
+.wrap {
+    overflow-x: clip;
+    padding: 24px 0;
+}
+
+.band {
+    background: var(--teal);
+    color: white;
+    padding: 22px 0;
+    margin: 0 -20px;
+    transform: rotate(-1.5deg);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    padding-right: 0; /* the global .track adds 40px here; the groups carry their own, or the -50% loop jumps */
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.group {
+    list-style: none;
+    margin: 0;
+    padding: 0 40px 0 0;
+    display: flex;
+    gap: 40px;
+}
+
+.sep {
+  color: #FFB3AD;
+}
+
+@media (max-width: 768px) {
+  .band  { padding: 16px 0; }
+  .track { font-size: 18px; }
+  .group { gap: 28px; padding-right: 28px; }
+}
