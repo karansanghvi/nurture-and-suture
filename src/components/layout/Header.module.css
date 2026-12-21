@@ -1,0 +1,246 @@
+/* Outer band: sticks to the top; the padding is the gap above and around the pill. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 22px 24px 0;
+}
+
+/* The pill itself. */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 10px 10px 10px 18px;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow .3s var(--ease-out);
+}
+
+/* After ~10px of scroll the pill lifts slightly off the page. */
+.scrolled {
+  box-shadow: 0 18px 40px -18px rgba(17, 96, 105, .45);
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.logo {
+  width: auto;
+  height: 44px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+/* ---------- Desktop nav ---------- */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.link {
+  display: block;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+
+.link:hover {
+  background: var(--teal-tint);
+  color: var(--teal);
+}
+
+.active {
+  background: var(--teal-tint);
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--teal);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+
+.cta:hover {
+  background: var(--teal-dark);
+  color: #fff;
+}
+
+/* ---------- Hamburger (hidden on desktop) ---------- */
+.menuButton {
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--teal-tint);
+  color: var(--teal);
+}
+
+.bars {
+  display: grid;
+  gap: 5px;
+  width: 20px;
+}
+
+.bars > span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .25s var(--ease-out), opacity .2s;
+}
+
+/* Open: top and bottom bars cross into an ×, the middle fades. 7px = bar height + gap. */
+.menuOpen .bars > span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menuOpen .bars > span:nth-child(2) { opacity: 0; }
+.menuOpen .bars > span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Mobile panel ---------- */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 24px;
+  right: 24px;
+  margin-top: 10px;
+  /* Never taller than the screen; scrolls inside if needed. */
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lift);
+  animation: .25s var(--ease-out);
+  animation-name: global(drop);
+}
+
+/* The class's display would override [hidden], so restate it. */
+.panel[hidden] {
+  display: none;
+}
+
+.panelLinks {
+  display: grid;
+  gap: 4px;
+}
+
+.panelLinks .link {
+  padding: 14px 18px;
+  font-size: 17px;
+}
+
+.panelCta {
+  justify-content: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ---------- Responsive ---------- */
+
+/* 1025–1200px: tighten the links so brand + nav + CTA still fit on one line. */
+@media (max-width: 1200px) {
+  .bar {
+    gap: 10px;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+
+  .cta {
+    padding-inline: 18px;
+  }
+
+  .link {
+    padding: 10px 11px;
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: grid;
+  }
+
+  /* Push the CTA + hamburger to the right as a group. */
+  .cta {
+    margin-left: auto;
+  }
+
+  .panelCta {
+    display: none; /* the CTA is still visible in the bar at this width */
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 16px 0;
+  }
+
+  .panel {
+    left: 16px;
+    right: 16px;
+  }
+
+  .bar > .cta {
+    display: none; /* moves into the panel */
+  }
+
+  .panelCta {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .name {
+    font-size: 17px;
+  }
+
+  .logo {
+    height: 38px;
+  }
+}

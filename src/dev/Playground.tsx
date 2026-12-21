@@ -1,6 +1,8 @@
 // TEMPORARY test page for Steps 3–7. Deleted in Step 8 when real routes replace it.
 import { useState } from 'react'
 import Background, { type BackgroundVariant } from '../components/layout/Background'
+import Footer from '../components/layout/Footer'
+import Header from '../components/layout/Header'
 import ScrollProgress from '../components/layout/ScrollProgress'
 import Reveal from '../components/ui/Reveal'
 import s from './Playground.module.css'
@@ -15,6 +17,7 @@ export default function Playground() {
     <div className={s.page}>
     <ScrollProgress />
     <Background variant={variant} />
+    <Header />
     <main className="container">
       <h1 className={`h ${s.title}`}>Animation playground</h1>
 
@@ -174,6 +177,7 @@ export default function Playground() {
         </Reveal>
       ))}
     </main>
+    <Footer />
     </div>
   )
 }
