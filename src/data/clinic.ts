@@ -5,8 +5,8 @@ export const CLINIC = {
   subtitle: 'Surgical & Paediatric Clinic',
   tagline: '…where care comes first',
   phone: {
-    display: '+91 22 2620 4142',
-    href: 'tel:+912226204142',
+    display: '+022 2620 4142',
+    href: 'tel:+02226204142',
   },
   hours: 'Mon – Sat, 10:30 am – 1:30 pm',
   certification: 'ISO 9001:2015 Certified Clinic',

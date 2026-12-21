@@ -41,7 +41,8 @@
 }
 
 /* Moving dashed "suture" line. The dash pattern (8 + 6 = 14) divides 28 evenly,
-   so the loop is seamless. Override stroke-dasharray with any pattern summing to 14 or 28. */
+   so the loop is seamless. To change the pattern, override stroke-dasharray in CSS (any
+   pattern summing to 14 or 28). A strokeDasharray attribute on the element will NOT win. */
 @keyframes march {
   to { stroke-dashoffset: -28; }
 }
@@ -292,4 +293,22 @@ button:focus-visible > .arr {
 @keyframes pop {
   from { opacity: 0; transform: translateY(10px) scale(.92); }
   to { opacity: 1; transform: none; }
+}
+
+/* ---------- Hero parallax (scroll-driven) ---------- */
+@keyframes para {
+  to { transform: translateY(90px) scale(0.92); }
+}
+
+/* Only where scroll-driven animations exist, and only on wide screens
+   (when the hero stacks on mobile, the illustration is below the fold
+   and would already be half-shrunk by the time you reach it) */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1024px) {
+    .para {
+      animation: para linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 900px;
+    }
+  }
 }

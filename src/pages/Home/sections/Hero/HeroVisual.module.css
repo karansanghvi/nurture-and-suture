@@ -1,0 +1,101 @@
+/* The square everything is stacked inside */
+.stage {
+  position: relative;
+  width: 540px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+/* Full-size layer (the dashed ring) */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ripple rings: same size as the disc, animated outward by .rip / .rip2 */
+.ripple {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 2px solid;
+  pointer-events: none;
+}
+.rippleAqua  { border-color: var(--aqua); }
+.rippleCoral { border-color: var(--coral); }
+
+/* Mint disc */
+.disc {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: var(--blob-mint);
+}
+
+/* Doctors image */
+.doctors {
+  position: absolute;
+  left: 10%;
+  top: 13%;
+  width: 80%;
+  height: auto;
+  filter: drop-shadow(0 30px 40px rgba(17, 96, 105, 0.25));
+}
+
+/* ---------- Orbit ---------- */
+.orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.badge {
+  --badge: 64px;
+  position: absolute;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 30px -14px rgba(17, 96, 105, 0.5);
+}
+
+/* Sit each badge on the edge of the square, centred on its side */
+.top    { top: 0;    left: 50%; margin-left: calc(var(--badge) / -2); }
+.bottom { bottom: 0; left: 50%; margin-left: calc(var(--badge) / -2); }
+.left   { left: 0;   top: 50%;  margin-top:  calc(var(--badge) / -2); }
+.right  { right: 0;  top: 50%;  margin-top:  calc(var(--badge) / -2); }
+
+/* Background + icon colour (the icons use currentColor) */
+.white  { background: var(--surface);     color: var(--teal); }
+.peach  { background: var(--blob-peach);  color: #B4382F; }
+.butter { background: var(--blob-butter); color: #8A5A00; }
+.blue   { background: var(--blob-blue);   color: var(--teal); }
+
+@media (max-width: 480px) {
+  .badge { --badge: 50px; }
+  .badge svg { width: 22px; height: 22px; }
+}
+
+/* ---------- Twinkling crosses ---------- */
+.twinkle { position: absolute; }
+
+.tw1 { left: 16%;  top: 16%;    width: 26px; height: 26px; animation-delay: 0s; }
+.tw2 { right: 14%; top: 30%;    width: 18px; height: 18px; animation-delay: 0.9s; }
+.tw3 { left: 12%;  bottom: 24%; width: 20px; height: 20px; animation-delay: 1.6s; }
+.tw4 { right: 20%; bottom: 14%; width: 16px; height: 16px; animation-delay: 2.2s; }
+
+.aqua  { color: var(--aqua); }
+.coral { color: var(--coral); }
+.amber { color: #FFB020; }
+
+/* ---------- Floating cards ---------- */
+.cardSurgery { left: -10px;  bottom: 56px; }
+.cardPaed    { right: -10px; top: 64px; }
+
+@media (max-width: 480px) {
+  /* -10px would push past the screen edge on phones */
+  .cardSurgery { left: 0;  bottom: 32px; }
+  .cardPaed    { right: 0; top: 40px; }
+}

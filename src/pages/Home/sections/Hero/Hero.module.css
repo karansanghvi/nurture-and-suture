@@ -1,0 +1,213 @@
+.hero {
+    position: relative;
+    padding: 0 20px;
+    /* The rotating square layers in HeroVisual (.spin ring + orbit) poke their corners
+       ~√2× wider while turning, which made the page scroll sideways on phones.
+       `clip` (not `hidden`) trims that without creating a scroll container. */
+    overflow-x: clip;
+}
+
+.inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 6px 8px 96px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Left: text. Grows, starts at 560px wide, wraps below that */
+.copy {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Right: illustration */
+.visual {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Temporary: remove in Step 5 */
+.stagePlaceholder {
+  width: 540px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blob-mint);
+}
+
+@media (max-width: 768px) {
+  .inner { padding: 40px 0 64px; }
+}
+
+/* ---------- Badge pill ---------- */
+.badge {
+  margin: 0;
+  align-self: flex-start;          /* don't stretch to column width */
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 6px 16px -10px rgba(17, 96, 105, 0.4);
+}
+
+.badgeTag {
+  background: var(--blob-peach);
+  color: #B4382F;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Headline ---------- */
+.title {
+  margin: 0;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.02;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.teal  { color: #00A0A6; }
+.coral { color: var(--coral-deep); }
+
+@media (max-width: 480px) {
+  .badge {
+    border-radius: 18px;           /* a pill looks odd once the text wraps */
+    font-size: 13px;
+  }
+}
+
+/* ---------- Rotating words ---------- */
+/* A one-line "window"; the column of words slides up behind it */
+.wordWindow {
+  display: inline-block;
+  height: 1.08em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Every word is exactly one window tall, so each -20% step = one word */
+.word {
+  display: block;
+  height: 1.08em;
+}
+
+/* ---------- Stitch line ---------- */
+.stitchLine {
+    margin-top: 16px; /* gap below the headline; a bit less than the 28px below, so the line belongs to the h1 */
+    max-width: 100%; /* only shrinks when its column is narrower than 280px */
+}
+
+/* The global .stitch class sets its own stroke-dasharray, and any CSS rule beats an
+   SVG attribute, so the 14/14 pattern must be set here, not via strokeDasharray.
+   (14 + 14 = 28 = the march distance, so the loop stays seamless.) */
+.stitchLine path {
+    stroke-dasharray: 14 14;
+}
+
+/* ---------- Lead paragraph ---------- */
+.lead {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 520px;
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;   
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-out), background-color 0.25s, box-shadow 0.25s;
+}
+
+.btnPrimary {
+  background: var(--teal);
+  color: white;
+  padding: 18px 30px;
+}
+
+.btnPrimary:hover {
+    background: var(--teal-dark);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btnSecondary {
+  background: var(--surface);
+  color: var(--teal);
+  padding: 17px 28px;            
+  border: 1.5px solid #BFDDE0;
+}
+
+.btnSecondary:hover {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+  transform: translateY(-2px);
+}
+
+/* ---------- Stats ---------- */
+
+.stats {
+    list-style: none;
+    margin: 0;
+    padding: 8px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px 28px;
+    font-size: 15px;
+    color: var(--ink-soft);
+}
+.statValue {
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.statSep {
+  color: var(--coral);
+}
+
+@media (max-width: 480px) {
+  .actions > * {
+    flex: 1 1 100%;               /* full-width, stacked buttons on phones */
+    justify-content: center;
+  }
+  .lead { font-size: 17px; }
+}

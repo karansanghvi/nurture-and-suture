@@ -1,7 +1,9 @@
-import Placeholder from '../components/ui/Placeholder'
-import { usePageTitle } from '../hooks/usePageTitle'
+import Hero from '../pages/Home/sections/Hero/Hero';
 
 export default function Home() {
-  usePageTitle() // site default: "Nurture & Suture | Surgical & Paediatric Clinic"
-  return <Placeholder title="Home" blocks={14} />
+  return (
+    <>
+      <Hero />
+    </>
+  );
 }
