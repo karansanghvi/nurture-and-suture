@@ -100,3 +100,6 @@
   font-weight: 700;
   color: var(--teal);
 }
+
+.page { position: relative; isolation: isolate; min-height: 100vh; padding-bottom: 80px; }
+.toggle { margin-bottom: 24px; }

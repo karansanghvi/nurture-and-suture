@@ -1,0 +1,76 @@
+/* Full-page layer behind all content. Its parent (Layout) is position: relative. */
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden; /* fallback for browsers without `clip` */
+  overflow: clip;   /* clips the half-off-screen blobs without creating a scroll container */
+  background-color: var(--bg);
+  /* Dot grid: one 1.3px dot per 24px tile. The 0.1px gap to `transparent` keeps the edge crisp. */
+  background-image: radial-gradient(var(--dot) 1.3px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+
+.blob {
+  position: absolute;
+  top: var(--top);
+  border-radius: 50%;
+  animation: 14s ease-in-out infinite alternate;
+  animation-name: global(drift);
+}
+
+/* Each blob: size, side (half off-screen), colour, opacity, and a negative delay
+   so it starts part-way through the drift and they never move in sync. */
+.mint {
+  left: -220px;
+  width: 640px;
+  height: 640px;
+  background: var(--blob-mint);
+  opacity: .7;
+  animation-delay: 0s;
+}
+
+.peach {
+  right: -260px;
+  width: 700px;
+  height: 700px;
+  background: var(--blob-peach);
+  opacity: .55;
+  animation-delay: -4s;
+}
+
+.blue {
+  left: -200px;
+  width: 560px;
+  height: 560px;
+  background: var(--blob-blue);
+  opacity: .75;
+  animation-delay: -9s;
+}
+
+.butter {
+  right: -180px;
+  width: 480px;
+  height: 480px;
+  background: var(--blob-butter);
+  opacity: .8;
+  animation-delay: -12s;
+}
+
+/* Small screens: smaller blobs, pulled in so roughly a third sits off-screen. */
+@media (max-width: 768px) {
+  .mint,
+  .peach,
+  .blue,
+  .butter {
+    width: 360px;
+    height: 360px;
+  }
+
+  .mint,
+  .blue { left: -140px; }
+
+  .peach,
+  .butter { right: -140px; }
+}

@@ -17,7 +17,7 @@ The design is 1440px wide. The owner writes parts of the code too, so keep code 
 ## Rules
 - **No** Tailwind, styled-components or other CSS-in-JS. **No** inline style objects, except for genuinely dynamic values (such as a computed `top` or a CSS variable set from JS).
 - **No** animation libraries (no framer-motion, no GSAP). Use CSS keyframes and small hooks only.
-- **Keyframes live only in `src/styles/animations.css`.** CSS Modules reference them by name through `:global(name)`, for example `animation-name: :global(drift)`. Never declare `@keyframes` in a module.
+- **Keyframes live only in `src/styles/animations.css`.** CSS Modules reference them by name through `global(name)`, for example `animation-name: global(drift)` (inside a value this is the function form with no leading colon; `:global(...)` there is a syntax error). Never declare `@keyframes` in a module.
 - Every animation and transition must be turned off under `prefers-reduced-motion: reduce`. `global.css` has a global rule for this, so don't override it.
 - Scroll-driven CSS (`animation-timeline: view()` / `scroll()`) goes **only** inside `@supports (animation-timeline: view())`. Everywhere else the fallback is `hooks/useInView.ts` (IntersectionObserver) or a passive scroll listener with rAF.
 - Sections rise into view through `<Reveal>` (`components/ui/Reveal.tsx`).

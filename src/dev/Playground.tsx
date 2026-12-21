@@ -1,13 +1,29 @@
 // TEMPORARY test page for Steps 3–7. Deleted in Step 8 when real routes replace it.
+import { useState } from 'react'
+import Background, { type BackgroundVariant } from '../components/layout/Background'
+import ScrollProgress from '../components/layout/ScrollProgress'
 import Reveal from '../components/ui/Reveal'
 import s from './Playground.module.css'
 
 const WORDS = ['surgery', 'vaccines', 'growth', 'newborns', 'surgery']
 
 export default function Playground() {
+  const [variant, setVariant] = useState<BackgroundVariant>('inner')
+
   return (
+    // .page stands in for Layout until Step 8 (position: relative + isolation: isolate).
+    <div className={s.page}>
+    <ScrollProgress />
+    <Background variant={variant} />
     <main className="container">
       <h1 className={`h ${s.title}`}>Animation playground</h1>
+
+      <p className={s.toggle}>
+        Background variant: <strong>{variant}</strong>{' '}
+        <button type="button" onClick={() => setVariant(variant === 'home' ? 'inner' : 'home')}>
+          Switch to {variant === 'home' ? 'inner' : 'home'}
+        </button>
+      </p>
 
       <div className={s.grid}>
         <figure className={s.cell}>
@@ -152,11 +168,12 @@ export default function Playground() {
       </p>
       <p className={s.note}>.fill (Chrome: fills as you scroll. Firefox: solid teal)</p>
 
-      {Array.from({ length: 8 }, (_, i) => (
+      {Array.from({ length: 14 }, (_, i) => (
         <Reveal key={i} className={s.block} delay={i % 2 ? 120 : 0}>
           Reveal block {i + 1}
         </Reveal>
       ))}
     </main>
+    </div>
   )
 }

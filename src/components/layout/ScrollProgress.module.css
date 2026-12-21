@@ -1,0 +1,22 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 4px;
+  background: var(--coral);
+  pointer-events: none;
+  transform-origin: left;
+  /* JS fallback sets --progress from 0 to 1. */
+  transform: scaleX(var(--progress, 0));
+}
+
+/* Where supported, CSS links the bar to the page scroll position directly (no JS). */
+@supports (animation-timeline: scroll()) {
+  .bar {
+    animation: linear both;
+    animation-name: global(grow);
+    animation-timeline: scroll(root);
+  }
+}

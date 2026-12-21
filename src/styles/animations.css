@@ -1,7 +1,7 @@
 /*
  * Animation library. EVERY @keyframes in the app lives in this file.
- * CSS Modules use these by name through :global(), e.g.
- *   .blob { animation: 14s ease-in-out infinite alternate; animation-name: :global(drift); }
+ * CSS Modules use these by name through global(), e.g.
+ *   .blob { animation: 14s ease-in-out infinite alternate; animation-name: global(drift); }
  *
  * Reduced motion: the global rule in global.css removes all animations.
  * Utilities whose end state matters (.fill) set it explicitly below.
@@ -267,4 +267,17 @@ button:focus-visible > .arr {
       animation-range: entry 0% cover 50%;
     }
   }
+}
+
+/* ---------- Used by layout components (via global() in their modules) ---------- */
+
+/* Background blobs: slow wander. Run with `alternate` so it eases back and forth. */
+@keyframes drift {
+  to { transform: translate(24px, -30px) scale(1.04); }
+}
+
+/* Scroll progress bar, driven by animation-timeline: scroll(root). */
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
