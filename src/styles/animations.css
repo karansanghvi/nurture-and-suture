@@ -1,1 +1,270 @@
-/* All @keyframes live here and only here: filled in Step 3. */
+/*
+ * Animation library. EVERY @keyframes in the app lives in this file.
+ * CSS Modules use these by name through :global(), e.g.
+ *   .blob { animation: 14s ease-in-out infinite alternate; animation-name: :global(drift); }
+ *
+ * Reduced motion: the global rule in global.css removes all animations.
+ * Utilities whose end state matters (.fill) set it explicitly below.
+ *
+ * SVG note: `transform-box: fill-box` makes transform-origin percentages refer to
+ * the shape itself, not the whole <svg>. Harmless on HTML elements.
+ */
+
+/* ---------- Rotation ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin,
+.cspin,
+.spin-s {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 48s linear infinite;
+}
+
+.cspin { animation-direction: reverse; }
+.spin-s { animation-duration: 30s; }
+
+/* ---------- SVG line drawing ---------- */
+
+/* A path "draws itself" and un-draws. Works for paths up to ~900 units long. */
+@keyframes draw {
+  from { stroke-dashoffset: 900; }
+  to { stroke-dashoffset: 0; }
+}
+
+.draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: draw 3.5s ease-in-out infinite alternate;
+}
+
+/* Moving dashed "suture" line. The dash pattern (8 + 6 = 14) divides 28 evenly,
+   so the loop is seamless. Override stroke-dasharray with any pattern summing to 14 or 28. */
+@keyframes march {
+  to { stroke-dashoffset: -28; }
+}
+
+.stitch {
+  stroke-dasharray: 8 6;
+  animation: march 1.4s linear infinite;
+}
+
+/* ---------- Character / illustration motions ---------- */
+
+/* Eyelid blink: closes briefly near the end of each 4s cycle. */
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(.1); }
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+
+/* Hanging sway (pivots from the top centre, like a stethoscope or sign). */
+@keyframes sway {
+  50% { transform: rotate(6deg); }
+}
+
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sway 3s ease-in-out infinite;
+}
+
+/* Hand wave (pivots near the wrist, bottom-left). */
+@keyframes wave {
+  50% { transform: rotate(-14deg); }
+}
+
+.wave {
+  transform-box: fill-box;
+  transform-origin: 20% 90%;
+  animation: wave 2.4s ease-in-out infinite;
+}
+
+/* Gentle up-and-down. */
+@keyframes bob {
+  50% { transform: translateY(-10px); }
+}
+
+.bob { animation: bob 5s ease-in-out infinite; }
+.bob2 { animation: bob 6s ease-in-out 1.2s infinite; }
+
+/* Heartbeat: two quick pulses, then rest. */
+@keyframes beat {
+  15% { transform: scale(1.12); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+}
+
+.beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beat 1.6s infinite;
+}
+
+/* Float: slow drift with a slight tilt. */
+@keyframes fl {
+  50% { transform: translateY(-14px) rotate(-1.2deg); }
+}
+
+.fl { animation: fl 6s ease-in-out infinite; }
+
+/* Ripple: an expanding, fading ring. Use two (.rip + .rip2) for continuous ripples. */
+@keyframes rip {
+  from { transform: scale(.72); opacity: .7; }
+  to { transform: scale(1.12); opacity: 0; }
+}
+
+.rip,
+.rip2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rip 3.2s ease-out infinite;
+}
+
+.rip2 { animation-delay: 1.6s; }
+
+/* Twinkle (sparkles / stars). */
+@keyframes tw {
+  50% { transform: scale(.5) rotate(90deg); opacity: .35; }
+}
+
+.tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tw 2.8s ease-in-out infinite;
+}
+
+/* ---------- Pulse ring (e.g. around a CTA button) ---------- */
+@keyframes ring {
+  0% { opacity: .9; transform: scale(1); }
+  35%, 100% { opacity: 0; transform: scale(1.15); }
+}
+
+.pulse {
+  position: relative;
+}
+
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--aqua);
+  pointer-events: none;
+  animation: ring 3.5s ease-out infinite;
+}
+
+/* ---------- Marquee ----------
+ * Markup: <div class="marquee"><div class="track">items… then the same items again</div></div>
+ * The content is duplicated, so moving by -50% lands exactly where it started.
+ * padding-right equals the gap, so the seam between the two copies matches the other gaps.
+ */
+@keyframes slide {
+  to { transform: translateX(-50%); }
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: 40px;
+  padding-right: 40px;
+  width: max-content;
+  animation: slide 32s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+/* ---------- Rotating words ticker ----------
+ * Markup: a one-line window with overflow: hidden, containing a list with .words
+ * holding 5 equal-height lines, where the 5th repeats the 1st (so the loop is seamless).
+ * Each step moves up one line (20% of the list's height) and holds there.
+ */
+@keyframes words {
+  0%, 18% { transform: translateY(0); }
+  25%, 43% { transform: translateY(-20%); }
+  50%, 68% { transform: translateY(-40%); }
+  75%, 93% { transform: translateY(-60%); }
+  100% { transform: translateY(-80%); }
+}
+
+.words {
+  animation: words 10s cubic-bezier(.7, 0, .2, 1) infinite;
+}
+
+/* ---------- Hover lift (cards) ---------- */
+.lift {
+  transition:
+    transform .35s var(--ease-out),
+    box-shadow .35s var(--ease-out);
+}
+
+.lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Arrow that nudges right when its card, link or button is hovered or focused. */
+.arr {
+  display: inline-block;
+  transition: transform .35s var(--ease-out);
+}
+
+.lift:hover .arr,
+a:hover > .arr,
+a:focus-visible > .arr,
+button:hover > .arr,
+button:focus-visible > .arr {
+  transform: translateX(5px);
+}
+
+/* ---------- Text effects ---------- */
+
+/* Outlined text (no fill). */
+.out {
+  -webkit-text-stroke: 1.5px var(--aqua-light);
+  color: transparent;
+}
+
+/* Text that fills teal from left to right as it scrolls through the viewport.
+ * The gradient is twice the element's width: the left half is teal and the right
+ * half grey, so sliding background-position from 100% to 0 "pours" teal in.
+ * Default (no scroll-timeline support, or reduced motion): fully teal and static.
+ */
+.fill {
+  background-image: linear-gradient(90deg, var(--teal) 50%, #C5DADC 50%);
+  background-size: 200% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes fill {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* Scroll-driven CSS only where supported (not Firefox or older Safari at time of writing). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fill {
+      background-position: 100% 0;
+      animation: fill linear both;
+      animation-timeline: view();
+      /* Starts filling as the text enters and is done by the time it reaches mid-screen. */
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}

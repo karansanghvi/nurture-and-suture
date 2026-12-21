@@ -1,1 +1,129 @@
-/* Reset + base styles: filled in Step 2. */
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* Form controls don't inherit fonts by default. */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+/* Long words/URLs shouldn't push the layout sideways on small screens. */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* ---------- Links ---------- */
+a {
+  color: var(--teal);
+  transition: color .2s;
+}
+
+a:hover {
+  color: var(--teal-dark);
+}
+
+/* ---------- Utilities ---------- */
+
+/* Heading style: use on any element that should look like a heading. */
+.h {
+  font-family: var(--font-head);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Visually hidden but still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Focus ---------- */
+
+/* :focus-visible shows the ring for keyboard users but not for mouse clicks. */
+:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+/*
+ * Kill every animation and transition when the user asks for less motion.
+ * !important so it wins over component styles. Anything whose *end state*
+ * matters (e.g. Reveal, .fill) must set that end state explicitly under this
+ * same media query, because with animation removed it would stay in its start state.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
