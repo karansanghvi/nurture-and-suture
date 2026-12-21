@@ -1,0 +1,112 @@
+.launcher {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  /* Only the bubble and button should catch clicks, not the empty box around them. */
+  pointer-events: none;
+}
+
+.launcher > * {
+  pointer-events: auto;
+}
+
+/* ---------- Greeting bubble ---------- */
+.bubble {
+  position: relative;
+  max-width: 240px;
+  /* Extra right padding leaves room for the close button. */
+  padding: 14px 34px 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* Small bottom-right corner = the "tail" pointing at the chat button. */
+  border-radius: 20px 20px 6px 20px;
+  box-shadow: 0 20px 40px -20px rgba(17, 96, 105, .5);
+  font-size: 14.5px;
+  line-height: 1.45;
+  transform-origin: bottom right;
+  animation: .45s var(--ease-out) both;
+  animation-name: global(pop);
+}
+
+.greeting {
+  display: block;
+  color: var(--ink);
+}
+
+.hint {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-soft);
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  transition: background-color .2s, color .2s;
+}
+
+.close:hover {
+  background: var(--teal-tint);
+  color: var(--teal);
+}
+
+/* ---------- Round button ---------- */
+.button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--coral-deep);
+  color: #fff;
+  box-shadow: 0 18px 36px -14px rgba(232, 87, 79, .8);
+  transition: transform .25s var(--ease-out), background-color .2s;
+}
+
+.button:hover {
+  background: #D94B43; /* a touch darker than --coral-deep */
+  transform: translateY(-2px);
+}
+
+/* Gentle heartbeat: the same `beat` keyframes as .beat, but slower (a long rest between beats). */
+.icon {
+  transform-origin: center;
+  animation: 3s infinite;
+  animation-name: global(beat);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .launcher {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .button {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bubble {
+    display: none;
+  }
+}

@@ -1,6 +1,7 @@
 // TEMPORARY test page for Steps 3–7. Deleted in Step 8 when real routes replace it.
 import { useState } from 'react'
 import Background, { type BackgroundVariant } from '../components/layout/Background'
+import ChatLauncher from '../components/layout/ChatLauncher'
 import Footer from '../components/layout/Footer'
 import Header from '../components/layout/Header'
 import ScrollProgress from '../components/layout/ScrollProgress'
@@ -178,6 +179,7 @@ export default function Playground() {
       ))}
     </main>
     <Footer />
+    <ChatLauncher />
     </div>
   )
 }

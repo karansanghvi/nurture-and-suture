@@ -287,3 +287,9 @@ button:focus-visible > .arr {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Chat launcher speech bubble: pops up from its bottom-right corner. */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
