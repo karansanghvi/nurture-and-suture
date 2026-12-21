@@ -1,0 +1,80 @@
+# Nurture & Suture: clinic website redesign
+
+A redesign of the website for Nurture & Suture, a surgical and paediatric clinic in Mumbai.
+The design is 1440px wide. The owner writes parts of the code too, so keep code readable and add short comments wherever something isn't obvious.
+
+## Stack
+- Vite + React 19 + TypeScript (strict), react-router-dom v6
+- Plain CSS3: global files in `src/styles/`, CSS Modules (`Component.module.css`) for components
+- Fonts are self-hosted through @fontsource: **Bricolage Grotesque** (500, 700, 800) for headings, **DM Sans** (400, 500, 700) for body text. They're imported in `src/main.tsx`.
+
+## Scripts
+- `npm run dev`: dev server
+- `npm run build`: `tsc -b && vite build`
+- `npm run typecheck`: type-check the app and vite config with no emit
+- `npm run lint`: ESLint (typescript-eslint + react-hooks + react-refresh)
+
+## Rules
+- **No** Tailwind, styled-components or other CSS-in-JS. **No** inline style objects, except for genuinely dynamic values (such as a computed `top` or a CSS variable set from JS).
+- **No** animation libraries (no framer-motion, no GSAP). Use CSS keyframes and small hooks only.
+- **Keyframes live only in `src/styles/animations.css`.** CSS Modules reference them by name through `:global(name)`, for example `animation-name: :global(drift)`. Never declare `@keyframes` in a module.
+- Every animation and transition must be turned off under `prefers-reduced-motion: reduce`. `global.css` has a global rule for this, so don't override it.
+- Scroll-driven CSS (`animation-timeline: view()` / `scroll()`) goes **only** inside `@supports (animation-timeline: view())`. Everywhere else the fallback is `hooks/useInView.ts` (IntersectionObserver) or a passive scroll listener with rAF.
+- Sections rise into view through `<Reveal>` (`components/ui/Reveal.tsx`).
+- Accessibility: use semantic elements, give icon-only buttons an `aria-label`, mark decorative elements `aria-hidden`, and keep focus styles visible (`outline: 2px solid var(--aqua); outline-offset: 3px`).
+- Mobile-first. Breakpoints are `max-width: 1024px` and `max-width: 768px` (plus 480px for small tweaks). There must be no horizontal scroll at 375px.
+- Content data (nav links, clinic contact details, doctors) lives in `src/data/`, never hard-coded in components.
+- Images live in `src/nurture-suture-assets/` (see its README and manifest.json, which has alt text). Use the `.webp` versions on the web. Don't rename or move these files.
+
+## Folder structure
+```
+src/
+  main.tsx, App.tsx          entry + routes
+  styles/                    tokens.css, global.css, animations.css
+  components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css)
+  components/ui/             Reveal (.tsx + .module.css)
+  hooks/                     useInView.ts
+  pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
+  data/                      nav.ts, clinic.ts
+  nurture-suture-assets/     brand, doctors, programs, social-work and other images
+```
+
+## Design tokens (`src/styles/tokens.css`, on `:root`)
+| Token | Value |
+|---|---|
+| --bg | #F2F9F8 |
+| --dot | #C6DEE0 |
+| --surface | #FFFFFF |
+| --border | #E2EEF0 |
+| --ink | #0B2F33 |
+| --ink-soft | #48676B |
+| --teal | #116069 |
+| --teal-dark | #0B4249 |
+| --teal-tint | #E6F6F5 |
+| --aqua | #00ADB3 |
+| --aqua-light | #7FE3E7 |
+| --coral | #FF6B6B |
+| --coral-deep | #E8574F |
+| --footer-text | #CFE6E8 |
+| --footer-muted | #A9CFD2 |
+| --footer-accent | #9BE3E6 |
+| --blob-mint | #D9F4F1 |
+| --blob-peach | #FFE3DC |
+| --blob-blue | #E0EEFF |
+| --blob-butter | #FFF4D6 |
+| --font-head | 'Bricolage Grotesque', sans-serif |
+| --font-body | 'DM Sans', sans-serif |
+| --radius-pill | 999px |
+| --radius-lg | 44px |
+| --container | 1200px |
+| --shadow-card | 0 12px 32px -18px rgba(17,96,105,.35) |
+| --shadow-lift | 0 30px 60px -28px rgba(17,96,105,.45) |
+| --ease-out | cubic-bezier(.2,.8,.2,1) |
+
+## Global utility classes
+- `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container`, `.sr-only`
+- `animations.css`: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, plus blink, sway, wave, beat, fl, tw and words keyframes
+
+## Phases
+- **Phase 1 (current):** setup and the shared foundation (background, scroll progress, header, footer, chat launcher, layout, routing, animation utilities). Pages are placeholders.
+- Phase 2: Home page. Later phases: the other pages and the WhatsApp AI chat assistant.
