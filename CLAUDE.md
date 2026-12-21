@@ -32,12 +32,19 @@ src/
   main.tsx, App.tsx          entry + routes
   styles/                    tokens.css, global.css, animations.css
   components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css)
-  components/ui/             Reveal (.tsx + .module.css)
-  hooks/                     useInView.ts
+  components/ui/             Reveal; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
+  hooks/                     useInView.ts, usePageTitle.ts
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
   data/                      nav.ts, clinic.ts
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
+
+## How the shell works
+- `App.tsx` uses BrowserRouter with one layout route. `Layout` renders: skip link, ScrollProgress, Background (`variant="home"` on `/`, otherwise `"inner"`), Header, `<main id="main">` + `<Outlet />`, Footer, ChatLauncher. It scrolls to the top when the pathname changes.
+- Every page calls `usePageTitle('About')` → "About | Nurture & Suture". Home calls `usePageTitle()` for the site default.
+- Background blob `top`s are absolute px values in `BLOB_TOPS` (Background.tsx). They assume Home is ≥ ~5000px tall and inner pages ≥ ~4400px before the footer. On shorter pages the lower blobs end up behind the opaque footer or clipped, so retune `BLOB_TOPS` when real pages land.
+- Header menu state is "the path it was opened on", so a route change closes it with no effect. Keep that pattern (the react-hooks lint rules flag setState-in-effect).
+- Z-index scale: skip link 100, ScrollProgress 60, Header 50, ChatLauncher 40, Background -1 (inside Layout's isolated stacking context).
 
 ## Design tokens (`src/styles/tokens.css`, on `:root`)
 | Token | Value |
@@ -73,7 +80,7 @@ src/
 
 ## Global utility classes
 - `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container`, `.sr-only`
-- `animations.css`: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, plus blink, sway, wave, beat, fl, tw and words keyframes
+- `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
 
 ## Phases
 - **Phase 1 (current):** setup and the shared foundation (background, scroll progress, header, footer, chat launcher, layout, routing, animation utilities). Pages are placeholders.

@@ -1,0 +1,46 @@
+/* position + isolation create the stacking context that Background's z-index: -1 sits in,
+   so the backdrop goes behind the page content but never behind the <body> itself. */
+.layout {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Grows to push the footer to the bottom on short pages. */
+.main {
+  flex: 1;
+  padding-block: 56px 96px;
+}
+
+/* The skip link programmatically receives focus, but doesn't need a ring. */
+.main:focus {
+  outline: none;
+}
+
+/* Hidden above the viewport until it receives keyboard focus. */
+.skipLink {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding-block: 40px 72px;
+  }
+}
