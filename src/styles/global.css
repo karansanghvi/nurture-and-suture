@@ -97,6 +97,21 @@ a:hover {
   .container { padding-inline: 20px; }
 }
 
+/* 4-up card grid: four columns on desktop, 2 × 2 on tablets, one column on phones.
+   Four 250px columns need 4 × 250 + 3 × 20 (gaps) + 2 × 32 (.container padding)
+   = 1124px of window. Below that, auto-fit would give three columns with the fourth
+   card alone on a row, so use two instead. Under 560px auto-fit gives one column.
+   minmax(0, 1fr) keeps the two columns equal even if a long word won't wrap. */
+.grid-quad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1123px) and (min-width: 560px) {
+  .grid-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Visually hidden but still read by screen readers. */
 .sr-only {
   position: absolute;

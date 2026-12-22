@@ -3,6 +3,7 @@ import Marquee from './Home/sections/Marquee/Marquee';
 import ServicesBento from './Home/sections/Services/ServicesBento';
 import DoctorsSection from './Home/sections/Doctors/DoctorsSection';
 import WhyUsSection from './Home/sections/WhyUs/WhyUsSection';
+import CommunitySection from './Home/sections/Community/CommunitySection';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <ServicesBento />
       <DoctorsSection />
       <WhyUsSection />
+      <CommunitySection />
     </>
   );
 }

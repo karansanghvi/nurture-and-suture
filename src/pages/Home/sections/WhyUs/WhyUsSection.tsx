@@ -21,7 +21,7 @@ export default function WhyUsSection() {
 
         {/* role="list": Safari drops list semantics when list-style is none,
             so VoiceOver wouldn't announce "list, 4 items" without it. */}
-        <ol className={styles.grid} role="list">
+        <ol className={`grid-quad ${styles.grid}`} role="list">
           {REASONS.map(({ title, text, tone }, i) => (
             <Reveal as="li" key={title} delay={i * 80} className={styles.cell}>
               {/* Not a link: "lift" is only a hover effect, so no tabindex or pointer. */}

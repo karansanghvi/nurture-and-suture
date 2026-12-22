@@ -83,7 +83,7 @@ src/
 | --ease-out | cubic-bezier(.2,.8,.2,1) |
 
 ## Global utility classes
-- `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.sr-only`
+- `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.grid-quad` (4-up card grid: 4 columns, 2 × 2 from 560–1123px, 1 below; used by WhyUs and Community, not the bento), `.sr-only`
 - `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
 
 ## Phases

@@ -1,0 +1,105 @@
+/* Width and side padding come from the global .container. */
+.section { padding-block: 110px 80px; }
+
+/* ---------- Header ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.title {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.04;
+  font-weight: 800;
+}
+
+.stats {
+  display: flex;
+  gap: 36px;
+}
+
+.stat { margin: 0; }
+
+/* Block, so the label sits under the number. */
+.statNumber {
+  display: block;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.stat:first-child .statNumber { color: var(--teal); }
+.stat:last-child .statNumber { color: var(--coral-deep); }
+
+/* ---------- Grid (a <ul>) ---------- */
+/* Columns come from the global .grid-quad; this resets the list. Cards keep
+   their own height (start) rather than stretching to the tallest caption. */
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: start;
+}
+
+.cell { display: flex; }
+
+/* ---------- Card (the Link) ---------- */
+/* border-radius matches the photo panel, so the focus ring follows its corners. */
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-radius: 22px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Coloured panel: background behind the photo, or the whole picture if there's none. */
+.panel {
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.nowrap { white-space: nowrap; }
+
+/* The arrow sits inside the caption span, not directly in the link, so the
+   global focus nudge (a:focus-visible > .arr) misses it; add it here. */
+.card:focus-visible :global(.arr) { transform: translateX(5px); }
+
+/* Tones */
+.mint { background: var(--blob-mint); }
+.peach { background: var(--blob-peach); }
+.blue { background: var(--blob-blue); }
+.butter { background: var(--blob-butter); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .section { padding-block: 72px 56px; }
+  .head { margin-bottom: 32px; }
+  .statNumber { font-size: 40px; }
+}
