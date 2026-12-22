@@ -22,7 +22,7 @@ The design is 1440px wide. The owner writes parts of the code too, so keep code 
 - Scroll-driven CSS (`animation-timeline: view()` / `scroll()`) goes **only** inside `@supports (animation-timeline: view())`. Everywhere else the fallback is `hooks/useInView.ts` (IntersectionObserver) or a passive scroll listener with rAF.
 - Sections use the global .container for width and side padding; modules only set vertical spacing.
 - Sections rise into view through `<Reveal>` (`components/ui/Reveal.tsx`).
-- Accessibility: use semantic elements, give icon-only buttons an `aria-label`, mark decorative elements `aria-hidden`, and keep focus styles visible (`outline: 2px solid var(--aqua); outline-offset: 3px`).
+- Accessibility: use semantic elements, give icon-only buttons an `aria-label`, mark decorative elements `aria-hidden`, and keep focus styles visible (global `:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px }`, white inside the teal footer; aqua fails 3:1 contrast, so don't use it for focus rings).
 - Mobile-first. Breakpoints are `max-width: 1024px` and `max-width: 768px` (plus 480px for small tweaks). There must be no horizontal scroll at 375px.
 - Content data (nav links, clinic contact details, doctors) lives in `src/data/`, never hard-coded in components.
   Data used by only one section can live beside it as `<name>Data.ts` (e.g. `Services/bentoData.ts`, `WhyUs/whyUsData.ts`); move it to `src/data/` once a second page needs it.

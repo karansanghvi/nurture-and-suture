@@ -127,9 +127,13 @@ a:hover {
 
 /* ---------- Focus ---------- */
 
-/* :focus-visible shows the ring for keyboard users but not for mouse clicks. */
+/* :focus-visible shows the ring for keyboard users but not for mouse clicks.
+   Teal, not aqua: aqua was only 2.3–2.8:1 against our backgrounds (WCAG asks 3:1 for
+   focus indicators); teal is 6–7:1 on --bg, mint, peach and white.
+   The ring sits 3px outside the element, so it contrasts with what's around the
+   element, not with its fill (teal buttons are fine). The footer overrides it. */
 :focus-visible {
-  outline: 2px solid var(--aqua);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
 }
 

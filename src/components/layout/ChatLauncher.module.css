@@ -85,6 +85,15 @@
   transform: translateY(-2px);
 }
 
+/* The button floats over both the light page and the teal footer, so one ring colour
+   can't work everywhere. Two-tone: a white band fills the 3px gap inside the global teal
+   outline. The teal shows on light backgrounds, the white on the footer. */
+.button:focus-visible {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 18px 36px -14px rgba(232, 87, 79, .8);
+}
+
 /* Gentle heartbeat: the same `beat` keyframes as .beat, but slower (a long rest between beats). */
 .icon {
   transform-origin: center;

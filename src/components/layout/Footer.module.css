@@ -93,9 +93,9 @@
   transform: translateY(-2px);
 }
 
-/* Focus ring in the lighter aqua so it shows up on teal. */
+/* White focus ring on the teal footer (7.2:1); the global teal ring would vanish here. */
 .footer :focus-visible {
-  outline-color: var(--aqua-light);
+  outline-color: #fff;
 }
 
 /* ---------- Big outlined wordmark ----------
