@@ -2,7 +2,7 @@ import styles from './HeroVisual.module.css';
 import doctorsImg from '../../../../nurture-suture-assets/illustrations/doctors-3d.webp';
 import { ORBIT_BADGES, TWINKLES } from './heroData';
 import { PulseIcon, HeartIcon, CrossIcon } from '../../../../components/ui/icons';
-import FlatCard from './FlatCard';
+import FloatCard from './FloatCard';
 
 export default function HeroVisual() {
   return (
@@ -54,14 +54,14 @@ export default function HeroVisual() {
         </div>
 
         {/* Floating info cards */}
-        <FlatCard
+        <FloatCard
             Icon={PulseIcon}
             title="Gentle surgery"
             subtitle="General, GI and Laparoscopic"
             tone="mint"
             className={`bob ${styles.cardSurgery}`}
         />
-        <FlatCard
+        <FloatCard
             Icon={HeartIcon}
             title="Paediatric care"
             subtitle="Newborn to adolescent"

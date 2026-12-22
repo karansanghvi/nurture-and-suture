@@ -1,7 +1,7 @@
 import ButtonLink from '../../../../components/ui/ButtonLink';
 import styles from './Hero.module.css';
 import { ROTATING_WORDS } from './heroData';
-import { CLINIC } from '../../../../data/clinic';
+import { CLINIC, CLINIC_FACTS } from '../../../../data/clinic';
 import HeroVisual from './HeroVisual';
 import Reveal from '../../../../components/ui/Reveal';
 import { CalendarCheckIcon } from '../../../../components/ui/icons';
@@ -16,8 +16,8 @@ export default function Hero() {
 
           {/* 1. Badge */}
           <p className={styles.badge}>
-            <span className={styles.badgeTag}>ISO 9001:2015</span>
-            Surgical &amp; Paediatric Clinic · Vile Parle (W), Mumbai
+            <span className={styles.badgeTag}>{CLINIC_FACTS.certification}</span>
+            {CLINIC.subtitle} · {CLINIC.address.area}
           </p>
 
           {/* 2. Headline + stitch line (grouped, so the line stays tucked under) */}
@@ -49,7 +49,6 @@ export default function Hero() {
               <path
                 className="stitch"
                 d="M2 7 H278"
-                stroke="var(--coral)"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeDasharray="14 14"

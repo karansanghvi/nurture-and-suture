@@ -1,7 +1,7 @@
 import Reveal from '../../../../components/ui/Reveal';
 import RingBadge from '../../../../components/ui/RingBadge';
 import DoctorCard from '../../../../components/doctors/DoctorCard';
-import { DOCTORS } from '../../../../data/clinic';
+import { CLINIC_FACTS, DOCTORS } from '../../../../data/clinic';
 import styles from './DoctorsSection.module.css';
 
 /*
@@ -13,7 +13,10 @@ export default function DoctorsSection() {
   return (
     <section aria-labelledby="doctors-title" className={`container ${styles.section}`}>
       <Reveal className={styles.head}>
-        <RingBadge text="25+ YEARS OF CARE ✚ SINCE 2001 ✚ " label="25 plus years of care, since 2001" />
+        <RingBadge
+          text={`${CLINIC_FACTS.yearsOfCare} YEARS OF CARE ✚ SINCE ${CLINIC_FACTS.since} ✚ `}
+          label={`${CLINIC_FACTS.yearsOfCare.replace('+', ' plus')} years of care, since ${CLINIC_FACTS.since}`}
+        />
         <h2 id="doctors-title" className={`h section-title ${styles.title}`}>
           The doctors behind<br />the <span className={styles.accent}>care</span>
         </h2>

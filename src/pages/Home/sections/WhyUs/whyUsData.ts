@@ -1,3 +1,5 @@
+import { CLINIC_FACTS } from '../../../../data/clinic';
+
 export type ReasonTone = 'teal' | 'coral';
 
 export interface Reason {
@@ -10,5 +12,5 @@ export const REASONS: ReadonlyArray<Reason> = [
   { title: 'Hospital-backed', text: 'Surgeries at Nanavati Max, Advanced, Criticare & BSES MG hospitals.', tone: 'teal' },
   { title: 'Minimal-access options', text: 'Laparoscopic, laser and stapler techniques for smaller scars.', tone: 'teal' },
   { title: 'Explained, not rushed', text: 'Every vaccine is explained, with a growth check at each visit.', tone: 'coral' },
-  { title: 'ISO 9001:2015', text: 'A certified, fully equipped clinic with up-to-date technology.', tone: 'coral' },
+  { title: CLINIC_FACTS.certification, text: 'A certified, fully equipped clinic with up-to-date technology.', tone: 'coral' },
 ];

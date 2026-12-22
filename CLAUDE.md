@@ -38,7 +38,7 @@ src/
   components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
   hooks/                     useInView.ts, usePageTitle.ts
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
-  data/                      nav.ts, clinic.ts
+  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS)
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
 

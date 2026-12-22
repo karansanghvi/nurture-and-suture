@@ -12,8 +12,24 @@ export const CLINIC = {
     /** International format (+91 India, 22 Mumbai) so it dials from any phone */
     href: 'tel:+912226204142',
   },
+  address: {
+    /** Short form for badges and one-line mentions */
+    area: 'Vile Parle (W), Mumbai',
+  },
   hours: 'Mon – Sat, 10:30 am – 1:30 pm',
   certification: 'ISO 9001:2015 Certified Clinic',
+} as const
+
+/** Headline numbers used around the site (hero badge, ring badge, stats, why-us). */
+export const CLINIC_FACTS = {
+  yearsOfCare: '25+',
+  /** Year the clinic opened */
+  since: 2001,
+  /** Talks & health camps */
+  communityEvents: '29+',
+  /** National TV channels the doctors have appeared on */
+  tvChannels: 4,
+  certification: 'ISO 9001:2015',
 } as const
 
 export type DoctorTone = 'mint' | 'peach'

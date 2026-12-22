@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Reveal from '../../../../components/ui/Reveal';
 import { COMMUNITY_EVENTS } from './communityData';
+import { CLINIC_FACTS } from '../../../../data/clinic';
 import styles from './CommunitySection.module.css';
 
 /*
@@ -25,11 +26,11 @@ export default function CommunitySection() {
         {/* Each stat is one <p>, so it reads as a phrase: "29+ talks & health camps". */}
         <div className={styles.stats}>
           <p className={styles.stat}>
-            <strong className={`h ${styles.statNumber}`}>29+</strong>{' '}
+            <strong className={`h ${styles.statNumber}`}>{CLINIC_FACTS.communityEvents}</strong>{' '}
             <span className={styles.statLabel}>talks &amp; health camps</span>
           </p>
           <p className={styles.stat}>
-            <strong className={`h ${styles.statNumber}`}>4</strong>{' '}
+            <strong className={`h ${styles.statNumber}`}>{CLINIC_FACTS.tvChannels}</strong>{' '}
             <span className={styles.statLabel}>national TV channels</span>
           </p>
         </div>

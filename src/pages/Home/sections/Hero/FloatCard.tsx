@@ -12,7 +12,7 @@ interface FloatCardProps {
   iconClassName?: string;
 }
 
-export default function FlatCard({
+export default function FloatCard({
     Icon, title, subtitle, tone, className = '', iconClassName = '',
 }: FloatCardProps) {
   return (

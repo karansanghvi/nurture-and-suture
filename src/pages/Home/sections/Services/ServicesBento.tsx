@@ -40,7 +40,7 @@ export default function ServicesBento() {
                 faster recovery.
               </p>
               <span className={styles.cta}>
-                Explore surgical care <span className="arr">→</span>
+                Explore surgical care <span className="arr" aria-hidden="true">→</span>
               </span>
             </div>
           </Link>
@@ -60,7 +60,7 @@ export default function ServicesBento() {
                 allergy care.
               </p>
               <span className={styles.cta}>
-                Explore child care <span className="arr">→</span>
+                Explore child care <span className="arr" aria-hidden="true">→</span>
               </span>
             </div>
           </Link>
@@ -76,7 +76,7 @@ export default function ServicesBento() {
                 <span className={styles.tileSub}>{subtitle}</span>
               </div>
               <span className={styles.tileArrow} aria-hidden="true">
-                <span className="arr">→</span>
+                <span className="arr" aria-hidden="true">→</span>
               </span>
             </Link>
           </Reveal>
@@ -86,9 +86,9 @@ export default function ServicesBento() {
       {/* "See all" bar */}
       <Reveal className={styles.seeAllWrap}>
         <Link to="/services" className={`lift ${styles.seeAll}`}>
-          <h3 className={`h ${styles.seeAllTitle}`}>See all services</h3>
+          <span className={`h ${styles.seeAllTitle}`}>See all services</span>
           <span className={styles.seeAllArrow} aria-hidden="true">
-            <span className="arr">→</span>
+            <span className="arr" aria-hidden="true">→</span>
           </span>
         </Link>
       </Reveal>
