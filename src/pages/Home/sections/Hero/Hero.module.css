@@ -85,7 +85,7 @@
   color: var(--ink);
 }
 
-.teal  { color: #00A0A6; }
+.teal  { color: var(--aqua-text); }
 .coral { color: var(--coral-deep); }
 
 @media (max-width: 480px) {

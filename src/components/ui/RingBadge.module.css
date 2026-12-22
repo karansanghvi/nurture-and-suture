@@ -1,0 +1,35 @@
+.badge {
+  position: relative;
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
+}
+
+/* The global .spin-s class rotates this SVG. */
+.ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  fill: var(--teal);
+  /* Keep the ✚ separators as plain text glyphs, never colour emoji. */
+  font-variant-emoji: text;
+}
+
+/* Coral circle in the middle, holding the beating heart. */
+.centre {
+  position: absolute;
+  inset: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+}

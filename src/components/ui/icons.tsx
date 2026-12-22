@@ -1,116 +1,156 @@
-import { useId, type JSX, type ReactNode } from 'react'
+import type { ReactNode, SVGProps } from 'react';
+
+/* ------------------------------------------------------------------ */
+/* Shared types                                                        */
+/* ------------------------------------------------------------------ */
 
 export interface IconProps {
-  /** Width and height in px. Default 24. */
-  size?: number
-  className?: string
-  /** Outline icons only. Default 2. */
-  strokeWidth?: number
-  /** Accessible name. Without it the icon is decorative and hidden from screen readers. */
-  title?: string
+  /** Width and height in px (default 24) */
+  size?: number;
+  className?: string;
+  /** Outline thickness (default 2). Ignored by filled icons. */
+  strokeWidth?: number;
+  /** Pass a title only when the icon carries meaning on its own */
+  title?: string;
 }
 
-export type IconComponent = (props: IconProps) => JSX.Element
+export type IconComponent = (props: IconProps) => ReactNode;
 
-interface BaseIconProps extends IconProps {
-  variant: 'outline' | 'filled'
-  children: ReactNode
+/* ------------------------------------------------------------------ */
+/* Internal base: everything every icon shares                         */
+/* ------------------------------------------------------------------ */
+
+interface IconBaseProps extends IconProps {
+  /** Filled icons use fill instead of stroke */
+  filled?: boolean;
+  children: ReactNode;
 }
 
-/** Shared <svg> wrapper: sizing, paint mode and accessibility live here, once. */
-function BaseIcon({ size = 24, className, strokeWidth = 2, title, variant, children }: BaseIconProps) {
-  const titleId = useId()
-
-  const paint =
-    variant === 'outline'
-      ? {
-          fill: 'none',
-          stroke: 'currentColor',
-          strokeWidth,
-          strokeLinecap: 'round' as const,
-          strokeLinejoin: 'round' as const,
-        }
-      : { fill: 'currentColor' }
-
-  // Decorative: hidden from assistive tech and not focusable (old Edge/IE focused SVGs).
-  // Titled: exposed as an image named by its <title>. aria-labelledby makes the name reliable everywhere.
-  const a11y = title
-    ? { role: 'img', 'aria-labelledby': titleId }
-    : { 'aria-hidden': true, focusable: false }
+function IconBase({
+  size = 24,
+  className,
+  strokeWidth = 2,
+  title,
+  filled = false,
+  children,
+}: IconBaseProps) {
+  // Decorative icons are hidden from screen readers;
+  // icons with a title are announced as images.
+  const a11y: SVGProps<SVGSVGElement> = title
+    ? { role: 'img' }
+    : { 'aria-hidden': true, focusable: 'false' };
 
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
       width={size}
       height={size}
+      viewBox="0 0 24 24"
       className={className}
-      {...paint}
+      fill={filled ? 'currentColor' : 'none'}
+      stroke={filled ? 'none' : 'currentColor'}
+      strokeWidth={filled ? undefined : strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       {...a11y}
     >
-      {title && <title id={titleId}>{title}</title>}
+      {title && <title>{title}</title>}
       {children}
     </svg>
-  )
+  );
 }
+
+/* ------------------------------------------------------------------ */
+/* Outline icons                                                       */
+/* ------------------------------------------------------------------ */
 
 export function SyringeIcon(props: IconProps) {
   return (
-    <BaseIcon variant="outline" {...props}>
+    <IconBase {...props}>
       <path d="m18 2 4 4M17 7l3-3M19 9l-8.7 8.7a2 2 0 0 1-2.8 0l-.2-.2a2 2 0 0 1 0-2.8L16 6M9 11l4 4M5 19l-3 3" />
-    </BaseIcon>
-  )
+    </IconBase>
+  );
 }
 
 export function PulseIcon(props: IconProps) {
   return (
-    <BaseIcon variant="outline" {...props}>
+    <IconBase {...props}>
       <path d="M3 12h4l3-8 4 16 3-8h4" />
-    </BaseIcon>
-  )
+    </IconBase>
+  );
 }
 
 export function ChildIcon(props: IconProps) {
   return (
-    <BaseIcon variant="outline" {...props}>
+    <IconBase {...props}>
       <circle cx="12" cy="8" r="5" />
       <path d="M10 8h.01M14 8h.01M10.5 10.5c.8.6 2.2.6 3 0M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-    </BaseIcon>
-  )
+    </IconBase>
+  );
 }
 
 export function StethoscopeIcon(props: IconProps) {
   return (
-    <BaseIcon variant="outline" {...props}>
+    <IconBase {...props}>
       <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
       <path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4" />
       <circle cx="20" cy="10" r="2" />
-    </BaseIcon>
-  )
+    </IconBase>
+  );
 }
 
 export function CalendarCheckIcon(props: IconProps) {
   return (
-    <BaseIcon variant="outline" {...props}>
+    <IconBase {...props}>
       <rect x="3" y="4" width="18" height="18" rx="3" />
       <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
-    </BaseIcon>
-  )
+    </IconBase>
+  );
 }
+
+/* New for the services bento */
+
+export function VeinsIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12" />
+    </IconBase>
+  );
+}
+
+export function AllergyIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 22c4-3 6-6.5 6-10.5A6 6 0 0 0 12 5a6 6 0 0 0-6 6.5C6 15.5 8 19 12 22z" />
+      <path d="M12 5V2" />
+    </IconBase>
+  );
+}
+
+export function PlusCircleIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12h8M12 8v8" />
+    </IconBase>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Filled icons                                                        */
+/* ------------------------------------------------------------------ */
 
 export function HeartIcon(props: IconProps) {
   return (
-    <BaseIcon variant="filled" {...props}>
+    <IconBase {...props} filled>
       <path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z" />
-    </BaseIcon>
-  )
+    </IconBase>
+  );
 }
 
-/** The medical plus. */
 export function CrossIcon(props: IconProps) {
   return (
-    <BaseIcon variant="filled" {...props}>
+    <IconBase {...props} filled>
       <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" />
-    </BaseIcon>
-  )
+    </IconBase>
+  );
 }

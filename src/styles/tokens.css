@@ -17,6 +17,7 @@
   --teal-tint: #E6F6F5;
   --aqua: #00ADB3;
   --aqua-light: #7FE3E7;
+  --aqua-text: #00989E; /* aqua dark enough for large text on --bg (3.29:1) */
   --coral: #FF6B6B;
   --coral-deep: #E8574F;
 

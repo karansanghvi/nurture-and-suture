@@ -32,7 +32,8 @@ src/
   main.tsx, App.tsx          entry + routes
   styles/                    tokens.css, global.css, animations.css
   components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css)
-  components/ui/             Reveal; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
+  components/doctors/        DoctorCard (shared by Home and About)
+  components/ui/             Reveal, RingBadge, icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
   hooks/                     useInView.ts, usePageTitle.ts
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
   data/                      nav.ts, clinic.ts
@@ -60,6 +61,7 @@ src/
 | --teal-tint | #E6F6F5 |
 | --aqua | #00ADB3 |
 | --aqua-light | #7FE3E7 |
+| --aqua-text | #00989E (aqua for large text on --bg, 3.29:1; use instead of --aqua for text) |
 | --coral | #FF6B6B |
 | --coral-deep | #E8574F |
 | --footer-text | #CFE6E8 |

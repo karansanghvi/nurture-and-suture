@@ -6,6 +6,25 @@
   padding: 22px 24px 0;
 }
 
+/* Once scrolled, cover the transparent gap above and beside the pill so page content
+   doesn't show through: solid page colour across the top gap, fading out by the
+   pill's bottom edge. Off at the top of the page so the dot grid stays visible there.
+   z-index -1 keeps it behind the pill (the sticky header is its own stacking context). */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 22px, transparent);
+  opacity: 0;
+  transition: opacity .3s var(--ease-out);
+}
+
+.header:has(.scrolled)::before {
+  opacity: 1;
+}
+
 /* The pill itself. */
 .bar {
   display: flex;
