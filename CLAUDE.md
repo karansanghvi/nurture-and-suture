@@ -45,7 +45,7 @@ src/
 ## How the shell works
 - `App.tsx` uses BrowserRouter with one layout route. `Layout` renders: skip link, ScrollProgress, Background (`variant="home"` on `/`, otherwise `"inner"`), Header, `<main id="main">` + `<Outlet />`, Footer, ChatLauncher. It scrolls to the top when the pathname changes.
 - Every page calls `usePageTitle('About')` → "About | Nurture & Suture". Home calls `usePageTitle()` for the site default.
-- Background blob `top`s are absolute px values in `BLOB_TOPS` (Background.tsx). They assume Home is ≥ ~5000px tall and inner pages ≥ ~4400px before the footer. On shorter pages the lower blobs end up behind the opaque footer or clipped, so retune `BLOB_TOPS` when real pages land.
+- Background blob `top`s in `BLOB_TOPS` (Background.tsx) are percentages of the page height, so they follow the page on every screen size. Home places one blob behind each of Services, Doctors, Why us and Community. Keep the last blob at ≤ ~76% so it ends above the footer, and retune the inner values when real inner pages land.
 - Header menu state is "the path it was opened on", so a route change closes it with no effect. Keep that pattern (the react-hooks lint rules flag setState-in-effect).
 - Z-index scale: skip link 100, ScrollProgress 60, Header 50, ChatLauncher 40, Background -1 (inside Layout's isolated stacking context).
 

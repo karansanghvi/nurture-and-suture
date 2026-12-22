@@ -9,12 +9,15 @@ type BlobName = 'mint' | 'peach' | 'blue' | 'butter'
 const BLOBS: readonly BlobName[] = ['mint', 'peach', 'blue', 'butter']
 
 /**
- * Vertical position (px from the top of the page) of each blob, per page type.
- * Home is taller, so its blobs sit lower.
+ * Vertical position of each blob, as a % of the page height, per page type.
+ * Percentages follow the page as it gets taller on phones, so each blob stays behind
+ * the same section at every width. Keep the last one at ≤ ~76% so it ends above
+ * the opaque footer (the footer is roughly the last 11% of the page).
+ * Home: mint behind Services, peach behind Doctors, blue behind Why us, butter behind Community.
  */
 const BLOB_TOPS: Record<BackgroundVariant, Record<BlobName, number>> = {
-  home: { mint: 1050, peach: 2250, blue: 3700, butter: 4500 },
-  inner: { mint: 900, peach: 1900, blue: 3000, butter: 3900 },
+  home: { mint: 20.5, peach: 40, blue: 56.7, butter: 70.4 },
+  inner: { mint: 17.5, peach: 37, blue: 58.5, butter: 76 },
 }
 
 interface BackgroundProps {
@@ -33,7 +36,7 @@ export default function Background({ variant }: BackgroundProps) {
           key={name}
           className={`${styles.blob} ${styles[name]}`}
           // `top` changes with the variant, so it's the one inline (dynamic) value.
-          style={{ '--top': `${BLOB_TOPS[variant][name]}px` } as CSSProperties}
+          style={{ '--top': `${BLOB_TOPS[variant][name]}%` } as CSSProperties}
         />
       ))}
     </div>
