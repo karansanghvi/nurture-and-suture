@@ -119,12 +119,6 @@
     max-width: 100%; /* only shrinks when its column is narrower than 280px */
 }
 
-/* The global .stitch class sets its own stroke-dasharray, and any CSS rule beats an
-   SVG attribute, so the 14/14 pattern must be set here, not via strokeDasharray.
-   (14 + 14 = 28 = the march distance, so the loop stays seamless.) */
-.stitchLine path {
-    stroke-dasharray: 14 14;
-}
 
 /* ---------- Lead paragraph ---------- */
 .lead {
@@ -141,43 +135,6 @@
     flex-wrap: wrap;
     gap: 14px;
     align-items: center;   
-}
-
-.btnPrimary,
-.btnSecondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 17px;
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  transition: transform 0.25s var(--ease-out), background-color 0.25s, box-shadow 0.25s;
-}
-
-.btnPrimary {
-  background: var(--teal);
-  color: white;
-  padding: 18px 30px;
-}
-
-.btnPrimary:hover {
-    background: var(--teal-dark);
-    color: white;
-    transform: translateY(-2px);
-}
-
-.btnSecondary {
-  background: var(--surface);
-  color: var(--teal);
-  padding: 17px 28px;            
-  border: 1.5px solid #BFDDE0;
-}
-
-.btnSecondary:hover {
-  border-color: var(--teal);
-  color: var(--teal-dark);
-  transform: translateY(-2px);
 }
 
 /* ---------- Stats ---------- */

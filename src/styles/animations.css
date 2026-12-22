@@ -40,15 +40,15 @@
   animation: draw 3.5s ease-in-out infinite alternate;
 }
 
-/* Moving dashed "suture" line. The dash pattern (8 + 6 = 14) divides 28 evenly,
-   so the loop is seamless. To change the pattern, override stroke-dasharray in CSS (any
-   pattern summing to 14 or 28). A strokeDasharray attribute on the element will NOT win. */
+/* Moving dashed "suture" line. This class only animates: each element sets its own
+   dash pattern (a strokeDasharray attribute or stroke-dasharray in CSS).
+   The pattern must add up to 28 (or 14, 7…), the march distance, or the loop jumps.
+   Example: 14 14. */
 @keyframes march {
   to { stroke-dashoffset: -28; }
 }
 
 .stitch {
-  stroke-dasharray: 8 6;
   animation: march 1.4s linear infinite;
 }
 

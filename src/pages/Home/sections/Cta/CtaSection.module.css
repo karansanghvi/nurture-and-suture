@@ -1,0 +1,86 @@
+/* Width and side padding come from the global .container. */
+.section { padding-block: 20px 90px; }
+
+/* ---------- Panel (the Reveal) ---------- */
+.panel {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 44px 52px;
+  border-radius: 36px;
+  background: var(--blob-mint);
+}
+
+/* ---------- Stitched border ---------- */
+/* Sits 12px inside every edge. overflow: visible stops the 2px stroke being
+   clipped where it runs along the SVG's edges; pointer-events: none keeps it
+   from blocking clicks. */
+.border {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* rx 26 = panel radius 36 - 12px inset, so the corners run parallel to the panel's.
+   14 + 14 = 28 = the march distance, so the moving dashes loop without a jump. */
+.border rect {
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-dasharray: 14 14;
+  opacity: .45;
+}
+
+/* ---------- Content ---------- */
+/* position: relative puts both blocks above the absolutely positioned border. */
+.text {
+  position: relative;
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.accent { color: var(--teal); }
+
+.hours {
+  margin: 0;
+  font-size: 15.5px;
+  color: #2D5357;
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .section { padding-block: 8px 64px; }
+  .panel { padding: 32px 24px; }
+}
+
+/* Full-width, centred, stacked buttons on phones (same as the hero). */
+@media (max-width: 480px) {
+  .actions { flex: 1 1 100%; }
+
+  .actions > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import ButtonLink from '../../../../components/ui/ButtonLink';
 import styles from './Hero.module.css';
 import { ROTATING_WORDS } from './heroData';
 import { CLINIC } from '../../../../data/clinic';
@@ -67,14 +67,19 @@ export default function Hero() {
           {/* 4. Buttons */}
           <Reveal delay={300}>
             <div className={styles.actions}>
-              <Link to="/contact" className={`pulse ${styles.btnPrimary}`}>
-                <CalendarCheckIcon size={18} />
+              <ButtonLink
+                to="/contact"
+                variant="primary"
+                size="lg"
+                icon={<CalendarCheckIcon size={18} />}
+                className="pulse"
+              >
                 Book appointment
-              </Link>
+              </ButtonLink>
 
-              <a href={CLINIC.phone.href} className={styles.btnSecondary}>
+              <ButtonLink href={CLINIC.phone.href} variant="secondary" size="lg">
                 Call {CLINIC.phone.display}
-              </a>
+              </ButtonLink>
             </div>
           </Reveal>
         </div>

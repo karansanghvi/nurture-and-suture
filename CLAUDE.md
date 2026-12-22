@@ -35,7 +35,7 @@ src/
   styles/                    tokens.css, global.css, animations.css
   components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css)
   components/doctors/        DoctorCard (shared by Home and About)
-  components/ui/             Reveal, RingBadge, icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
+  components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
   hooks/                     useInView.ts, usePageTitle.ts
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
   data/                      nav.ts, clinic.ts
@@ -84,7 +84,7 @@ src/
 
 ## Global utility classes
 - `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.grid-quad` (4-up card grid: 4 columns, 2 × 2 from 560–1123px, 1 below; used by WhyUs and Community, not the bento), `.sr-only`
-- `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
+- `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` (animation only: set the dash pattern per element, summing to 28, e.g. 14 14) `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
 
 ## Phases
 - **Phase 1 (current):** setup and the shared foundation (background, scroll progress, header, footer, chat launcher, layout, routing, animation utilities). Pages are placeholders.
