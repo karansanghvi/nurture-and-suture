@@ -8,7 +8,7 @@ import styles from './CommunitySection.module.css';
  * (health camps, talks and donations) linking to Programs / Social Work.
  *
  * Each <li> is a <Reveal> and IS the grid cell; the card Link inside fills it.
- * Reveal moves the <li>, and the global "lift" class moves the Link.
+ * Reveal moves the <li>; on hover/focus only the photo panel lifts (see the CSS).
  */
 /* Caption split: everything up to the last word (with its trailing space), and the last word. */
 const leadWords = (text: string) => text.slice(0, text.lastIndexOf(' ') + 1);
@@ -39,7 +39,7 @@ export default function CommunitySection() {
       <ul className={`grid-quad ${styles.grid}`} role="list">
         {COMMUNITY_EVENTS.map(({ title, to, tone, photo }, i) => (
           <Reveal as="li" key={title} delay={i * 80} className={styles.cell}>
-            <Link to={to} className={`lift ${styles.card}`}>
+            <Link to={to} className={styles.card}>
               <div className={`${styles.panel} ${styles[tone]}`}>
                 {/* alt="": the caption below already names the event. */}
                 {photo && (

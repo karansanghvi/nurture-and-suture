@@ -71,6 +71,18 @@
   aspect-ratio: 4 / 3;
   border-radius: 22px;
   overflow: hidden;
+  transition:
+    transform .35s var(--ease-out),
+    box-shadow .35s var(--ease-out);
+}
+
+/* Hover/focus lifts only the photo. The global .lift isn't used here: the link has
+   no background, so its shadow drew a pale box around photo + caption.
+   (overflow: hidden clips the panel's children, not its own shadow.) */
+.card:hover .panel,
+.card:focus-visible .panel {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
 }
 
 .photo {
@@ -87,8 +99,9 @@
 
 .nowrap { white-space: nowrap; }
 
-/* The arrow sits inside the caption span, not directly in the link, so the
-   global focus nudge (a:focus-visible > .arr) misses it; add it here. */
+/* The arrow sits inside the caption, not directly in the link, so the global
+   nudge rules (a:hover > .arr, .lift:hover .arr) miss it; add them here. */
+.card:hover :global(.arr),
 .card:focus-visible :global(.arr) { transform: translateX(5px); }
 
 /* Tones */
