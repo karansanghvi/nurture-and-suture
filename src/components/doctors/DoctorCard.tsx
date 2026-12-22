@@ -16,17 +16,19 @@ const TILT_CLASS = {
 
 /**
  * Doctor profile card: cutout photo on a coloured panel, name, "since" pill,
- * specialty, hospital affiliations and a profile link.
+ * specialty and a profile link.
  * Used on the Home page; the About page will reuse it.
  */
 export default function DoctorCard({ doctor, tilt = 'none' }: DoctorCardProps) {
-  const { name, specialty, since, affiliations, photo, photoAlt, tone } = doctor;
+  const { name, specialty, since, photo, photoAlt, tone } = doctor;
   const classes = [styles.card, styles[tone], TILT_CLASS[tilt]].filter(Boolean).join(' ');
 
   return (
     <article className={classes}>
-      {/* No width/height attributes: aspect-ratio in the CSS reserves the space. */}
-      <img className={styles.photo} src={photo} alt={photoAlt} loading="lazy" decoding="async" />
+      {/* The panel reserves the space (aspect-ratio), so the img needs no width/height. */}
+      <div className={styles.photoPanel}>
+        <img className={styles.photo} src={photo} alt={photoAlt} loading="lazy" decoding="async" />
+      </div>
 
       <div className={styles.body}>
         <div className={styles.top}>
@@ -35,12 +37,6 @@ export default function DoctorCard({ doctor, tilt = 'none' }: DoctorCardProps) {
         </div>
 
         <p className={styles.specialty}>{specialty}</p>
-
-        <ul className={styles.affiliations} aria-label="Hospital affiliations">
-          {affiliations.map((place) => (
-            <li key={place}>{place}</li>
-          ))}
-        </ul>
 
         <Link to="/about" className={styles.link}>
           Read profile<span className="sr-only"> of {name}</span>{' '}

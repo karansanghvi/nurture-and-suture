@@ -35,15 +35,36 @@
 }
 
 /* ---------- Photo ---------- */
-/* The cutout is transparent: the tone colour behind it is the panel it stands on.
-   contain + bottom keeps the whole figure visible, standing on the panel's edge. */
+/* Coloured panel the transparent cutout stands on (tone colour set below).
+   The photo sits centred on the panel's bottom edge. */
+.photoPanel {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+/* Full panel height, natural width. max-height stops it growing much past the
+   493px-wide source photos on wide single-column cards. */
 .photo {
   display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  object-position: center bottom;
-  border-radius: 22px;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 480px;
+  /* The source cutouts end in hard vertical edges at the shoulders and a pale band
+     at the bottom. Fade the left/right edges and the bottom into the panel.
+     The two gradients are intersected, so a pixel shows only where both allow it. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to top, transparent 0%, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to top, transparent 0%, #000 22%);
+  mask-composite: intersect;
 }
 
 /* ---------- Body ---------- */
@@ -81,23 +102,6 @@
   font-weight: 700;
 }
 
-.affiliations {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.affiliations li {
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-}
-
 .link {
   align-self: flex-start;
   margin-top: 4px;
@@ -110,10 +114,10 @@
 .link:focus-visible :global(.arr) { transform: translateX(5px); }
 
 /* ---------- Tones ---------- */
-.mint .photo { background: var(--blob-mint); }
+.mint .photoPanel { background: var(--blob-mint); }
 .mint .since { background: var(--blob-mint); color: var(--teal); }
 .mint .specialty { color: #0E7C86; }
 
-.peach .photo { background: var(--blob-peach); }
+.peach .photoPanel { background: var(--blob-peach); }
 .peach .since { background: var(--blob-peach); color: #8A2E27; }
 .peach .specialty { color: #C2453D; }

@@ -24,6 +24,7 @@ export interface Doctor {
   specialty: string
   /** Year they started practising */
   since: number
+  /** Not shown on the Home page cards; kept for the About page. */
   affiliations: readonly string[]
   /** Transparent cutout photo (imported .webp) */
   photo: string
