@@ -1,6 +1,6 @@
-/* Width and side padding come from the global .container. */
+/* Width and side padding come from the global .container; --section-space above. */
 .section {
-  padding-block: 90px 110px;
+  padding-block: var(--section-space) 0;
   /* The tilted cards' corners poke out slightly; clip them without making
      a scroll container. */
   overflow-x: clip;
@@ -15,13 +15,7 @@
   margin-bottom: 56px;
 }
 
-.title {
-  flex: 1 1 500px;
-  margin: 0;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.04;
-  font-weight: 800;
-}
+.title { flex: 1 1 500px; } /* type: global .section-title */
 
 .accent { color: var(--aqua-text); }
 
@@ -34,7 +28,12 @@
   gap: 36px;
 }
 
+/* Two columns: the right card sits 28px lower (DoctorCard tiltRight), so add that
+   below the section to keep the gap to the next one equal to --section-space. */
+@media (min-width: 980px) {
+  .section { padding-bottom: 28px; }
+}
+
 @media (max-width: 768px) {
-  .section { padding-block: 64px 72px; }
   .head { margin-bottom: 36px; }
 }

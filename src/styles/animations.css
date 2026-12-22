@@ -231,17 +231,18 @@
   box-shadow: var(--shadow-lift);
 }
 
-/* Arrow that nudges right when its card, link or button is hovered or focused. */
+/* Arrow that nudges right when its card, link or button is hovered or focused.
+   Matches an .arr anywhere inside the link/button, not just a direct child. */
 .arr {
   display: inline-block;
   transition: transform .35s var(--ease-out);
 }
 
 .lift:hover .arr,
-a:hover > .arr,
-a:focus-visible > .arr,
-button:hover > .arr,
-button:focus-visible > .arr {
+a:hover .arr,
+a:focus-visible .arr,
+button:hover .arr,
+button:focus-visible .arr {
   transform: translateX(5px);
 }
 

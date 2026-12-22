@@ -17,7 +17,7 @@ export default function FlatCard({
 }: FloatCardProps) {
   return (
     <div className={`${styles.card} ${className}`}>
-      <span className={`${styles.tile} ${styles[tone]}`}>
+      <span className={`tone-${tone} ${styles.tile} ${styles[tone]}`}>
         <Icon size={20} strokeWidth={2.2} className={iconClassName} />
       </span>
       <span className={styles.text}>

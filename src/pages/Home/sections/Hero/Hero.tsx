@@ -64,7 +64,7 @@ export default function Hero() {
           </p>
 
           {/* 4. Buttons */}
-          <div className={styles.actions}>
+          <div className={`button-row ${styles.actions}`}>
             <ButtonLink
               to="/contact"
               variant="primary"

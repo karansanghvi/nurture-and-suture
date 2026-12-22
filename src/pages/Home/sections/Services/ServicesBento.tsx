@@ -16,7 +16,7 @@ export default function ServicesBento() {
   return (
     <section aria-labelledby="services-title" className={`container ${styles.section}`}>
       <Reveal className={styles.head}>
-        <h2 id="services-title" className={`h ${styles.title}`}>
+        <h2 id="services-title" className={`h section-title ${styles.title}`}>
           Care for every<br />stage of life<span className={styles.dot}>.</span>
         </h2>
         <p className={styles.intro}>
@@ -48,7 +48,7 @@ export default function ServicesBento() {
 
         {/* Big card: paediatric */}
         <Reveal delay={100} className={`${styles.cell} ${styles.big}`}>
-          <Link to="/services" className={`lift ${styles.card} ${styles.feature} ${styles.paed}`}>
+          <Link to="/services" className={`lift tone-peach ${styles.card} ${styles.feature} ${styles.paed}`}>
             <span className={styles.eyebrow}>Paediatric · Dr. Jagruti Sanghvi</span>
             <PaediatricIllustration className={styles.art} />
             <div className={styles.body}>
@@ -69,7 +69,7 @@ export default function ServicesBento() {
         {/* Small tiles, staggered after the big cards */}
         {SERVICE_TILES.map(({ title, subtitle, to, Icon, tone }, i) => (
           <Reveal key={to} delay={150 + i * 60} className={styles.cell}>
-            <Link to={to} className={`lift ${styles.card} ${styles.tile} ${styles[tone]}`}>
+            <Link to={to} className={`lift tone-${tone} ${styles.card} ${styles.tile} ${styles[tone]}`}>
               <Icon size={32} strokeWidth={1.8} />
               <div className={styles.tileText}>
                 <h3 className={`h ${styles.tileTitle}`}>{title}</h3>

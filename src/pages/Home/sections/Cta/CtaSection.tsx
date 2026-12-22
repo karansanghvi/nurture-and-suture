@@ -11,7 +11,7 @@ import styles from './CtaSection.module.css';
 export default function CtaSection() {
   return (
     <section aria-labelledby="cta-title" className={`container ${styles.section}`}>
-      <Reveal className={styles.panel}>
+      <Reveal className={`tone-mint ${styles.panel}`}>
         {/* Dashed border 12px inside the panel. The dash pattern and colour are set
             in the CSS; the global .stitch class only makes the dashes march. */}
         <svg className={styles.border} aria-hidden="true" focusable="false">
@@ -25,7 +25,7 @@ export default function CtaSection() {
           <p className={styles.hours}>{`${CLINIC.hours} · Evenings by appointment`}</p>
         </div>
 
-        <div className={styles.actions}>
+        <div className={`button-row ${styles.actions}`}>
           <ButtonLink to="/contact" variant="primary">
             Book appointment
           </ButtonLink>

@@ -112,6 +112,37 @@ a:hover {
   .grid-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Section heading (the h2 of each Home section). Use with .h: className="h section-title".
+   Modules add only layout bits (max-width, margins, flex). */
+.section-title {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.04;
+  font-weight: 800;
+}
+
+/* Pastel tone backgrounds shared by cards, tiles and panels. Text/icon colours that
+   go with each tone stay in the component's module. */
+.tone-mint { background: var(--blob-mint); }
+.tone-peach { background: var(--blob-peach); }
+.tone-blue { background: var(--blob-blue); }
+.tone-butter { background: var(--blob-butter); }
+
+/* Row of ButtonLinks (e.g. Book + Call). Set the gap in the module. On phones the
+   buttons go full width, stacked and centred. */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .button-row > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
 /* Visually hidden but still read by screen readers. */
 .sr-only {
   position: absolute;

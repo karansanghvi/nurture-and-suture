@@ -1,5 +1,5 @@
 /* Width and side padding come from the global .container. */
-.section { padding-block: 110px 80px; }
+.section { padding-block: var(--section-space) 0; }
 
 /* ---------- Header ---------- */
 .head {
@@ -11,13 +11,7 @@
   margin-bottom: 48px;
 }
 
-.title {
-  max-width: 640px;
-  margin: 0;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.04;
-  font-weight: 800;
-}
+.title { max-width: 640px; } /* type: global .section-title */
 
 .stats {
   display: flex;
@@ -99,20 +93,10 @@
 
 .nowrap { white-space: nowrap; }
 
-/* The arrow sits inside the caption, not directly in the link, so the global
-   nudge rules (a:hover > .arr, .lift:hover .arr) miss it; add them here. */
-.card:hover :global(.arr),
-.card:focus-visible :global(.arr) { transform: translateX(5px); }
 
-/* Tones */
-.mint { background: var(--blob-mint); }
-.peach { background: var(--blob-peach); }
-.blue { background: var(--blob-blue); }
-.butter { background: var(--blob-butter); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  .section { padding-block: 72px 56px; }
   .head { margin-bottom: 32px; }
   .statNumber { font-size: 40px; }
 }

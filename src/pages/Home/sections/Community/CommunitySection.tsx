@@ -18,7 +18,7 @@ export default function CommunitySection() {
   return (
     <section aria-labelledby="community-title" className={`container ${styles.section}`}>
       <Reveal className={styles.head}>
-        <h2 id="community-title" className={`h ${styles.title}`}>
+        <h2 id="community-title" className={`h section-title ${styles.title}`}>
           Care that goes<br />beyond the clinic
         </h2>
 
@@ -40,7 +40,7 @@ export default function CommunitySection() {
         {COMMUNITY_EVENTS.map(({ title, to, tone, photo }, i) => (
           <Reveal as="li" key={title} delay={i * 80} className={styles.cell}>
             <Link to={to} className={styles.card}>
-              <div className={`${styles.panel} ${styles[tone]}`}>
+              <div className={`tone-${tone} ${styles.panel}`}>
                 {/* alt="": the caption below already names the event. */}
                 {photo && (
                   <img className={styles.photo} src={photo} alt="" loading="lazy" decoding="async" />

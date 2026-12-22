@@ -1,14 +1,12 @@
 /* Vertical spacing here; width and side padding come from the global .container
    on the inner wrapper. */
-.section { padding-block: 110px; }
+.section { padding-block: var(--section-space) 0; }
 
 /* ---------- Heading ---------- */
+/* Type: global .section-title (this margin overrides its margin: 0). */
 .title {
   max-width: 760px;
   margin: 0 0 48px;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.04;
-  font-weight: 800;
 }
 
 /* --coral-deep, not --coral: #FF6B6B is too light on --bg (coral-deep is 3.36:1). */
@@ -66,7 +64,6 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  .section { padding-block: 72px; }
   .title { margin-bottom: 32px; }
   .card { padding: 24px; }
   .number { font-size: 48px; }

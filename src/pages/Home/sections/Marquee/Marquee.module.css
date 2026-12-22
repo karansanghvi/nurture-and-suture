@@ -1,6 +1,7 @@
 .wrap {
     overflow-x: clip;
-    padding: 24px 0;
+    /* No vertical padding: the space above and below comes from --section-space
+       on the hero and the next section. */
 }
 
 .band {

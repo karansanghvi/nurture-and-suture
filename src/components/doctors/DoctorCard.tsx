@@ -26,14 +26,14 @@ export default function DoctorCard({ doctor, tilt = 'none' }: DoctorCardProps) {
   return (
     <article className={classes}>
       {/* The panel reserves the space (aspect-ratio), so the img needs no width/height. */}
-      <div className={styles.photoPanel}>
+      <div className={`tone-${tone} ${styles.photoPanel}`}>
         <img className={styles.photo} src={photo} alt={photoAlt} loading="lazy" decoding="async" />
       </div>
 
       <div className={styles.body}>
         <div className={styles.top}>
           <h3 className={`h ${styles.name}`}>{name}</h3>
-          <span className={styles.since}>Since {since}</span>
+          <span className={`tone-${tone} ${styles.since}`}>Since {since}</span>
         </div>
 
         <p className={styles.specialty}>{specialty}</p>

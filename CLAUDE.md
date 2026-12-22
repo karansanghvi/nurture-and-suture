@@ -20,7 +20,7 @@ The design is 1440px wide. The owner writes parts of the code too, so keep code 
 - **Keyframes live only in `src/styles/animations.css`.** CSS Modules reference them by name through `global(name)`, for example `animation-name: global(drift)` (inside a value this is the function form with no leading colon; `:global(...)` there is a syntax error). Never declare `@keyframes` in a module.
 - Every animation and transition must be turned off under `prefers-reduced-motion: reduce`. `global.css` has a global rule for this, so don't override it.
 - Scroll-driven CSS (`animation-timeline: view()` / `scroll()`) goes **only** inside `@supports (animation-timeline: view())`. Everywhere else the fallback is `hooks/useInView.ts` (IntersectionObserver) or a passive scroll listener with rAF.
-- Sections use the global .container for width and side padding; modules only set vertical spacing.
+- Sections use the global .container for width and side padding; modules only set vertical spacing, with `padding-block` (never the `padding` shorthand, which would wipe the container's side padding). Home sections after the hero use `padding-block: var(--section-space) 0`, so each gap between sections is one --section-space.
 - Sections rise into view through `<Reveal>` (`components/ui/Reveal.tsx`).
 - Accessibility: use semantic elements, give icon-only buttons an `aria-label`, mark decorative elements `aria-hidden`, and keep focus styles visible (global `:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px }`, white inside the teal footer; aqua fails 3:1 contrast, so don't use it for focus rings).
 - Mobile-first. Breakpoints are `max-width: 1024px` and `max-width: 768px` (plus 480px for small tweaks). There must be no horizontal scroll at 375px.
@@ -78,13 +78,14 @@ src/
 | --radius-pill | 999px |
 | --radius-lg | 44px |
 | --container | 1200px |
+| --section-space | clamp(72px, 9vw, 120px) (gap between Home sections) |
 | --shadow-card | 0 12px 32px -18px rgba(17,96,105,.35) |
 | --shadow-lift | 0 30px 60px -28px rgba(17,96,105,.45) |
 | --ease-out | cubic-bezier(.2,.8,.2,1) |
 
 ## Global utility classes
-- `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.grid-quad` (4-up card grid: 4 columns, 2 × 2 from 560–1123px, 1 below; used by WhyUs and Community, not the bento), `.sr-only`
-- `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` (animation only: set the dash pattern per element, summing to 28, e.g. 14 14) `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
+- `global.css`: `.h` (heading font, letter-spacing -0.035em), `.section-title` (section h2 size/weight; use as `h section-title`), `.tone-mint` / `.tone-peach` / `.tone-blue` / `.tone-butter` (pastel backgrounds; modules keep the matching text colours), `.button-row` (flex row of ButtonLinks, stacked full width under 480px; set the gap in the module), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.grid-quad` (4-up card grid: 4 columns, 2 × 2 from 560–1123px, 1 below; used by WhyUs and Community, not the bento), `.sr-only`
+- `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` (animation only: set the dash pattern per element, summing to 28, e.g. 14 14) `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` (an `.arr` anywhere inside a hovered/focused link or button nudges right; no module copies needed) `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
 
 ## Phases
 - **Phase 1 (current):** setup and the shared foundation (background, scroll progress, header, footer, chat launcher, layout, routing, animation utilities). Pages are placeholders.

@@ -109,15 +109,11 @@
   text-decoration: none;
 }
 
-/* The global rule only nudges an arrow that is a direct child of the link. It is
-   one here, but the rule is repeated so the card doesn't depend on that. */
-.link:focus-visible :global(.arr) { transform: translateX(5px); }
 
 /* ---------- Tones ---------- */
-.mint .photoPanel { background: var(--blob-mint); }
-.mint .since { background: var(--blob-mint); color: var(--teal); }
+/* Panel and pill backgrounds: global .tone-* classes (set in the TSX). */
+.mint .since { color: var(--teal); }
 .mint .specialty { color: #0E7C86; }
 
-.peach .photoPanel { background: var(--blob-peach); }
-.peach .since { background: var(--blob-peach); color: #8A2E27; }
+.peach .since { color: #8A2E27; }
 .peach .specialty { color: #C2453D; }

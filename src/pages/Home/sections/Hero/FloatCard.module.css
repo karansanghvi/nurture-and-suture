@@ -18,8 +18,8 @@
   display: grid;
   place-items: center;
 }
-.mint  { background: var(--blob-mint);  color: var(--teal); }
-.peach { background: var(--blob-peach); color: var(--coral-deep); }
+.mint  { color: var(--teal); }       /* backgrounds: global .tone-* */
+.peach { color: var(--coral-deep); }
 
 .text {
   display: flex;

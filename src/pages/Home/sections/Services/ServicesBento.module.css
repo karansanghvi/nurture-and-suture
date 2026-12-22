@@ -1,6 +1,6 @@
 /* ---------- Section ---------- */
 /* Width and side padding come from the global .container. */
-.section { padding-block: 120px 60px; }
+.section { padding-block: var(--section-space) 0; }
 
 /* ---------- Header ---------- */
 .head {
@@ -12,13 +12,7 @@
   margin-bottom: 44px;
 }
 
-.title {
-  max-width: 620px;
-  margin: 0;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.04;
-  font-weight: 800;
-}
+.title { max-width: 620px; } /* type: global .section-title */
 
 .dot { color: var(--coral); }
 
@@ -59,9 +53,6 @@
   text-decoration: none;
 }
 
-/* The global rule only nudges an arrow that is a direct child of the link;
-   here it sits inside the CTA span, so keyboard focus needs its own rule. */
-.card:focus-visible :global(.arr) { transform: translateX(5px); }
 
 /* ---------- Big feature cards ---------- */
 .feature {
@@ -112,7 +103,7 @@
 .surgical .featureText { color: #CDE7E9; }
 .surgical .cta { color: var(--aqua-light); }
 
-.paed { background: var(--blob-peach); color: #4A1612; }
+.paed { color: #4A1612; } /* background: global .tone-peach */
 .paed .eyebrow { color: #B4382F; }
 .paed .featureText { color: #6E2C26; }
 .paed .cta { color: #B4382F; }
@@ -156,17 +147,17 @@
   font-weight: 700;
 }
 
-/* Tones: background / text / icon colour (icons use currentColor) */
-.butter { background: var(--blob-butter); color: #4A3300; }
+/* Tone text and icon colours (icons use currentColor). Backgrounds: global .tone-* */
+.butter { color: #4A3300; }
 .butter svg { color: #8A5A00; }
 
-.mint { background: var(--blob-mint); color: #0B3B3A; }
+.mint { color: #0B3B3A; }
 .mint svg { color: var(--teal); }
 
-.blue { background: var(--blob-blue); color: #0B2F55; }
+.blue { color: #0B2F55; }
 .blue svg { color: #1F4F8A; }
 
-.peach { background: var(--blob-peach); color: #4A1612; }
+.peach { color: #4A1612; }
 .peach svg { color: #B4382F; }
 
 /* ---------- "See all" bar ---------- */
@@ -207,13 +198,7 @@
   font-size: 26px;
 }
 
-.seeAll:focus-visible :global(.arr) { transform: translateX(5px); }
-
 /* ---------- Responsive ---------- */
-@media (max-width: 768px) {
-  .section { padding-block: 72px 40px; }
-}
-
 /* Below the width where four columns fit (4 x 250px + gaps + 32px side
    padding = 1124px), auto-fit would give three columns. Two tiles would then
    sit beside the big cards and stretch to their height. Fix it at two

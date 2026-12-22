@@ -14,7 +14,7 @@ export default function WhyUsSection() {
     <section aria-labelledby="whyus-title" className={styles.section}>
       <div className="container">
         <Reveal>
-          <h2 id="whyus-title" className={`h ${styles.title}`}>
+          <h2 id="whyus-title" className={`h section-title ${styles.title}`}>
             Why patients from across the city <span className={styles.accent}>choose us</span>
           </h2>
         </Reveal>
