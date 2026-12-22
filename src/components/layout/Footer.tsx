@@ -34,7 +34,7 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
+      <div className={`container ${styles.inner}`}>
         <div className={styles.grid}>
           <div className={styles.col}>
             <p className={`h ${styles.brand}`}>{CLINIC.name}</p>

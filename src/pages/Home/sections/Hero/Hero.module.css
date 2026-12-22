@@ -1,6 +1,5 @@
 .hero {
     position: relative;
-    padding: 0 20px;
     /* The rotating square layers in HeroVisual (.spin ring + orbit) poke their corners
        ~√2× wider while turning, which made the page scroll sideways on phones.
        `clip` (not `hidden`) trims that without creating a scroll container. */
@@ -8,9 +7,8 @@
 }
 
 .inner {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 6px 8px 96px;
+    /* Width and side padding come from the global .container. */
+    padding-block: 6px 96px;
     display: flex;
     flex-wrap: wrap;
     gap: 40px;
@@ -46,7 +44,7 @@
 }
 
 @media (max-width: 768px) {
-  .inner { padding: 40px 0 64px; }
+  .inner { padding-block: 40px 64px; }
 }
 
 /* ---------- Badge pill ---------- */

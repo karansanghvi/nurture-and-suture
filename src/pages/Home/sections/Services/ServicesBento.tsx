@@ -14,7 +14,7 @@ import styles from './ServicesBento.module.css';
  */
 export default function ServicesBento() {
   return (
-    <section aria-labelledby="services-title" className={styles.section}>
+    <section aria-labelledby="services-title" className={`container ${styles.section}`}>
       <Reveal className={styles.head}>
         <h2 id="services-title" className={`h ${styles.title}`}>
           Care for every<br />stage of life<span className={styles.dot}>.</span>

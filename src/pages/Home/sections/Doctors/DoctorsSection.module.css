@@ -1,7 +1,6 @@
+/* Width and side padding come from the global .container. */
 .section {
-  max-width: var(--container);
-  margin-inline: auto;
-  padding: 90px 32px 110px;
+  padding-block: 90px 110px;
   /* The tilted cards' corners poke out slightly; clip them without making
      a scroll container. */
   overflow-x: clip;
@@ -36,6 +35,6 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding: 64px 20px 72px; }
+  .section { padding-block: 64px 72px; }
   .head { margin-bottom: 36px; }
 }

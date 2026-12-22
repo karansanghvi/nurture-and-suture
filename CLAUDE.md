@@ -20,10 +20,12 @@ The design is 1440px wide. The owner writes parts of the code too, so keep code 
 - **Keyframes live only in `src/styles/animations.css`.** CSS Modules reference them by name through `global(name)`, for example `animation-name: global(drift)` (inside a value this is the function form with no leading colon; `:global(...)` there is a syntax error). Never declare `@keyframes` in a module.
 - Every animation and transition must be turned off under `prefers-reduced-motion: reduce`. `global.css` has a global rule for this, so don't override it.
 - Scroll-driven CSS (`animation-timeline: view()` / `scroll()`) goes **only** inside `@supports (animation-timeline: view())`. Everywhere else the fallback is `hooks/useInView.ts` (IntersectionObserver) or a passive scroll listener with rAF.
+- Sections use the global .container for width and side padding; modules only set vertical spacing.
 - Sections rise into view through `<Reveal>` (`components/ui/Reveal.tsx`).
 - Accessibility: use semantic elements, give icon-only buttons an `aria-label`, mark decorative elements `aria-hidden`, and keep focus styles visible (`outline: 2px solid var(--aqua); outline-offset: 3px`).
 - Mobile-first. Breakpoints are `max-width: 1024px` and `max-width: 768px` (plus 480px for small tweaks). There must be no horizontal scroll at 375px.
 - Content data (nav links, clinic contact details, doctors) lives in `src/data/`, never hard-coded in components.
+  Data used by only one section can live beside it as `<name>Data.ts` (e.g. `Services/bentoData.ts`, `WhyUs/whyUsData.ts`); move it to `src/data/` once a second page needs it.
 - Images live in `src/nurture-suture-assets/` (see its README and manifest.json, which has alt text). Use the `.webp` versions on the web. Don't rename or move these files.
 
 ## Folder structure
@@ -81,7 +83,7 @@ src/
 | --ease-out | cubic-bezier(.2,.8,.2,1) |
 
 ## Global utility classes
-- `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container`, `.sr-only`
+- `global.css`: `.h` (heading font, letter-spacing -0.035em), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.sr-only`
 - `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
 
 ## Phases

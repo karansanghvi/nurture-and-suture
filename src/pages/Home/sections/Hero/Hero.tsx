@@ -9,7 +9,7 @@ import { CalendarCheckIcon } from '../../../../components/ui/icons';
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.inner}>
+      <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           {/* 1. Badge */}
           <Reveal>

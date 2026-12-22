@@ -11,7 +11,7 @@ import styles from './DoctorsSection.module.css';
  */
 export default function DoctorsSection() {
   return (
-    <section aria-labelledby="doctors-title" className={styles.section}>
+    <section aria-labelledby="doctors-title" className={`container ${styles.section}`}>
       <Reveal className={styles.head}>
         <RingBadge text="25+ YEARS OF CARE ✚ SINCE 2001 ✚ " label="25 plus years of care, since 2001" />
         <h2 id="doctors-title" className={`h ${styles.title}`}>

@@ -1,9 +1,6 @@
 /* ---------- Section ---------- */
-.section {
-  max-width: var(--container);
-  margin-inline: auto;
-  padding: 120px 32px 60px;
-}
+/* Width and side padding come from the global .container. */
+.section { padding-block: 120px 60px; }
 
 /* ---------- Header ---------- */
 .head {
@@ -214,7 +211,7 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  .section { padding: 72px 20px 40px; }
+  .section { padding-block: 72px 40px; }
 }
 
 /* Below the width where four columns fit (4 x 250px + gaps + 32px side

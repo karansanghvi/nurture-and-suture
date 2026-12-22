@@ -82,11 +82,19 @@ a:hover {
   line-height: 1.05;
 }
 
+/* Page width + side padding for every section (the padding sits inside the
+   max-width, so content is var(--container) - 64px wide on desktop).
+   Section modules set only their vertical spacing: use padding-block, never the
+   padding shorthand, or the module (loaded later) would wipe these side paddings. */
 .container {
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: 32px;
+}
+
+@media (max-width: 768px) {
+  .container { padding-inline: 20px; }
 }
 
 /* Visually hidden but still read by screen readers. */
