@@ -40,6 +40,15 @@
   animation: draw 3.5s ease-in-out infinite alternate;
 }
 
+/* With the animation off, the dash would stay in its start state (hidden).
+   Show the whole line instead. */
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Moving dashed "suture" line. This class only animates: each element sets its own
    dash pattern (a strokeDasharray attribute or stroke-dasharray in CSS).
    The pattern must add up to 28 (or 14, 7…), the march distance, or the loop jumps.
@@ -160,6 +169,12 @@
   border: 2px solid var(--aqua);
   pointer-events: none;
   animation: ring 3.5s ease-out infinite;
+}
+
+/* The ring is decorative. Without its animation it would sit there as a permanent
+   outline that looks like a focus ring, so remove it. */
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after { display: none; }
 }
 
 /* ---------- Marquee ----------

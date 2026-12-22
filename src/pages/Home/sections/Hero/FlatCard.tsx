@@ -22,7 +22,7 @@ export default function FlatCard({
       </span>
       <span className={styles.text}>
         <b className={styles.title}>{title}</b>
-        <p className={styles.subtitle}>{subtitle}</p>
+        <span className={styles.subtitle}>{subtitle}</span>
       </span>
     </div>
   )

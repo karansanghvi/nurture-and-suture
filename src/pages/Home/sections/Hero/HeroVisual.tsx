@@ -1,12 +1,13 @@
 import styles from './HeroVisual.module.css';
-import doctorsImg from '../../../../nurture-suture-assets/illustrations/doctors-3d.png';
+import doctorsImg from '../../../../nurture-suture-assets/illustrations/doctors-3d.webp';
 import { ORBIT_BADGES, TWINKLES } from './heroData';
 import { PulseIcon, HeartIcon, CrossIcon } from '../../../../components/ui/icons';
 import FlatCard from './FlatCard';
 
 export default function HeroVisual() {
   return (
-    <div className={styles.stage}>
+    // "para": the global scroll-driven parallax (wide screens, supporting browsers only)
+    <div className={`para ${styles.stage}`}>
       {/* 1. Dashed ring, slowly rotating */}
         <svg className={`spin ${styles.layer}`} viewBox="0 0 520 520" aria-hidden="true">
             <circle
@@ -68,8 +69,6 @@ export default function HeroVisual() {
             className={`bob2 ${styles.cardPaed}`}
             iconClassName="beat"
         />
-
-        <div className={`para ${styles.stage}`}></div>
     </div>
   );
 }

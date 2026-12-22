@@ -11,16 +11,17 @@ export default function Hero() {
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          {/* 1. Badge */}
-          <Reveal>
-            <p className={styles.badge}>
-              <span className={styles.badgeTag}>ISO 9001:2015</span>
-              Surgical &amp; Paediatric Clinic · Vile Parle (W), Mumbai
-            </p>
-          </Reveal>
+          {/* The text blocks render straight away (no Reveal): they're the first thing
+              on screen, so fading them in would only delay the main content. */}
 
-          {/* 2. Headline + stitch line (together, so the line stays tucked under) */}
-          <Reveal delay={100}>
+          {/* 1. Badge */}
+          <p className={styles.badge}>
+            <span className={styles.badgeTag}>ISO 9001:2015</span>
+            Surgical &amp; Paediatric Clinic · Vile Parle (W), Mumbai
+          </p>
+
+          {/* 2. Headline + stitch line (grouped, so the line stays tucked under) */}
+          <div>
             <h1 id="hero-title" className={`h ${styles.title}`}>
               Trusted
               <span className="sr-only"> surgical and paediatric care</span>
@@ -54,34 +55,30 @@ export default function Hero() {
                 strokeDasharray="14 14"
               />
             </svg>
-          </Reveal>
+          </div>
 
           {/* 3. Lead paragraph */}
-          <Reveal delay={200}>
-            <p className={styles.lead}>
-              From key-hole surgery to your baby's first vaccine, a senior surgeon and a
-              senior paediatrician care for your whole family under one roof.
-            </p>
-          </Reveal>
+          <p className={styles.lead}>
+            From key-hole surgery to your baby's first vaccine, a senior surgeon and a
+            senior paediatrician care for your whole family under one roof.
+          </p>
 
           {/* 4. Buttons */}
-          <Reveal delay={300}>
-            <div className={styles.actions}>
-              <ButtonLink
-                to="/contact"
-                variant="primary"
-                size="lg"
-                icon={<CalendarCheckIcon size={18} />}
-                className="pulse"
-              >
-                Book appointment
-              </ButtonLink>
+          <div className={styles.actions}>
+            <ButtonLink
+              to="/contact"
+              variant="primary"
+              size="lg"
+              icon={<CalendarCheckIcon size={18} />}
+              className="pulse"
+            >
+              Book appointment
+            </ButtonLink>
 
-              <ButtonLink href={CLINIC.phone.href} variant="secondary" size="lg">
-                Call {CLINIC.phone.display}
-              </ButtonLink>
-            </div>
-          </Reveal>
+            <ButtonLink href={CLINIC.phone.href} variant="secondary" size="lg">
+              Call {CLINIC.phone.display}
+            </ButtonLink>
+          </div>
         </div>
 
         {/* Right column: Reveal *is* the .visual flex item (no extra wrapper) */}

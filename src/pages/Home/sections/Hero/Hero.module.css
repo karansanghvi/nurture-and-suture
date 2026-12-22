@@ -15,9 +15,10 @@
     align-items: center;
 }
 
-/* Left: text. Grows, starts at 560px wide, wraps below that */
+/* Left: text. Grows from 480px; with the visual's 420px + the 40px gap it stays
+   side by side down to 1024px (960px of content) and stacks below that. */
 .copy {
-  flex: 1 1 560px;
+  flex: 1 1 480px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -26,7 +27,7 @@
 
 /* Right: illustration */
 .visual {
-  flex: 1 1 480px;
+  flex: 1 1 420px;
   min-width: 0;
   display: flex;
   justify-content: center;
