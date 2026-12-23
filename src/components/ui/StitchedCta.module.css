@@ -87,7 +87,7 @@
 
 .lg .border rect { rx: 32px; }
 
-.lg .title { font-size: clamp(32px, 4.4vw, 48px); }
+.lg .title { font-size: clamp(32px, 4.4vw, 44px); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
