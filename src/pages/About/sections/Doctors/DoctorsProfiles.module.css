@@ -1,0 +1,35 @@
+/* Width and side padding come from the global .container. */
+.section {
+  padding-block: var(--section-space) 0;
+  /* #doctors: land with the eyebrow (not the section's top padding) just below
+     the sticky header. */
+  scroll-margin-top: calc(var(--anchor-offset) - var(--section-space));
+}
+
+.head {
+  max-width: 720px;
+  margin: 0 auto 72px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #0E7C86;
+}
+
+/* Even line lengths, so a wrapped heading doesn't leave one word alone on line two. */
+.title { text-wrap: balance; }
+
+.accent { color: var(--aqua-text); }
+
+/* Space between the profiles (none after the last). */
+.item:not(:last-child) { margin-bottom: 110px; }
+
+@media (max-width: 768px) {
+  .head { margin-bottom: 48px; }
+  .item:not(:last-child) { margin-bottom: 80px; }
+}

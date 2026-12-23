@@ -1,0 +1,54 @@
+/* Four across; 2 × 2 once four no longer fit comfortably (auto-fit would give an
+   awkward 3 + 1 around 768px). */
+.panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 34px 40px;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -44px rgba(17, 96, 105, .5);
+}
+
+/* Number on top, label under it. */
+.stat {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label first in the DOM (see statsData.ts) but still shown under the number.
+   flex-end = the top in a reversed column, so it lines up with the other stats
+   when a neighbour's label wraps and the row grows. */
+.labelFirst {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.number {
+  display: block;
+  /* 48px from 400px up; smaller on the narrowest phones so "2001" fits its
+     two-up column without breaking. */
+  font-size: clamp(38px, 12vw, 48px);
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.teal { color: var(--teal); }
+.coral { color: var(--coral-deep); }
+
+.label {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .panel { padding: 26px 24px; }
+}

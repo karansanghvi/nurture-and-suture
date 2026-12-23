@@ -1,0 +1,85 @@
+/* Side by side from 2 × 480px + 24px gap = 984px of content (a ~1050px window),
+   stacked below. Width and side padding come from the global .container. */
+.wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 24px;
+  padding-block: var(--section-space) 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 40px;
+  border-radius: 32px;
+}
+
+.teal {
+  background: var(--teal);
+  color: #fff;
+}
+
+.white {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.teal .eyebrow { color: var(--footer-accent); }
+.white .eyebrow { color: #C2453D; }
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  padding: 18px;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.teal .tile { background: rgba(255, 255, 255, .1); }
+
+.white .tile {
+  background: #FFF4F1;
+  color: #4A1612;
+}
+
+@media (max-width: 768px) {
+  .card { padding: 28px; }
+  .title { font-size: 28px; }
+}
+
+/* Phones: two tiles side by side leave ~105px for text, narrower than
+   "Multispeciality" at 18px, so stack them. */
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: 1fr; }
+}

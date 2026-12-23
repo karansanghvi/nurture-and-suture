@@ -1,0 +1,57 @@
+/* Width and side padding come from the global .container. */
+.section { padding-block: var(--section-space) 0; }
+
+/* Type: global .section-title (this margin overrides its margin: 0). */
+.title { margin: 0 0 44px; }
+
+.accent { color: var(--coral-deep); }
+
+/* Columns come from the global .grid-quad; this only resets the list. */
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each <li> is a Reveal; the card fills it, so all cards in a row match in height. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+/* Background: global .tone-*; icon colour per tone below. */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.mint { color: var(--teal); }
+.peach { color: #B4382F; }
+.blue { color: #1F4F8A; }
+.butter { color: #8A5A00; }
+
+.cardTitle {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 768px) {
+  .title { margin-bottom: 32px; }
+}

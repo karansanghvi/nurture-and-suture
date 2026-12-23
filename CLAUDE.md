@@ -37,17 +37,18 @@ src/
   main.tsx, App.tsx          entry + routes
   styles/                    tokens.css, global.css, animations.css
   components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css)
-  components/doctors/        DoctorCard (shared by Home and About)
+  components/doctors/        DoctorCard (Home), DoctorProfile (About; root id = doctor slug, so /about#<slug> links to it), cutoutPhoto.module.css (shared cutout photo mask/size)
   components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>; variants primary / secondary / coral), FloatCard, PillBadge (white pill + coloured tag above an h1), StitchedCta (closing banner; size md = Home, lg = About), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
   hooks/                     useInView.ts, usePageTitle.ts
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
+                             (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home and About do)
   data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS)
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
 
 ## How the shell works
 - `App.tsx` uses BrowserRouter with one layout route. `Layout` renders: skip link, ScrollProgress, Background (`variant="home"` on `/`, otherwise `"inner"`), Header, `<main id="main">` + `<Outlet />`, Footer, ChatLauncher. On a pathname or hash change it scrolls to the `#hash` element if there is one (smooth unless reduced motion; aimed at the layout position so Reveal's transform doesn't cause an overshoot), otherwise to the top. Give hash targets `scroll-margin-top: var(--anchor-offset)` so the sticky header doesn't cover them. For same-page hash links use `<Link to="#id">` (or ButtonLink `to`), not a plain `href="#id"`, so this smooth scroll runs.
-- Every page calls `usePageTitle('About')` → "About | Nurture & Suture". Home calls `usePageTitle()` for the site default.
+- Every page calls `usePageTitle('About')` → "About | Nurture & Suture". Home calls `usePageTitle()` for the site default. An optional second argument sets the page's meta description (restored to index.html's default on unmount).
 - Background blob `top`s in `BLOB_TOPS` (Background.tsx) are percentages of the page height, so they follow the page on every screen size. Home places one blob behind each of Services, Doctors, Why us and Community. Keep the last blob at ≤ ~76% so it ends above the footer, and retune the inner values when real inner pages land.
 - Header menu state is "the path it was opened on", so a route change closes it with no effect. Keep that pattern (the react-hooks lint rules flag setState-in-effect).
 - Z-index scale: skip link 100, ScrollProgress 60, Header 50, ChatLauncher 40, Background -1 (inside Layout's isolated stacking context).

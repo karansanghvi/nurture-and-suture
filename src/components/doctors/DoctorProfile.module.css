@@ -1,0 +1,169 @@
+/* ---------- Layout ---------- */
+/* Photo then text in the DOM. Side by side from 420 + 56 + 520 = 996px of content
+   (a ~1060px window); below that they wrap, photo on top. */
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  /* /about#<slug> lands with the profile just below the sticky header. */
+  scroll-margin-top: var(--anchor-offset);
+}
+
+/* Photo on the right on wide screens. When wrapped, the first item (the photo)
+   still takes the first line, so it stays on top. */
+.reversed { flex-direction: row-reverse; }
+
+/* ---------- Photo ---------- */
+/* max-width keeps a stacked photo from growing to the full container width
+   (the arch would be ~1050px tall); margin-inline auto centres it then.
+   Side by side, the text column takes the leftover space, so the margins are 0. */
+.photoCol {
+  position: relative;
+  flex: 1 1 420px;
+  min-width: 0;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* Arch-shaped panel; the cutout stands on its bottom edge.
+   Rounded top: horizontal radius 50% of the width; vertical radius 45.45% of the
+   height = the same length, since height = width × 1.1. (A 999px radius would make
+   the browser shrink every corner to fit, bottom ones included.) */
+.arch {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 50% 50% 36px 36px / 45.45% 45.45% 36px 36px;
+  overflow: hidden;
+}
+
+.mint .arch { background: #C3ECE8; }
+.peach .arch { background: var(--blob-peach); }
+
+/* FloatCard is position: absolute; this places it over the arch's lower edge,
+   on the outer side (left for the first doctor, right for the reversed one). */
+.float {
+  left: -14px;
+  bottom: 44px;
+}
+
+.reversed .float {
+  left: auto;
+  right: -14px;
+}
+
+/* ---------- Text ---------- */
+.text {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Background: global .tone-* (set in the TSX). */
+.department {
+  align-self: flex-start;
+  margin: 0;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.mint .department { color: var(--teal); }
+.peach .department { color: #B4382F; }
+
+.name {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.specialty {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mint .specialty { color: #0E7C86; }
+.peach .specialty { color: #C2453D; }
+
+.bio {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* "Attached to" / "Specialist in" */
+.label {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Hospital chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 14px;
+  color: #33585D;
+}
+
+/* Specialist-in checklist */
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.check {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.tick {
+  flex: none;
+  font-weight: 800;
+}
+
+.mint .tick { color: var(--aqua-text); }
+.peach .tick { color: var(--coral-deep); }
+
+/* Don't stretch to the column width */
+.book {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* ---------- Responsive ---------- */
+/* Pull the float card inside the photo so it never pokes past the screen edge. */
+@media (max-width: 480px) {
+  .float { left: 0; }
+  .reversed .float { right: 0; }
+}

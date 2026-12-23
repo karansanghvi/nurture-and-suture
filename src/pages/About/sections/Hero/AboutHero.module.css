@@ -1,0 +1,53 @@
+/* Width and side padding come from the global .container. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding-block: 20px 70px;
+  text-align: center;
+  /* On phones the Book button is full width, and its .pulse ring (scale 1.15) pokes
+     ~11px past the screen edge. `clip` (not `hidden`) trims it without creating a
+     scroll container. The ring has faded out by the time it reaches that edge. */
+  overflow-x: clip;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(36px, 4.6vw, 62px);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.teal { color: var(--aqua-text); }
+.coral { color: var(--coral-deep); }
+
+/* Tucked up under the headline (26px gap - 12px = 14px). */
+.stitchLine {
+  margin-top: -12px;
+  max-width: 100%;
+}
+
+.stitchLine path { stroke: var(--coral); }
+
+.lead {
+  margin: 0;
+  max-width: 720px;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Layout and phone stacking: global .button-row. */
+.actions {
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding-block: 40px 56px; }
+}
+
+@media (max-width: 480px) {
+  .lead { font-size: 17px; }
+}

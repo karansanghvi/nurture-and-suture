@@ -21,7 +21,7 @@ const TILT_CLASS = {
  * Used on the Home page (the About page has the fuller DoctorProfile).
  */
 export default function DoctorCard({ doctor, tilt = 'none' }: DoctorCardProps) {
-  const { name, specialty, since, photo, photoAlt, tone } = doctor;
+  const { slug, name, specialty, since, photo, photoAlt, tone } = doctor;
   const classes = [styles.card, styles[tone], TILT_CLASS[tilt]].filter(Boolean).join(' ');
 
   return (
@@ -39,7 +39,8 @@ export default function DoctorCard({ doctor, tilt = 'none' }: DoctorCardProps) {
 
         <p className={styles.specialty}>{specialty}</p>
 
-        <Link to="/about" className={styles.link}>
+        {/* Opens the About page at this doctor's profile (Layout scrolls to the #hash). */}
+        <Link to={`/about#${slug}`} className={styles.link}>
           Read profile<span className="sr-only"> of {name}</span>{' '}
           {/* Decorative: hidden so screen readers don't say "right arrow" */}
           <span className="arr" aria-hidden="true">→</span>
