@@ -42,7 +42,7 @@ src/
   hooks/                     useInView.ts, usePageTitle.ts
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
                              (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home and About do)
-  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS)
+  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES + helpers; link to a service with servicePath(slug), which only accepts real slugs)
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
 

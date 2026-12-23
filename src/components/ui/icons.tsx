@@ -155,6 +155,103 @@ export function UsersIcon(props: IconProps) {
   );
 }
 
+/** Magnifier with a plus (examination / general surgery) */
+export function SearchPlusIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4M11 8v6M8 11h6" />
+    </IconBase>
+  );
+}
+
+/** Thyroid gland */
+export function ThyroidIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 4c-3 0-6 3-6 7 0 3 2 5 4 5 1 0 2-1 2-2 0 1 1 2 2 2 2 0 4-2 4-5 0-4-3-7-6-7z" />
+      <path d="M12 16v4" />
+    </IconBase>
+  );
+}
+
+/** Awareness ribbon (breast care) */
+export function RibbonIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 3a4 4 0 0 0-4 4c0 3 4 7 4 7s4-4 4-7a4 4 0 0 0-4-4z" />
+      <path d="M9.5 12 6 21l3-1.5L11 21M14.5 12 18 21l-3-1.5L13 21" />
+    </IconBase>
+  );
+}
+
+/** Surgical stapler */
+export function StaplerIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="3" y="8" width="18" height="8" rx="3" />
+      <path d="M7 12h10M7 8V5h4" />
+    </IconBase>
+  );
+}
+
+/** Drop */
+export function DropIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
+    </IconBase>
+  );
+}
+
+/** Plus in a rounded square */
+export function PlusSquareIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <path d="M12 8v8M8 12h8" />
+    </IconBase>
+  );
+}
+
+/** Lungs (asthma / breathing) */
+export function LungsIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 4v8M12 12c-2 0-3-2-5-2-2 0-3 3-3 7 0 2 1 3 3 3 3 0 5-2 5-5M12 12c2 0 3-2 5-2 2 0 3 3 3 7 0 2-1 3-3 3-3 0-5-2-5-5" />
+    </IconBase>
+  );
+}
+
+/** One person */
+export function PersonIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="7" r="4" />
+      <path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+    </IconBase>
+  );
+}
+
+/** Feeding bottle */
+export function BottleIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M9 2h6M10 2v3.5a4 4 0 0 1-1 2.6A5 5 0 0 0 8 11v9a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-9a5 5 0 0 0-1-2.9 4 4 0 0 1-1-2.6V2" />
+    </IconBase>
+  );
+}
+
+/** Apple (nutrition) */
+export function AppleIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 7c-1-3-4-3-5-2s-3 3-2 8 4 8 7 7c3 1 6-2 7-7s-1-7-2-8-4-1-5 2z" />
+      <path d="M12 7c0-2 1-4 3-4" />
+    </IconBase>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Filled icons                                                        */
 /* ------------------------------------------------------------------ */

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Reveal from '../../../../components/ui/Reveal';
 import { SurgicalIllustration, PaediatricIllustration } from './BentoIllustrations';
 import { SERVICE_TILES } from './bentoData';
+import { doctorForCategory, servicesListPath } from '../../../../data/services';
 import styles from './ServicesBento.module.css';
 
 /*
@@ -28,8 +29,8 @@ export default function ServicesBento() {
       <div className={styles.grid}>
         {/* Big card: surgical */}
         <Reveal className={`${styles.cell} ${styles.big}`}>
-          <Link to="/services" className={`lift ${styles.card} ${styles.feature} ${styles.surgical}`}>
-            <span className={styles.eyebrow}>Surgical · Dr. Parthiv Sanghvi</span>
+          <Link to={servicesListPath('surgical')} className={`lift ${styles.card} ${styles.feature} ${styles.surgical}`}>
+            <span className={styles.eyebrow}>{`Surgical · ${doctorForCategory('surgical').name}`}</span>
             <SurgicalIllustration className={styles.art} />
             <div className={styles.body}>
               <h3 className={`h ${styles.featureTitle}`}>
@@ -48,8 +49,8 @@ export default function ServicesBento() {
 
         {/* Big card: paediatric */}
         <Reveal delay={100} className={`${styles.cell} ${styles.big}`}>
-          <Link to="/services" className={`lift tone-peach ${styles.card} ${styles.feature} ${styles.paed}`}>
-            <span className={styles.eyebrow}>Paediatric · Dr. Jagruti Sanghvi</span>
+          <Link to={servicesListPath('paediatric')} className={`lift tone-peach ${styles.card} ${styles.feature} ${styles.paed}`}>
+            <span className={styles.eyebrow}>{`Paediatric · ${doctorForCategory('paediatric').name}`}</span>
             <PaediatricIllustration className={styles.art} />
             <div className={styles.body}>
               <h3 className={`h ${styles.featureTitle}`}>

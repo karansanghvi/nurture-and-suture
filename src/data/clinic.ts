@@ -1,5 +1,6 @@
 import parthivPhoto from '../nurture-suture-assets/doctors/dr-parthiv-cutout.webp'
 import jagrutiPhoto from '../nurture-suture-assets/doctors/dr-jagruti-cutout.webp'
+import { SERVICES } from './services'
 
 /** Clinic details shown in the footer, contact page, etc. Edit here, not in components. */
 export const CLINIC = {
@@ -40,8 +41,12 @@ export const CLINIC_FACTS = {
   communityEvents: '29+',
   /** National TV channels the doctors have appeared on */
   tvChannels: MEDIA_CHANNELS.length,
-  /** Surgical + paediatric services offered. TODO: derive from the services data (see TODO.md). */
-  servicesCount: 15,
+  /** Surgical + paediatric services offered (src/data/services.ts).
+      A getter, read only when used: services.ts imports DOCTORS from this file,
+      so a plain `SERVICES.length` here could run before SERVICES exists. */
+  get servicesCount() {
+    return SERVICES.length
+  },
   certification: 'ISO 9001:2015',
 } as const
 
