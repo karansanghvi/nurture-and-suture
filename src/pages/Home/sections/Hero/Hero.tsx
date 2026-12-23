@@ -36,7 +36,7 @@ export default function Hero() {
                 </span>
               </span>
               <br />
-              for every age.
+              for patients.
             </h1>
 
             <svg
