@@ -5,6 +5,7 @@ import { CLINIC, CLINIC_FACTS } from '../../../../data/clinic';
 import HeroVisual from './HeroVisual';
 import Reveal from '../../../../components/ui/Reveal';
 import { CalendarCheckIcon } from '../../../../components/ui/icons';
+import PillBadge from '../../../../components/ui/PillBadge';
 
 export default function Hero() {
   return (
@@ -15,10 +16,9 @@ export default function Hero() {
               on screen, so fading them in would only delay the main content. */}
 
           {/* 1. Badge */}
-          <p className={styles.badge}>
-            <span className={styles.badgeTag}>{CLINIC_FACTS.certification}</span>
+          <PillBadge tag={CLINIC_FACTS.certification} tone="peach" className={styles.badge}>
             {CLINIC.subtitle} · {CLINIC.address.area}
-          </p>
+          </PillBadge>
 
           {/* 2. Headline + stitch line (grouped, so the line stays tucked under) */}
           <div>

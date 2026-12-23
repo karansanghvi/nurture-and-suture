@@ -4,7 +4,8 @@ import ServicesBento from './Home/sections/Services/ServicesBento';
 import DoctorsSection from './Home/sections/Doctors/DoctorsSection';
 import WhyUsSection from './Home/sections/WhyUs/WhyUsSection';
 import CommunitySection from './Home/sections/Community/CommunitySection';
-import CtaSection from './Home/sections/Cta/CtaSection';
+import StitchedCta from '../components/ui/StitchedCta';
+import { CLINIC } from '../data/clinic';
 
 export default function Home() {
   return (
@@ -15,7 +16,11 @@ export default function Home() {
       <DoctorsSection />
       <WhyUsSection />
       <CommunitySection />
-      <CtaSection />
+      <StitchedCta
+        titleId="cta-title"
+        heading={<>Your family&apos;s health, <span>stitched with care.</span></>}
+        subline={`${CLINIC.hours} · Evenings by appointment`}
+      />
     </>
   );
 }

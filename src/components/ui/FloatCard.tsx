@@ -1,4 +1,4 @@
-import type { IconComponent } from '../../../../components/ui/icons';
+import type { IconComponent } from './icons';
 import styles from './FloatCard.module.css';
 
 interface FloatCardProps {

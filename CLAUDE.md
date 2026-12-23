@@ -3,6 +3,9 @@
 A redesign of the website for Nurture & Suture, a surgical and paediatric clinic in Mumbai.
 The design is 1440px wide. The owner writes parts of the code too, so keep code readable and add short comments wherever something isn't obvious.
 
+## Working style
+- Work in stages. After each stage (usually one commit), stop, report what changed and how it was checked, and wait for explicit approval before starting the next stage.
+
 ## Stack
 - Vite + React 19 + TypeScript (strict), react-router-dom v6
 - Plain CSS3: global files in `src/styles/`, CSS Modules (`Component.module.css`) for components
@@ -35,7 +38,7 @@ src/
   styles/                    tokens.css, global.css, animations.css
   components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css)
   components/doctors/        DoctorCard (shared by Home and About)
-  components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
+  components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>; variants primary / secondary / coral), FloatCard, PillBadge (white pill + coloured tag above an h1), StitchedCta (closing banner; size md = Home, lg = About), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
   hooks/                     useInView.ts, usePageTitle.ts
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
   data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS)
@@ -43,7 +46,7 @@ src/
 ```
 
 ## How the shell works
-- `App.tsx` uses BrowserRouter with one layout route. `Layout` renders: skip link, ScrollProgress, Background (`variant="home"` on `/`, otherwise `"inner"`), Header, `<main id="main">` + `<Outlet />`, Footer, ChatLauncher. It scrolls to the top when the pathname changes.
+- `App.tsx` uses BrowserRouter with one layout route. `Layout` renders: skip link, ScrollProgress, Background (`variant="home"` on `/`, otherwise `"inner"`), Header, `<main id="main">` + `<Outlet />`, Footer, ChatLauncher. On a pathname or hash change it scrolls to the `#hash` element if there is one (smooth unless reduced motion; aimed at the layout position so Reveal's transform doesn't cause an overshoot), otherwise to the top. Give hash targets `scroll-margin-top: var(--anchor-offset)` so the sticky header doesn't cover them. For same-page hash links use `<Link to="#id">` (or ButtonLink `to`), not a plain `href="#id"`, so this smooth scroll runs.
 - Every page calls `usePageTitle('About')` → "About | Nurture & Suture". Home calls `usePageTitle()` for the site default.
 - Background blob `top`s in `BLOB_TOPS` (Background.tsx) are percentages of the page height, so they follow the page on every screen size. Home places one blob behind each of Services, Doctors, Why us and Community. Keep the last blob at ≤ ~76% so it ends above the footer, and retune the inner values when real inner pages land.
 - Header menu state is "the path it was opened on", so a route change closes it with no effect. Keep that pattern (the react-hooks lint rules flag setState-in-effect).
@@ -79,6 +82,7 @@ src/
 | --radius-lg | 44px |
 | --container | 1200px |
 | --section-space | clamp(72px, 9vw, 120px) (gap between Home sections) |
+| --anchor-offset | 112px (scroll-margin-top for #hash targets; clears the sticky header) |
 | --shadow-card | 0 12px 32px -18px rgba(17,96,105,.35) |
 | --shadow-lift | 0 30px 60px -28px rgba(17,96,105,.45) |
 | --ease-out | cubic-bezier(.2,.8,.2,1) |

@@ -1,0 +1,33 @@
+.badge {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 6px 16px -10px rgba(17, 96, 105, 0.4);
+}
+
+/* Background: global .tone-* (set in the TSX); text colour per tone below. */
+.tag {
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.peach { color: #B4382F; }
+.mint { color: var(--teal); }
+
+@media (max-width: 480px) {
+  .badge {
+    border-radius: 18px; /* a pill looks odd once the text wraps */
+    font-size: 13px;
+  }
+}

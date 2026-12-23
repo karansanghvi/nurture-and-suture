@@ -4,7 +4,8 @@ import styles from './ButtonLink.module.css';
 
 interface BaseProps {
   children: ReactNode;
-  variant: 'primary' | 'secondary';
+  /** coral: white on #C9403A (4.91:1; hover #B4382F, 5.92:1) */
+  variant: 'primary' | 'secondary' | 'coral';
   /** 'lg' for the hero, 'md' (default) everywhere else */
   size?: 'md' | 'lg';
   /** Optional icon shown before the text (mark it decorative: icons are aria-hidden by default) */
@@ -21,7 +22,7 @@ type ButtonLinkProps = BaseProps &
     | { /** External or tel:/mailto: link: renders a plain <a> */ href: string; to?: never }
   );
 
-/** A link styled as a pill button (the Book / Call pair in the hero and CTA). */
+/** A link styled as a pill button (the Book / Call pair in the hero and CTA, Book buttons on About). */
 export default function ButtonLink({
   children,
   variant,

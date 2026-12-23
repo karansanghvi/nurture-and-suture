@@ -28,8 +28,10 @@
 }
 
 /* rx 26 = panel radius 36 - 12px inset, so the corners run parallel to the panel's.
+   (rx as a CSS property works on <rect> in all current browsers.)
    14 + 14 = 28 = the march distance, so the moving dashes loop without a jump. */
 .border rect {
+  rx: 26px;
   stroke: var(--teal);
   stroke-width: 2;
   stroke-dasharray: 14 14;
@@ -54,9 +56,10 @@
   font-weight: 800;
 }
 
-.accent { color: var(--teal); }
+/* Accent words inside the heading */
+.title span { color: var(--teal); }
 
-.hours {
+.subline {
   margin: 0;
   font-size: 15.5px;
   color: #2D5357;
@@ -68,9 +71,28 @@
   gap: 12px;
 }
 
+/* ---------- Size lg (About) ---------- */
+/* Bigger panel (radius 44), border 14px in with rx 32 (as specified; a touch rounder
+   than the parallel 30). */
+.lg .panel {
+  padding: 60px 56px;
+  border-radius: var(--radius-lg);
+}
+
+.lg .border {
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+}
+
+.lg .border rect { rx: 32px; }
+
+.lg .title { font-size: clamp(32px, 4.4vw, 48px); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  .panel { padding: 32px 24px; }
+  .panel,
+  .lg .panel { padding: 32px 24px; }
 }
 
 /* Phones: the row itself takes the full panel width (.button-row stacks the buttons). */

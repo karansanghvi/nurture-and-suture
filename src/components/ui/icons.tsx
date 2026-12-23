@@ -135,6 +135,26 @@ export function PlusCircleIcon(props: IconProps) {
   );
 }
 
+/** Speech bubble */
+export function ChatIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+    </IconBase>
+  );
+}
+
+/** Two people (a group / community) */
+export function UsersIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="9" cy="8" r="3.5" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.7 6 5.5" />
+    </IconBase>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Filled icons                                                        */
 /* ------------------------------------------------------------------ */

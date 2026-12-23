@@ -37,32 +37,8 @@
   .inner { padding-block: 40px var(--section-space); }
 }
 
-/* ---------- Badge pill ---------- */
-.badge {
-  margin: 0;
-  align-self: flex-start;          /* don't stretch to column width */
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 8px 16px 8px 10px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-  box-shadow: 0 6px 16px -10px rgba(17, 96, 105, 0.4);
-}
-
-.badgeTag {
-  background: var(--blob-peach);
-  color: #B4382F;
-  font-weight: 700;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-}
+/* ---------- Badge pill (PillBadge) ---------- */
+.badge { align-self: flex-start; } /* don't stretch to column width */
 
 /* ---------- Headline ---------- */
 .title {
@@ -75,13 +51,6 @@
 
 .teal  { color: var(--aqua-text); }
 .coral { color: var(--coral-deep); }
-
-@media (max-width: 480px) {
-  .badge {
-    border-radius: 18px;           /* a pill looks odd once the text wraps */
-    font-size: 13px;
-  }
-}
 
 /* ---------- Rotating words ---------- */
 /* A one-line "window"; the column of words slides up behind it */

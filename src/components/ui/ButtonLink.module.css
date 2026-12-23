@@ -27,6 +27,18 @@
   color: #fff;
 }
 
+/* White text: 4.91:1 on #C9403A, 5.92:1 on the #B4382F hover (AA needs 4.5:1).
+   Colour restated on hover for the same reason as .primary. */
+.coral {
+  background: #C9403A;
+  color: #fff;
+}
+
+.coral:hover {
+  background: #B4382F;
+  color: #fff;
+}
+
 .secondary {
   background: var(--surface);
   color: var(--teal);
