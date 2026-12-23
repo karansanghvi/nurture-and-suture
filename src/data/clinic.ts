@@ -20,6 +20,17 @@ export const CLINIC = {
   certification: 'ISO 9001:2015 Certified Clinic',
 } as const
 
+/** Hospitals the doctors are attached to (About page affiliations card). */
+export const HOSPITALS: readonly string[] = [
+  'Nanavati Max',
+  'Advanced Multispeciality',
+  'Criticare Hospital',
+  'BSES MG Hospital',
+]
+
+/** National TV channels the doctors have appeared on (About page media card). */
+export const MEDIA_CHANNELS: readonly string[] = ['Republic Bharat', 'ABP News', 'Zee News', 'Zee Bharat']
+
 /** Headline numbers used around the site (hero badge, ring badge, stats, why-us). */
 export const CLINIC_FACTS = {
   yearsOfCare: '25+',
@@ -28,7 +39,9 @@ export const CLINIC_FACTS = {
   /** Talks & health camps */
   communityEvents: '29+',
   /** National TV channels the doctors have appeared on */
-  tvChannels: 4,
+  tvChannels: MEDIA_CHANNELS.length,
+  /** Surgical + paediatric services offered. TODO: derive from the services data (see TODO.md). */
+  servicesCount: 15,
   certification: 'ISO 9001:2015',
 } as const
 
@@ -41,8 +54,15 @@ export interface Doctor {
   specialty: string
   /** Year they started practising */
   since: number
-  /** Not shown on the Home page cards; kept for the About page. */
-  affiliations: readonly string[]
+  department: 'Surgery' | 'Paediatrics'
+  /** About page profile paragraph */
+  bio: string
+  /** Full hospital names, shown as chips on the About profile (not on Home cards) */
+  hospitals: readonly string[]
+  /** "Specialist in" checklist on the About profile */
+  specialistIn: readonly string[]
+  /** Small card floating on the About profile photo */
+  floatCard: { title: string; subtitle: string }
   /** Transparent cutout photo (imported .webp) */
   photo: string
   photoAlt: string
@@ -50,13 +70,32 @@ export interface Doctor {
   tone: DoctorTone
 }
 
+// Dr. Parthiv founded the clinic, so his start year is the clinic's (CLINIC_FACTS.since).
+const JAGRUTI_SINCE = 2002
+
 export const DOCTORS: readonly Doctor[] = [
   {
     slug: 'parthiv-sanghvi',
     name: 'Dr. Parthiv Sanghvi',
     specialty: 'General, Gastrointestinal & Laparoscopic Surgeon',
-    since: 2001,
-    affiliations: ['Nanavati Max', 'BSES MG', 'Advanced Multispeciality', 'Criticare'],
+    since: CLINIC_FACTS.since,
+    department: 'Surgery',
+    bio: `An eminent general, GI and laparoscopic surgeon practising since ${CLINIC_FACTS.since}. He is a leader with a vision, a compassionate doctor, and a dedicated surgeon with great finesse in his work.`,
+    hospitals: ['Nanavati Max Super Speciality', 'BSES MG Hospital', 'Advanced Multispeciality', 'Criticare Hospital'],
+    specialistIn: [
+      'Stapler surgery for piles',
+      'Laparoscopic appendicectomy',
+      'Laparoscopic hernia',
+      'Laparoscopic splenectomy',
+      'Surgery of GERD',
+      'Complex GI surgery',
+      'Varicose veins treatment',
+      'Thyroid surgery',
+    ],
+    floatCard: {
+      title: `Practising since ${CLINIC_FACTS.since}`,
+      subtitle: `${CLINIC_FACTS.yearsOfCare} years in surgery`,
+    },
     photo: parthivPhoto,
     photoAlt: 'Portrait of Dr. Parthiv Sanghvi',
     tone: 'mint',
@@ -65,8 +104,21 @@ export const DOCTORS: readonly Doctor[] = [
     slug: 'jagruti-sanghvi',
     name: 'Dr. Jagruti Sanghvi',
     specialty: 'Newborn, Child & Adolescent Specialist',
-    since: 2002,
-    affiliations: ['Global Adolescent Health, Univ. of Melbourne', 'Nanavati', 'Advanced Multispeciality'],
+    since: JAGRUTI_SINCE,
+    department: 'Paediatrics',
+    bio: `A leading newborn, child and adolescent specialist in Mumbai, practising since ${JAGRUTI_SINCE} and certified in Global Adolescent Health from the University of Melbourne. An acclaimed orator and a clinician par excellence, with childcare and adolescent health as her passion.`,
+    hospitals: ['Nanavati Super Speciality', 'Advanced Multispeciality', 'Medical associations'],
+    specialistIn: [
+      'Adolescent health',
+      'Lactation counselling',
+      'Immunization',
+      'Paediatric allergy & asthma',
+      'Childhood nutrition',
+    ],
+    floatCard: {
+      title: `Practising since ${JAGRUTI_SINCE}`,
+      subtitle: 'Newborn to adolescent',
+    },
     photo: jagrutiPhoto,
     photoAlt: 'Portrait of Dr. Jagruti Sanghvi',
     tone: 'peach',
