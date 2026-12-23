@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Doctor } from '../../data/clinic';
 import styles from './DoctorCard.module.css';
+import photoStyles from './cutoutPhoto.module.css';
 
 interface DoctorCardProps {
   doctor: Doctor;
@@ -17,7 +18,7 @@ const TILT_CLASS = {
 /**
  * Doctor profile card: cutout photo on a coloured panel, name, "since" pill,
  * specialty and a profile link.
- * Used on the Home page; the About page will reuse it.
+ * Used on the Home page (the About page has the fuller DoctorProfile).
  */
 export default function DoctorCard({ doctor, tilt = 'none' }: DoctorCardProps) {
   const { name, specialty, since, photo, photoAlt, tone } = doctor;
@@ -27,7 +28,7 @@ export default function DoctorCard({ doctor, tilt = 'none' }: DoctorCardProps) {
     <article className={classes}>
       {/* The panel reserves the space (aspect-ratio), so the img needs no width/height. */}
       <div className={`tone-${tone} ${styles.photoPanel}`}>
-        <img className={styles.photo} src={photo} alt={photoAlt} loading="lazy" decoding="async" />
+        <img className={photoStyles.cutout} src={photo} alt={photoAlt} loading="lazy" decoding="async" />
       </div>
 
       <div className={styles.body}>

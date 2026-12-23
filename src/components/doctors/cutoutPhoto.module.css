@@ -1,0 +1,26 @@
+/*
+ * Transparent doctor cutout standing on a coloured panel. Shared by DoctorCard (Home)
+ * and DoctorProfile (About). The panel is a flex container that puts the photo on its
+ * bottom edge, centred.
+ *
+ * Full panel height, natural width. max-height stops it growing much past the
+ * 493px-wide source photos (493×513 and 493×475), so they're never noticeably upscaled.
+ */
+.cutout {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 480px;
+  /* The source cutouts end in hard vertical edges at the shoulders and a pale band
+     at the bottom. Fade the left/right edges and the bottom into the panel.
+     The two gradients are intersected, so a pixel shows only where both allow it. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to top, transparent 0%, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to top, transparent 0%, #000 22%);
+  mask-composite: intersect;
+}

@@ -46,26 +46,7 @@
   overflow: hidden;
 }
 
-/* Full panel height, natural width. max-height stops it growing much past the
-   493px-wide source photos on wide single-column cards. */
-.photo {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  max-height: 480px;
-  /* The source cutouts end in hard vertical edges at the shoulders and a pale band
-     at the bottom. Fade the left/right edges and the bottom into the panel.
-     The two gradients are intersected, so a pixel shows only where both allow it. */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to top, transparent 0%, #000 22%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to top, transparent 0%, #000 22%);
-  mask-composite: intersect;
-}
+/* The photo itself: cutoutPhoto.module.css (shared with DoctorProfile). */
 
 /* ---------- Body ---------- */
 .body {
