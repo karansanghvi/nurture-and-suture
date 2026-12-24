@@ -87,7 +87,8 @@ src/
 | --container | 1200px |
 | --section-space | clamp(72px, 9vw, 120px) (gap between Home sections) |
 | --anchor-offset | 112px (scroll-margin-top for #hash targets; clears the sticky header) |
-| --header-h | 88px fallback; Header overwrites it with its measured height |
+| --header-h | 96px (84px ≤768px): fallback; Header overwrites it with its measured height |
+| --filter-h | 72px (67px ≤480px, 60px ≤380px): fallback; the Services filter bar overwrites it with its measured height |
 | --shadow-card | 0 12px 32px -18px rgba(17,96,105,.35) |
 | --shadow-lift | 0 30px 60px -28px rgba(17,96,105,.45) |
 | --ease-out | cubic-bezier(.2,.8,.2,1) |

@@ -1,10 +1,10 @@
 /* Width and side padding come from the global .container.
    A #surgical / #paediatric jump lands the section's top edge just under the header
    + filter bar (--filter-h is measured by ServiceFilter); the 60px top padding is the
-   breathing room above the heading. The fallback covers the moment before measuring. */
+   breathing room above the heading. Fallbacks for both: tokens.css. */
 .section {
   padding-block: 60px 40px;
-  scroll-margin-top: calc(var(--header-h) + var(--filter-h, 76px));
+  scroll-margin-top: calc(var(--header-h) + var(--filter-h));
 }
 
 /* ---------- Header ---------- */
