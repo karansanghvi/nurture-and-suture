@@ -37,22 +37,24 @@ The design is 1440px wide. The owner writes parts of the code too, so keep code 
 src/
   main.tsx, App.tsx          entry + routes
   styles/                    tokens.css, global.css, animations.css
-  components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css)
+  components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css); anchorScroll.ts (anchorTop / scrollToAnchor: scroll an element to just under the header)
   components/doctors/        DoctorCard (Home), DoctorProfile (About; root id = doctor slug, so /about#<slug> links to it), cutoutPhoto.module.css (shared cutout photo mask/size)
   components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>; variants primary / secondary / coral), FloatCard, PillBadge (white pill + coloured tag above an h1), StitchedCta (closing banner; size md = Home, lg = About), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
-  hooks/                     useInView.ts, usePageTitle.ts
+  hooks/                     useInView.ts, usePageTitle.ts, useHeightVar.ts (writes an element's height to a CSS variable)
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
-                             (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home and About do)
-  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES + helpers; link to a service with servicePath(slug), which only accepts real slugs)
+                             (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home, About and Services do)
+  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES, SERVICE_CATEGORIES + helpers; link to a service with servicePath(slug), which only accepts real slugs, or to a filtered list with servicesListPath(category))
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
 
 ## How the shell works
-- `App.tsx` uses BrowserRouter with one layout route. `Layout` renders: skip link, ScrollProgress, Background (`variant="home"` on `/`, otherwise `"inner"`), Header, `<main id="main">` + `<Outlet />`, Footer, ChatLauncher. On a pathname or hash change it scrolls to the `#hash` element if there is one (smooth unless reduced motion; aimed at the layout position so Reveal's transform doesn't cause an overshoot), otherwise to the top. Give hash targets `scroll-margin-top: var(--anchor-offset)` so the sticky header doesn't cover them. For same-page hash links use `<Link to="#id">` (or ButtonLink `to`), not a plain `href="#id"`, so this smooth scroll runs.
+- `App.tsx` uses BrowserRouter with one layout route. `Layout` renders: skip link, ScrollProgress, Background (`variant="home"` on `/`, otherwise `"inner"`), Header, `<main id="main">` + `<Outlet />`, Footer, ChatLauncher. On a pathname or hash change it scrolls to the `#hash` element if there is one (smooth unless reduced motion; aimed at the layout position so Reveal's transform doesn't cause an overshoot), otherwise to the top. Give hash targets `scroll-margin-top: var(--anchor-offset)` so the sticky header doesn't cover them. For same-page hash links use `<Link to="#id">` (or ButtonLink `to`), not a plain `href="#id"`, so this smooth scroll runs. It runs on every navigation (it depends on `location.key`), so clicking the same hash link again scrolls again. A page that manages its own scroll can navigate with `state: { keepScroll: true }` to skip it (the Services filter does; ignored on Back/Forward).
+- Header writes its measured height to `--header-h` on `<html>` (useHeightVar). Use it for anything that sticks under the header (e.g. `top: var(--header-h)`).
+- Services page: the category filter lives in the URL (`?filter=surgical | paediatric`, none = all), changed with `replace`. Its sticky bar sits at `top: var(--header-h)` and writes its own height to `--filter-h`, and the `#surgical` / `#paediatric` sections use `scroll-margin-top: calc(var(--header-h) + var(--filter-h))` (the global --anchor-offset is unchanged).
 - Every page calls `usePageTitle('About')` → "About | Nurture & Suture". Home calls `usePageTitle()` for the site default. An optional second argument sets the page's meta description (restored to index.html's default on unmount).
 - Background blob `top`s in `BLOB_TOPS` (Background.tsx) are percentages of the page height, so they follow the page on every screen size. Home places one blob behind each of Services, Doctors, Why us and Community. Keep the last blob at ≤ ~76% so it ends above the footer, and retune the inner values when real inner pages land.
 - Header menu state is "the path it was opened on", so a route change closes it with no effect. Keep that pattern (the react-hooks lint rules flag setState-in-effect).
-- Z-index scale: skip link 100, ScrollProgress 60, Header 50, ChatLauncher 40, Background -1 (inside Layout's isolated stacking context).
+- Z-index scale: skip link 100, ScrollProgress 60, Header 50, ChatLauncher 40, Services filter bar 30, Background -1 (inside Layout's isolated stacking context).
 
 ## Design tokens (`src/styles/tokens.css`, on `:root`)
 | Token | Value |
@@ -85,6 +87,7 @@ src/
 | --container | 1200px |
 | --section-space | clamp(72px, 9vw, 120px) (gap between Home sections) |
 | --anchor-offset | 112px (scroll-margin-top for #hash targets; clears the sticky header) |
+| --header-h | 88px fallback; Header overwrites it with its measured height |
 | --shadow-card | 0 12px 32px -18px rgba(17,96,105,.35) |
 | --shadow-lift | 0 30px 60px -28px rgba(17,96,105,.45) |
 | --ease-out | cubic-bezier(.2,.8,.2,1) |

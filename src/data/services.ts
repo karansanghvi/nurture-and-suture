@@ -141,18 +141,24 @@ const SERVICE_LIST = [
   },
 ] as const satisfies readonly Service[]
 
-export const SERVICES: readonly Service[] = SERVICE_LIST
-
 /** Every valid slug, e.g. 'hernia-repair'. A typo in a ServiceSlug is a type error. */
 export type ServiceSlug = (typeof SERVICE_LIST)[number]['slug']
 
+/** A service from SERVICES: same as Service, but its slug is known to be valid. */
+export type KnownService = Service & { slug: ServiceSlug }
+
+export const SERVICES: readonly KnownService[] = SERVICE_LIST
+
+/** Categories in display order. */
+export const SERVICE_CATEGORIES: readonly ServiceCategory[] = ['surgical', 'paediatric']
+
 /** Services in one category, in display order. */
-export function servicesByCategory(category: ServiceCategory): readonly Service[] {
+export function servicesByCategory(category: ServiceCategory): readonly KnownService[] {
   return SERVICES.filter((service) => service.category === category)
 }
 
 /** The service with this slug, or undefined (e.g. for a mistyped /services/<slug> URL). */
-export function getService(slug: string): Service | undefined {
+export function getService(slug: string): KnownService | undefined {
   return SERVICES.find((service) => service.slug === slug)
 }
 

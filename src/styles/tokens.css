@@ -45,6 +45,9 @@
   /* scroll-margin-top for #hash targets: clears the sticky header (96px desktop,
      84px mobile) with a little room to spare */
   --anchor-offset: 112px;
+  /* Height of the sticky header. Header measures itself and overrides this on <html>
+     (useHeightVar); this value only applies before that first measurement. */
+  --header-h: 88px;
 
   /* Elevation */
   --shadow-card: 0 12px 32px -18px rgba(17, 96, 105, .35);

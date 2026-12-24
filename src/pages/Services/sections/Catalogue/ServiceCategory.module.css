@@ -1,0 +1,123 @@
+/* Width and side padding come from the global .container.
+   A #surgical / #paediatric jump lands the section's top edge just under the header
+   + filter bar (--filter-h is measured by ServiceFilter); the 60px top padding is the
+   breathing room above the heading. The fallback covers the moment before measuring. */
+.section {
+  padding-block: 60px 40px;
+  scroll-margin-top: calc(var(--header-h) + var(--filter-h, 76px));
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.surgical .eyebrow { color: #0E7C86; }
+.paediatric .eyebrow { color: #C2453D; }
+
+.surgical .accent { color: var(--aqua-text); }
+.paediatric .accent { color: var(--coral-deep); }
+
+.intro {
+  margin: 0;
+  max-width: 400px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------- Grid ---------- */
+/* auto-fit with 320px columns + 20px gaps, inside .container (32px sides, 20px under 768px):
+     3 columns need 1000px of content → windows from 1064px (1440, 1100)
+     2 columns need  660px            → windows 700–1063px (1024, 768)
+     1 column below 700px.
+   min(100%, 320px) stops a column overflowing very narrow screens. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+
+/* At 2 columns an odd count (the 9 surgical services) leaves one card alone on the
+   last row: centre it at one column's width instead of leaving it on the left.
+   (At 3 columns both 9 and 6 fill every row.) */
+@media (min-width: 700px) and (max-width: 1063px) {
+  .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+/* ---------- Card ---------- */
+/* The <li> is the Reveal (its transform); the article inside has .lift (hover transform). */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+}
+
+/* Background: global .tone-* (set in the TSX); icon colour per category. */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+}
+
+.surgical .icon { color: var(--teal); }
+.paediatric .icon { color: #B4382F; }
+
+.cardTitle {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* margin-top: auto keeps every card's link on the bottom edge. */
+.more {
+  align-self: flex-start;
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal);
+  text-decoration: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .section { padding-block: 44px 28px; }
+  .header { margin-bottom: 28px; }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 24px; }
+  .cardTitle { font-size: 21px; }
+}

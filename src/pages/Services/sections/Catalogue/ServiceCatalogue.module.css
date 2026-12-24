@@ -1,0 +1,5 @@
+/* Scrolling back to the list (after a filter click) puts its top, the filter bar,
+   right under the sticky header. */
+.catalogue {
+  scroll-margin-top: var(--header-h);
+}

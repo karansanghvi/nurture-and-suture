@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV_ITEMS } from '../../data/nav'
+import { useHeightVar } from '../../hooks/useHeightVar'
 import logo from '../../nurture-suture-assets/brand/nurture-and-suture-logo.png'
 import styles from './Header.module.css'
 
@@ -27,6 +28,8 @@ export default function Header() {
   const { pathname } = useLocation()
   const scrolled = useScrolled()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  // Publishes the header's height as --header-h on <html>, for things that stick under it.
+  const headerRef = useHeightVar<HTMLElement>('--header-h', 'root')
 
   // We store *which page* the menu was opened on, not a plain boolean.
   // When the route changes, pathname no longer matches, so the menu closes by
@@ -66,7 +69,7 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <div className={`${styles.bar} ${scrolled ? styles.scrolled : ''}`}>
         <Link to="/" className={styles.brand}>
           {/* alt="" because the visible clinic name right next to it already names the link. */}

@@ -1,0 +1,64 @@
+/* Full-width sticky strip, stuck just under the sticky header (--header-h is measured
+   by Header). z-index 30: above the page content, below the header (50).
+   The strip itself is transparent and ignores the pointer, so the card edges that
+   scroll under it beside the pill stay clickable; only the pill catches clicks. */
+.bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 14px 20px 0;
+  pointer-events: none;
+}
+
+.group {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 14px 30px -18px rgba(17, 96, 105, .45);
+  pointer-events: auto;
+}
+
+.button {
+  padding: 13px 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+
+.button:hover { background: var(--teal-tint); }
+
+.button[aria-pressed='true'] {
+  background: var(--teal);
+  color: #fff;
+}
+
+/* Phones: smaller buttons so all three fit on one line (down to 320px). */
+@media (max-width: 480px) {
+  .button {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .bar { padding-inline: 12px; }
+
+  .group { gap: 2px; padding: 4px; }
+
+  .button {
+    padding: 10px 11px;
+    font-size: 13.5px;
+  }
+}

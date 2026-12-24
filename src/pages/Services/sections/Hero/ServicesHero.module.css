@@ -1,0 +1,150 @@
+/* Width and side padding come from the global .container.
+   Two columns: 560 + 440 + 56 (gap) = 1056px of content, so they sit side by side
+   from ~1120px windows and stack (jump cards below the text) under that. */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding-block: 80px 70px;
+}
+
+/* ---------- Left: text ---------- */
+.copy {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.badge { align-self: flex-start; } /* don't stretch to column width */
+
+.title {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.02;
+  font-weight: 800;
+}
+
+.teal { color: var(--aqua-text); }
+.coral { color: var(--coral-deep); }
+
+/* Tucked up under the headline (26px gap - 14px = 12px). */
+.stitchLine {
+  margin-top: -14px;
+  max-width: 100%;
+}
+
+.stitchLine path { stroke: var(--coral); }
+
+.lead {
+  margin: 0;
+  max-width: 540px;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ---------- Right: jump cards ---------- */
+.jumps {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 24px 50px -36px rgba(17, 96, 105, .6);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.jump:hover { color: var(--ink); }
+
+.jumpIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.surgical .jumpIcon { background: var(--teal); }
+.paediatric .jumpIcon { background: var(--coral-deep); }
+
+/* min-width: 0 lets the text wrap instead of pushing the arrow out. */
+.jumpText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jumpTitle {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.jumpMeta {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.jumpArrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Background: global .tone-* (set in the TSX); arrow colour per category here. */
+.surgical .jumpArrow { color: var(--teal); }
+.paediatric .jumpArrow { color: #B4382F; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .hero { padding-block: 40px 56px; }
+}
+
+@media (max-width: 480px) {
+  .lead { font-size: 17px; }
+
+  .jump {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .jumpIcon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .jumpIcon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .jumpTitle { font-size: 20px; }
+
+  .jumpArrow {
+    width: 40px;
+    height: 40px;
+  }
+}
