@@ -28,6 +28,7 @@ The design is 1440px wide. The owner writes parts of the code too, so keep code 
 - Accessibility: use semantic elements, give icon-only buttons an `aria-label`, mark decorative elements `aria-hidden`, and keep focus styles visible (global `:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px }`, white inside the teal footer; aqua fails 3:1 contrast, so don't use it for focus rings).
 - Mobile-first. Breakpoints are `max-width: 1024px` and `max-width: 768px` (plus 480px for small tweaks). There must be no horizontal scroll at 375px.
 - Content data (nav links, clinic contact details, doctors) lives in `src/data/`, never hard-coded in components.
+  Imports between data files go one way: other data files may import from `clinic.ts`, but **`clinic.ts` must not import from other data files** (that would create an import cycle; e.g. the services count is `SERVICES.length`, read where it's used).
   Data used by only one section can live beside it as `<name>Data.ts` (e.g. `Services/bentoData.ts`, `WhyUs/whyUsData.ts`); move it to `src/data/` once a second page needs it.
 - Images live in `src/nurture-suture-assets/` (see its README and manifest.json, which has alt text). Use the `.webp` versions on the web. Don't rename or move these files.
 
