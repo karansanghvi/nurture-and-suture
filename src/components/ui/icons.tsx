@@ -252,6 +252,15 @@ export function AppleIcon(props: IconProps) {
   );
 }
 
+/** Tick (benefits on the service pages) */
+export function CheckIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M20 6 9 17l-5-5" />
+    </IconBase>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Filled icons                                                        */
 /* ------------------------------------------------------------------ */

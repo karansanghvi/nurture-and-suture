@@ -3,7 +3,8 @@ import {
   PlusSquareIcon, PulseIcon, RibbonIcon, SearchPlusIcon, StaplerIcon, SyringeIcon, ThyroidIcon,
   VeinsIcon, type IconComponent,
 } from '../components/ui/icons'
-import { DOCTORS, type Doctor } from './clinic'
+import { doctorByDepartment, type Doctor } from './clinic'
+import { SERVICE_DETAILS, type ServiceDetail } from './serviceDetails'
 
 /*
  * All services, in display order (surgical first, then paediatric).
@@ -20,6 +21,9 @@ export interface Service {
   /** One or two sentences for the service cards */
   summary: string
   Icon: IconComponent
+  /** Longer content for the detail page (src/data/serviceDetails.ts). Without it the page
+      shows the compact version: hero, glance card, related services and CTA. */
+  detail?: ServiceDetail
 }
 
 // `as const satisfies`: each entry is checked against Service, and the slugs keep
@@ -147,7 +151,10 @@ export type ServiceSlug = (typeof SERVICE_LIST)[number]['slug']
 /** A service from SERVICES: same as Service, but its slug is known to be valid. */
 export type KnownService = Service & { slug: ServiceSlug }
 
-export const SERVICES: readonly KnownService[] = SERVICE_LIST
+export const SERVICES: readonly KnownService[] = SERVICE_LIST.map((service) => ({
+  ...service,
+  detail: SERVICE_DETAILS[service.slug],
+}))
 
 /** Categories in display order. */
 export const SERVICE_CATEGORIES: readonly ServiceCategory[] = ['surgical', 'paediatric']
@@ -179,7 +186,31 @@ const DEPARTMENT: Record<ServiceCategory, Doctor['department']> = {
 
 /** The doctor who runs a category (looked up by department in DOCTORS). */
 export function doctorForCategory(category: ServiceCategory): Doctor {
-  const doctor = DOCTORS.find((d) => d.department === DEPARTMENT[category])
-  if (!doctor) throw new Error(`No doctor with department "${DEPARTMENT[category]}" in DOCTORS`)
-  return doctor
+  return doctorByDepartment(DEPARTMENT[category])
+}
+
+/** How many related services to show when a service doesn't list its own. */
+const RELATED_COUNT = 3
+
+/**
+ * Services to suggest on a service's page: its detail.related if set, otherwise the
+ * next RELATED_COUNT services in the same category (wrapping round to the start).
+ * Never includes the service itself.
+ */
+export function getRelated(slug: ServiceSlug): readonly KnownService[] {
+  const service = SERVICES.find((s) => s.slug === slug)
+  if (!service) return []
+
+  const explicit = service.detail?.related
+  if (explicit) {
+    // Every slug in `related` is a ServiceSlug, so each lookup finds exactly one service;
+    // flatMap + filter just keeps the types free of `undefined`.
+    return explicit.filter((s) => s !== slug).flatMap((s) => SERVICES.filter((x) => x.slug === s))
+  }
+
+  const sameCategory = servicesByCategory(service.category)
+  const start = sameCategory.indexOf(service)
+  return Array.from({ length: Math.min(RELATED_COUNT, sameCategory.length - 1) }, (_, i) =>
+    sameCategory[(start + 1 + i) % sameCategory.length],
+  )
 }

@@ -28,7 +28,7 @@ The design is 1440px wide. The owner writes parts of the code too, so keep code 
 - Accessibility: use semantic elements, give icon-only buttons an `aria-label`, mark decorative elements `aria-hidden`, and keep focus styles visible (global `:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px }`, white inside the teal footer; aqua fails 3:1 contrast, so don't use it for focus rings).
 - Mobile-first. Breakpoints are `max-width: 1024px` and `max-width: 768px` (plus 480px for small tweaks). There must be no horizontal scroll at 375px.
 - Content data (nav links, clinic contact details, doctors) lives in `src/data/`, never hard-coded in components.
-  Imports between data files go one way: other data files may import from `clinic.ts`, but **`clinic.ts` must not import from other data files** (that would create an import cycle; e.g. the services count is `SERVICES.length`, read where it's used).
+  Imports between data files go one way: other data files may import from `clinic.ts`, but **`clinic.ts` must not import from other data files** (that would create an import cycle; e.g. the services count is `SERVICES.length`, read where it's used). Doctor lookups by department: `doctorByDepartment` in clinic.ts.
   Data used by only one section can live beside it as `<name>Data.ts` (e.g. `Services/bentoData.ts`, `WhyUs/whyUsData.ts`); move it to `src/data/` once a second page needs it.
 - Images live in `src/nurture-suture-assets/` (see its README and manifest.json, which has alt text). Use the `.webp` versions on the web. Don't rename or move these files.
 
@@ -43,7 +43,7 @@ src/
   hooks/                     useInView.ts, usePageTitle.ts, useHeightVar.ts (writes an element's height to a CSS variable)
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
                              (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home, About and Services do)
-  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES, SERVICE_CATEGORIES + helpers; link to a service with servicePath(slug), which only accepts real slugs, or to a filtered list with servicesListPath(category))
+  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES, SERVICE_CATEGORIES + helpers incl. getRelated; link to a service with servicePath(slug), which only accepts real slugs, or to a filtered list with servicesListPath(category)), serviceDetails.ts (SERVICE_DETAILS: optional long-form content per slug, merged into SERVICES as `detail`; it imports only types from services.ts, so data flows serviceDetails → services)
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
 

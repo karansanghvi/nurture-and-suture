@@ -123,6 +123,13 @@ export const DOCTORS: readonly Doctor[] = [
   },
 ]
 
+/** The doctor of a department, e.g. 'Surgery'. Throws if DOCTORS has none (a data mistake). */
+export function doctorByDepartment(department: Doctor['department']): Doctor {
+  const doctor = DOCTORS.find((d) => d.department === department)
+  if (!doctor) throw new Error(`No doctor with department "${department}" in DOCTORS`)
+  return doctor
+}
+
 export type SocialNetwork = 'facebook' | 'instagram' | 'whatsapp' | 'youtube'
 
 export interface SocialLink {
