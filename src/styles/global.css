@@ -82,6 +82,16 @@ a:hover {
   line-height: 1.05;
 }
 
+/* Even out the lines of wrapped headings, so none ends with a word alone on its last
+   line. h1–h3 plus .h, which also covers heading-styled card titles (spans).
+   Forced <br> breaks are kept; only the lines between them are balanced. */
+h1,
+h2,
+h3,
+.h {
+  text-wrap: balance;
+}
+
 /* Page width + side padding for every section (the padding sits inside the
    max-width, so content is var(--container) - 64px wide on desktop).
    Section modules set only their vertical spacing: use padding-block, never the

@@ -21,9 +21,6 @@
   color: #0E7C86;
 }
 
-/* Even line lengths, so a wrapped heading doesn't leave one word alone on line two. */
-.title { text-wrap: balance; }
-
 .accent { color: var(--aqua-text); }
 
 /* Space between the profiles (none after the last). */
