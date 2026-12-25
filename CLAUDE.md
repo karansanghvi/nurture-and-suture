@@ -39,11 +39,12 @@ src/
   styles/                    tokens.css, global.css, animations.css
   components/layout/         Background, ScrollProgress, Header, Footer, ChatLauncher, Layout (.tsx + .module.css); anchorScroll.ts (anchorTop / scrollToAnchor: scroll an element to just under the header)
   components/doctors/        DoctorCard (Home), DoctorProfile (About; root id = doctor slug, so /about#<slug> links to it), cutoutPhoto.module.css (shared cutout photo mask/size)
-  components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>; variants primary / secondary / coral), FloatCard, PillBadge (white pill + coloured tag above an h1), StitchedCta (closing banner; size md = Home, lg = About), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
+  components/ui/             Reveal, RingBadge, ButtonLink (pill button: `to` → Link, `href` → <a>; variants primary / secondary / coral / secondaryCoral (coral outline, paediatric pages)), FloatCard, PillBadge (white pill + coloured tag above an h1), StitchedCta (closing banner; size md = Home, lg = About; optional bookTo for the Book button), icons; Placeholder (TEMPORARY stand-in page content, delete once every page is real)
   hooks/                     useInView.ts, usePageTitle.ts, useHeightVar.ts (writes an element's height to a CSS variable)
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
-                             (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home, About and Services do)
-  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES, SERVICE_CATEGORIES + helpers incl. getRelated; link to a service with servicePath(slug), which only accepts real slugs, or to a filtered list with servicesListPath(category)), serviceDetails.ts (SERVICE_DETAILS: optional long-form content per slug, merged into SERVICES as `detail`; it imports only types from services.ts, so data flows serviceDetails → services)
+                             (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home, About, Services and ServiceDetail do)
+                             ServiceDetail: one category class on the page root (ServiceDetail/serviceTone.module.css) sets colour variables (--accent, --glance-*, …) that every section reads; unknown slugs render NotFound
+  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES, SERVICE_CATEGORIES + helpers incl. getRelated and bookingPath (/contact?doctor=…&service=…); link to a service with servicePath(slug), which only accepts real slugs, or to a filtered list with servicesListPath(category)), serviceDetails.ts (SERVICE_DETAILS: optional long-form content per slug, merged into SERVICES as `detail`; it imports only types from services.ts, so data flows serviceDetails → services)
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
 

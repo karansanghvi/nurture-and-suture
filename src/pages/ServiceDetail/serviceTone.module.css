@@ -1,0 +1,35 @@
+/*
+ * Category colours for a service page. ServiceDetail puts ONE of these classes on the
+ * page root; every section below reads the variables, so the sections' own modules
+ * don't need a surgical and a paediatric version of each rule.
+ * Pastel backgrounds still come from the global .tone-mint / .tone-peach (see tone.ts).
+ * Contrast notes are against the background each colour is used on.
+ */
+.surgical {
+  --accent: var(--teal);               /* text/icons: 6.26:1 on mint, 7.24:1 on white */
+  --accent-heading: var(--aqua-text);  /* h1 accent line (large text) */
+  --stitch: var(--coral);              /* hero stitch line, in contrast to the accent */
+
+  /* "At a glance" card */
+  --glance-bg: var(--teal);
+  --glance-ink: #fff;                  /* 7.24:1 */
+  --glance-eyebrow: var(--footer-accent); /* 5.01:1 */
+  --glance-tile: rgba(255, 255, 255, .1);
+  --glance-label: #D7ECEE;             /* 4.65:1 on the tile (spec's #CDE7E9 was 4.40:1) */
+  --glance-shadow: 0 40px 70px -44px rgba(17, 96, 105, .9);
+  --ecg: var(--aqua-light);
+}
+
+.paediatric {
+  --accent: #B4382F;                   /* 4.87:1 on peach, 5.92:1 on white */
+  --accent-heading: var(--coral-deep);
+  --stitch: var(--teal);
+
+  --glance-bg: var(--blob-peach);
+  --glance-ink: #4A1612;               /* 12.21:1 */
+  --glance-eyebrow: #B4382F;           /* 4.87:1 */
+  --glance-tile: var(--surface);
+  --glance-label: #6E2C26;             /* 10.24:1 on white */
+  --glance-shadow: 0 40px 70px -44px rgba(232, 87, 79, .8);
+  --ecg: var(--coral-deep);
+}

@@ -1,0 +1,57 @@
+/* Width and side padding come from the global .container. --accent: serviceTone.module.css. */
+.section { padding-block: 20px 0; }
+
+.title {
+  margin: 0 0 28px;
+  font-size: clamp(30px, 3.6vw, 40px);
+  font-weight: 800;
+}
+
+/* auto-fit with 300px columns + 20px gaps: 3 columns need 940px of content (windows from
+   1004px). Between 2 and 3 columns the third card would sit alone on a row, so below
+   1004px use one column instead: the cards are short, so a single stack reads well. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1003px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.cell { display: flex; } /* the card fills the cell, so a row's cards match */
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card:hover { color: var(--ink); } /* keep the global a:hover colour off the whole card */
+
+.cardTitle {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.summary {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.more {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}

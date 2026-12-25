@@ -189,6 +189,12 @@ export function doctorForCategory(category: ServiceCategory): Doctor {
   return doctorByDepartment(DEPARTMENT[category])
 }
 
+/** Booking link for a service: the Contact page with its doctor and the service preselected. */
+export function bookingPath(service: KnownService): string {
+  const params = new URLSearchParams({ doctor: doctorForCategory(service.category).slug, service: service.slug })
+  return `/contact?${params}`
+}
+
 /** How many related services to show when a service doesn't list its own. */
 const RELATED_COUNT = 3
 

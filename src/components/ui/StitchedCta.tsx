@@ -12,6 +12,8 @@ interface StitchedCtaProps {
   subline?: ReactNode;
   /** md: the Home banner. lg: bigger panel, heading and buttons (About). */
   size?: 'md' | 'lg';
+  /** Where the Book button goes; default /contact (e.g. a service page's booking link) */
+  bookTo?: string;
 }
 
 /*
@@ -19,7 +21,7 @@ interface StitchedCtaProps {
  * a heading, an optional subline and the Book / Call buttons.
  * The Reveal IS the panel (no extra wrapper).
  */
-export default function StitchedCta({ titleId, heading, subline, size = 'md' }: StitchedCtaProps) {
+export default function StitchedCta({ titleId, heading, subline, size = 'md', bookTo = '/contact' }: StitchedCtaProps) {
   return (
     <section aria-labelledby={titleId} className={`container ${styles.section} ${styles[size]}`}>
       <Reveal className={`tone-mint ${styles.panel}`}>
@@ -37,7 +39,7 @@ export default function StitchedCta({ titleId, heading, subline, size = 'md' }: 
         </div>
 
         <div className={`button-row ${styles.actions}`}>
-          <ButtonLink to="/contact" variant="primary" size={size}>
+          <ButtonLink to={bookTo} variant="primary" size={size}>
             Book appointment
           </ButtonLink>
           <ButtonLink href={CLINIC.phone.href} variant="secondary" size={size}>

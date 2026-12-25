@@ -1,0 +1,108 @@
+/* Width and side padding come from the global .container. --accent: serviceTone.module.css. */
+.body {
+  padding-block: 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ---------- Text sections ---------- */
+.text {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Every h2 in the body */
+.title {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 40px);
+  font-weight: 800;
+}
+
+/* h2 above the cards / list */
+.blockTitle { margin-bottom: 24px; }
+
+.paragraph {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #33585D; /* 7.30:1 on --bg */
+}
+
+/* ---------- Benefits (global .grid-quad) ---------- */
+.cell { display: flex; } /* the card fills the grid cell, so a row's cards match */
+
+.benefit {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+/* Background: global .tone-* (set in the TSX). */
+.check {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  color: var(--accent);
+}
+
+.benefitTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.benefitText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- Numbered list ---------- */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.item {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Background: global .tone-* (set in the TSX). */
+.number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .body { gap: 48px; }
+}

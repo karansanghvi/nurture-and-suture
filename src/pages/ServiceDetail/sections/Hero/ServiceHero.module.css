@@ -1,0 +1,114 @@
+/* Width and side padding come from the global .container.
+   Colours (--accent, --accent-heading, --stitch): serviceTone.module.css on the page root. */
+.hero {
+  padding-block: 56px 70px;
+  /* On phones the Book button is full width, and its .pulse ring pokes past the screen
+     edge. `clip` (not `hidden`) trims it without creating a scroll container. */
+  overflow-x: clip;
+}
+
+/* ---------- Breadcrumb ---------- */
+/* --ink-soft (5.74:1 on --bg) instead of the spec's #5E7B7F, which was 4.26:1. */
+.breadcrumb {
+  margin-bottom: 34px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current='page'] {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Two columns ---------- */
+/* 560 + 420 + 56 (gap) = 1036px of content: side by side from ~1100px windows,
+   stacked (glance card below the text) under that. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+.copy {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Background: global .tone-* (set in the TSX). */
+.pill {
+  align-self: flex-start;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(40px, 5.6vw, 68px);
+  line-height: 1.02;
+  font-weight: 800;
+}
+
+.accent { color: var(--accent-heading); }
+
+/* Tucked up under the headline (24px gap - 12px = 12px). */
+.stitchLine {
+  margin-top: -12px;
+  max-width: 100%;
+}
+
+.stitchLine path { stroke: var(--stitch); }
+
+.lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Layout and phone stacking: global .button-row. */
+.actions { gap: 14px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .hero { padding-block: 40px 56px; }
+  .breadcrumb { margin-bottom: 26px; }
+  .row { gap: 40px; }
+}
+
+@media (max-width: 480px) {
+  .lead { font-size: 17px; }
+}

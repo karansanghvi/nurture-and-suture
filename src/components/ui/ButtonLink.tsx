@@ -4,8 +4,9 @@ import styles from './ButtonLink.module.css';
 
 interface BaseProps {
   children: ReactNode;
-  /** coral: white on #C9403A (4.91:1; hover #B4382F, 5.92:1) */
-  variant: 'primary' | 'secondary' | 'coral';
+  /** coral: white on #C9403A (4.91:1; hover #B4382F, 5.92:1).
+      secondaryCoral: the secondary with a coral outline and text, for paediatric pages. */
+  variant: 'primary' | 'secondary' | 'coral' | 'secondaryCoral';
   /** 'lg' for the hero, 'md' (default) everywhere else */
   size?: 'md' | 'lg';
   /** Optional icon shown before the text (mark it decorative: icons are aria-hidden by default) */

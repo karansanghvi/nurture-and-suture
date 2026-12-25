@@ -50,6 +50,18 @@
   color: var(--teal-dark);
 }
 
+/* #B4382F on white: 5.92:1. */
+.secondaryCoral {
+  background: var(--surface);
+  color: #B4382F;
+  border: 1.5px solid #F2C9C3;
+}
+
+.secondaryCoral:hover {
+  border-color: #B4382F;
+  color: #B4382F;
+}
+
 /* ---------- Sizes ---------- */
 /* The secondary's padding is 1px smaller on each side to make up for its
    border, so both buttons in a pair are the same height. */
@@ -57,10 +69,12 @@
   font-size: 16px;
   padding: 17px 28px;
 }
-.md.secondary { padding: 16px 26px; }
+.md.secondary,
+.md.secondaryCoral { padding: 16px 26px; }
 
 .lg {
   font-size: 17px;
   padding: 18px 30px;
 }
-.lg.secondary { padding: 17px 28px; }
+.lg.secondary,
+.lg.secondaryCoral { padding: 17px 28px; }
