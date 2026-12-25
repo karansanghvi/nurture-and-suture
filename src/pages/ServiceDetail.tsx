@@ -33,7 +33,7 @@ function ServicePage({ service }: { service: KnownService }) {
         bookTo={bookingPath(service)}
         heading={
           <>
-            {detail?.cta.lead ?? `Have a question about ${service.title}?`}
+            {detail?.cta.lead ?? `Questions about ${service.title}?`}
             <br />
             <span>{detail?.cta.accent ?? 'Talk to us first.'}</span>
           </>
