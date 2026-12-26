@@ -12,7 +12,7 @@ export default function ProgramsHero() {
     <section aria-labelledby="programs-title" className={`container ${styles.hero}`}>
       <div className={styles.inner}>
         <PillBadge tag="Programs" tone="peach" className={styles.badge}>
-          Free talks, camps &amp; workshops
+          Talks, camps &amp; workshops
         </PillBadge>
 
         <h1 id="programs-title" className={`h ${styles.title}`}>

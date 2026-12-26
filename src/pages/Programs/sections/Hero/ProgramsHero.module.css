@@ -1,5 +1,5 @@
 /* Width and side padding come from the global .container. */
-.hero { padding-block: 64px 40px; }
+.hero { padding-block: 20px 40px; }
 
 /* One centred column, narrower than the container (like the About hero). */
 .inner {
