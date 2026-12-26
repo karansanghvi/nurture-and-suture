@@ -137,6 +137,8 @@ h3,
 .tone-peach { background: var(--blob-peach); }
 .tone-blue { background: var(--blob-blue); }
 .tone-butter { background: var(--blob-butter); }
+.tone-green { background: var(--blob-green); }
+.tone-lavender { background: var(--blob-lavender); }
 
 /* Row of ButtonLinks (e.g. Book + Call). Set the gap in the module. On phones the
    buttons go full width, stacked and centred. */

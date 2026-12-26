@@ -1,5 +1,5 @@
 import { ChatIcon, HeartIcon, PulseIcon, UsersIcon, type IconComponent } from '../../../../components/ui/icons';
-import { CLINIC_FACTS } from '../../../../data/clinic';
+import { programsCountLabel } from '../../../../data/programs';
 
 export type ValueTone = 'mint' | 'peach' | 'blue' | 'butter';
 
@@ -33,6 +33,6 @@ export const VALUES: readonly Value[] = [
     Icon: UsersIcon,
     tone: 'butter',
     title: 'Community first',
-    text: `${CLINIC_FACTS.communityEvents} health camps, talks and vaccine drives across Mumbai.`,
+    text: `${programsCountLabel} health camps, talks and vaccine drives across Mumbai.`,
   },
 ];

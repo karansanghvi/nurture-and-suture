@@ -31,13 +31,12 @@ export const HOSPITALS: readonly string[] = [
 /** National TV channels the doctors have appeared on (About page media card). */
 export const MEDIA_CHANNELS: readonly string[] = ['Republic Bharat', 'ABP News', 'Zee News', 'Zee Bharat']
 
-/** Headline numbers used around the site (hero badge, ring badge, stats, why-us). */
+/** Headline numbers used around the site (hero badge, ring badge, stats, why-us).
+    The programs count isn't here: it's programsCountLabel in programs.ts (from PROGRAMS.length). */
 export const CLINIC_FACTS = {
   yearsOfCare: '25+',
   /** Year the clinic opened */
   since: 2001,
-  /** Talks & health camps */
-  communityEvents: '29+',
   /** National TV channels the doctors have appeared on */
   tvChannels: MEDIA_CHANNELS.length,
   certification: 'ISO 9001:2015',

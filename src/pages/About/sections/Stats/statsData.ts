@@ -1,5 +1,6 @@
 import { CLINIC_FACTS, DOCTORS } from '../../../../data/clinic';
 import { SERVICES } from '../../../../data/services';
+import { programsCountLabel } from '../../../../data/programs';
 
 export interface Stat {
   value: string | number;
@@ -14,5 +15,5 @@ export const STATS: readonly Stat[] = [
   { value: CLINIC_FACTS.since, label: 'Caring for families since', tone: 'teal', labelFirst: true },
   { value: DOCTORS.length, label: 'Senior specialists', tone: 'coral' },
   { value: SERVICES.length, label: 'Surgical & paediatric services', tone: 'teal' },
-  { value: CLINIC_FACTS.communityEvents, label: 'Community health programs', tone: 'coral' },
+  { value: programsCountLabel, label: 'Community health programs', tone: 'coral' },
 ];

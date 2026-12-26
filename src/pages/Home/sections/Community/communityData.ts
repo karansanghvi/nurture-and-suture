@@ -1,7 +1,7 @@
 import mrCampaignPhoto from '../../../../nurture-suture-assets/social-work/mr-campaign-nurture-and-suture-clinic.webp';
-import cprChetnaPhoto from '../../../../nurture-suture-assets/programs/cpr-awareness-chetna-college.webp';
-import dewormingPhoto from '../../../../nurture-suture-assets/programs/national-deworming-day-cooper-hospital.webp';
 import bloodDonationPhoto from '../../../../nurture-suture-assets/social-work/blood-donation-nanavati-hospital.webp';
+import { programPath } from '../../../../data/programs';
+import { PROGRAM_PHOTOS } from '../../../../data/programPhotos';
 
 export type EventTone = 'mint' | 'peach' | 'blue' | 'butter';
 
@@ -17,8 +17,19 @@ export interface CommunityEvent {
 
 export const COMMUNITY_EVENTS: ReadonlyArray<CommunityEvent> = [
   { title: 'MR vaccine campaign at our clinic', to: '/social-work', tone: 'mint', photo: mrCampaignPhoto },
-  { title: 'CPR awareness, Chetna College', to: '/programs', tone: 'peach', photo: cprChetnaPhoto },
-  { title: 'National Deworming Day, Cooper Hospital', to: '/programs', tone: 'blue', photo: dewormingPhoto },
+  // Program cards open that program's details on the Programs page (typed slugs).
+  {
+    title: 'CPR awareness, Chetna College',
+    to: programPath('cpr-awareness-at-chetna-college-bandra'),
+    tone: 'peach',
+    photo: PROGRAM_PHOTOS['cpr-awareness-at-chetna-college-bandra']?.src,
+  },
+  {
+    title: 'National Deworming Day, Cooper Hospital',
+    to: programPath('national-deworming-day-at-cooper-hospital'),
+    tone: 'blue',
+    photo: PROGRAM_PHOTOS['national-deworming-day-at-cooper-hospital']?.src,
+  },
   // Listed under social work (donations) on the old site, so it links there.
   { title: 'Blood donation at Nanavati Hospital', to: '/social-work', tone: 'butter', photo: bloodDonationPhoto },
 ];

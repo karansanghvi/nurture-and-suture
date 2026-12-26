@@ -4,6 +4,8 @@ Follow-ups that aren't part of the current stage.
 
 ## Check with the clinic
 
+- **Programs hero stats** (`PROGRAM_STATS` in `src/data/programs.ts`): "10+ schools & colleges" and "1,500+ students reached" come from the design and are unverified. Confirm both numbers, or drop them.
+- **Program photos**: every one of the 29 programs has a photo (`src/data/programPhotos.ts`). One match relies on the manifest's old title: "Health Check-up Camp for Children of Juhu–Bandra" uses `health-checkup-camp-slum-children` (old title "Health Checkup Camp For Slum Children"). Confirm it's the same event.
 - **Dr. Jagruti's "Medical associations" chip** (`hospitals` in `src/data/clinic.ts`): replace with the real association names, or remove it.
 - **Both doctors' bios** (`bio` in `src/data/clinic.ts`): confirm the wording.
 - **Media claim** (About page, "In the media" card, and `MEDIA_CHANNELS`): confirm that both doctors appeared on all four channels, and that it was about COVID-19.

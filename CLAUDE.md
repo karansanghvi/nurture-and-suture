@@ -44,7 +44,7 @@ src/
   pages/                     Home, About, Services, ServiceDetail, Programs, SocialWork, Contact, NotFound
                              (a real page is <Page>.tsx plus <Page>/sections/<Section>/ folders, as Home, About, Services and ServiceDetail do)
                              ServiceDetail: one category class on the page root (ServiceDetail/serviceTone.module.css) sets colour variables (--accent, --glance-*, …) that every section reads; unknown slugs render NotFound
-  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES, SERVICE_CATEGORIES + helpers incl. getRelated and bookingPath (/contact?doctor=…&service=…); link to a service with servicePath(slug), which only accepts real slugs, or to a filtered list with servicesListPath(category)), serviceDetails.ts (SERVICE_DETAILS: optional long-form content per slug, merged into SERVICES as `detail`; it imports only types from services.ts, so data flows serviceDetails → services)
+  data/                      nav.ts, clinic.ts (CLINIC contact details + address, CLINIC_FACTS headline numbers, DOCTORS), services.ts (SERVICES, SERVICE_CATEGORIES + helpers incl. getRelated and bookingPath (/contact?doctor=…&service=…); link to a service with servicePath(slug), which only accepts real slugs, or to a filtered list with servicesListPath(category)), serviceDetails.ts (SERVICE_DETAILS: optional long-form content per slug, merged into SERVICES as `detail`; it imports only types from services.ts, so data flows serviceDetails → services), programs.ts (PROGRAMS, PROGRAM_CATEGORIES with tone + fallback icon, helpers incl. getProgram, programsByCategory, categoryCounts, programPath(slug) (/programs?program=…), programsCountLabel ("29+", used on Home and About), PROGRAM_STATS), programPhotos.ts (PROGRAM_PHOTOS keyed by ProgramSlug, alt from the manifest; imports only types from programs.ts)
   nurture-suture-assets/     brand, doctors, programs, social-work and other images
 ```
 
@@ -81,6 +81,8 @@ src/
 | --blob-peach | #FFE3DC |
 | --blob-blue | #E0EEFF |
 | --blob-butter | #FFF4D6 |
+| --blob-green | #E6F6E0 (Programs: nutrition) |
+| --blob-lavender | #F1E8FF (Programs: public awareness) |
 | --font-head | 'Bricolage Grotesque', sans-serif |
 | --font-body | 'DM Sans', sans-serif |
 | --radius-pill | 999px |
@@ -95,7 +97,7 @@ src/
 | --ease-out | cubic-bezier(.2,.8,.2,1) |
 
 ## Global utility classes
-- `global.css`: `.h` (heading font, letter-spacing -0.035em; `h1`–`h3` and `.h` also get `text-wrap: balance`, so keep a hyphenated word in a heading together with a non-breaking hyphen `\u2011`), `.section-title` (section h2 size/weight; use as `h section-title`), `.tone-mint` / `.tone-peach` / `.tone-blue` / `.tone-butter` (pastel backgrounds; modules keep the matching text colours), `.button-row` (flex row of ButtonLinks, stacked full width under 480px; set the gap in the module), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.grid-quad` (4-up card grid: 4 columns, 2 × 2 from 560–1123px, 1 below; used by WhyUs and Community, not the bento), `.sr-only`
+- `global.css`: `.h` (heading font, letter-spacing -0.035em; `h1`–`h3` and `.h` also get `text-wrap: balance`, so keep a hyphenated word in a heading together with a non-breaking hyphen `\u2011`), `.section-title` (section h2 size/weight; use as `h section-title`), `.tone-mint` / `.tone-peach` / `.tone-blue` / `.tone-butter` / `.tone-green` / `.tone-lavender` (pastel backgrounds; modules keep the matching text colours), `.button-row` (flex row of ButtonLinks, stacked full width under 480px; set the gap in the module), `.container` (max-width var(--container), centred, padding-inline 32px / 20px under 768px), `.grid-quad` (4-up card grid: 4 columns, 2 × 2 from 560–1123px, 1 below; used by WhyUs and Community, not the bento), `.sr-only`
 - `animations.css` utilities: `.spin` `.cspin` `.spin-s` `.draw` `.stitch` (animation only: set the dash pattern per element, summing to 28, e.g. 14 14) `.bob` `.bob2` `.rip` `.rip2` `.pulse` `.marquee`/`.track` `.lift`/`.arr` (an `.arr` anywhere inside a hovered/focused link or button nudges right; no module copies needed) `.out` `.fill`, `.blink` `.sway` `.wave` `.beat` `.fl` `.tw` `.words`. Keyframes used only by components through `global()`: `drift` (blobs), `grow` (progress bar), `drop` (mobile menu), `pop` (chat bubble)
 
 ## Phases
