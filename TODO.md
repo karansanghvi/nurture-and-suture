@@ -13,3 +13,7 @@ Follow-ups that aren't part of the current stage.
   - Surgical: General, GI & Laparoscopic Surgery · Hernia Repair · Thyroid Surgery · Varicose Veins Treatment · Breast Lumps & Cancer · Surgery for Piles · Anal Fissures · Anal Fistulae
   - Paediatric: Adolescent Vaccination · Paediatric Allergy & Asthma · Adolescent Health · Lactation Counselling · Childhood Nutrition
   - Nothing in this repo has detail text for any of them (searched the asset README and manifest, git history and the source). The only related content is each doctor's "Specialist in" list (`specialistIn` in `src/data/clinic.ts`), e.g. laparoscopic splenectomy, surgery of GERD, complex GI surgery: procedure names only, no descriptions.
+
+## Later pages
+
+- **Contact page `?topic=talk`**: the Programs CTA ("Contact us") links to `/contact?topic=talk`. When the Contact form lands, preselect a "health talk / school program" topic from it.

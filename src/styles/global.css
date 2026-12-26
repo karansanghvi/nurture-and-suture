@@ -156,6 +156,14 @@ h3,
 }
 
 /* Visually hidden but still read by screen readers. */
+/* Set on <html> by hooks/useScrollLock.ts while a modal is open. overflow: hidden keeps
+   the scroll position (no jump on unlock); scrollbar-gutter keeps the scrollbar's space,
+   so the page doesn't shift sideways where scrollbars take up room. */
+html.scroll-locked {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

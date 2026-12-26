@@ -1,0 +1,46 @@
+/* Chips wrap onto new lines on narrow screens (no sticky bar, unlike Services). */
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 11px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.chip:hover { border-color: var(--teal); }
+
+.chip[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
+.chip[aria-pressed='true'] .count { color: var(--footer-text); } /* 5.56:1 on teal */
+
+/* Muted with real colours, not opacity .6: that gave 4.05:1 on white and 3.71:1 on
+   teal, under the 4.5:1 that 14.5px text needs. */
+.count {
+  font-weight: 500;
+  color: var(--ink-soft); /* 6.13:1 on white */
+}
+
+@media (max-width: 480px) {
+  .chip {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}

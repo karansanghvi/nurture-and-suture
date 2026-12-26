@@ -14,6 +14,8 @@ interface StitchedCtaProps {
   size?: 'md' | 'lg';
   /** Where the Book button goes; default /contact (e.g. a service page's booking link) */
   bookTo?: string;
+  /** Text of that button; default "Book appointment" (e.g. "Contact us" on Programs) */
+  bookLabel?: string;
 }
 
 /*
@@ -21,7 +23,7 @@ interface StitchedCtaProps {
  * a heading, an optional subline and the Book / Call buttons.
  * The Reveal IS the panel (no extra wrapper).
  */
-export default function StitchedCta({ titleId, heading, subline, size = 'md', bookTo = '/contact' }: StitchedCtaProps) {
+export default function StitchedCta({ titleId, heading, subline, size = 'md', bookTo = '/contact', bookLabel = 'Book appointment' }: StitchedCtaProps) {
   return (
     <section aria-labelledby={titleId} className={`container ${styles.section} ${styles[size]}`}>
       <Reveal className={`tone-mint ${styles.panel}`}>
@@ -40,7 +42,7 @@ export default function StitchedCta({ titleId, heading, subline, size = 'md', bo
 
         <div className={`button-row ${styles.actions}`}>
           <ButtonLink to={bookTo} variant="primary" size={size}>
-            Book appointment
+            {bookLabel}
           </ButtonLink>
           <ButtonLink href={CLINIC.phone.href} variant="secondary" size={size}>
             Call {CLINIC.phone.display}

@@ -1,0 +1,127 @@
+/* Width and side padding come from the global .container.
+   Two columns: 560 + 440 + 48 (gap) = 1048px of content, so they sit side by side
+   on wide screens and stack (partners card below the text) under ~1110px. */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  padding-block: 64px 40px;
+}
+
+/* ---------- Left: text ---------- */
+.copy {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.badge { align-self: flex-start; } /* don't stretch to column width */
+
+.title {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.02;
+  font-weight: 800;
+}
+
+.aqua { color: var(--aqua-text); }
+.teal { color: var(--teal); }
+.coral { color: var(--coral-deep); }
+
+.lead {
+  margin: 0;
+  max-width: 540px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.stat { margin: 0; }
+
+/* Block, so the label sits under the number. */
+.statNumber {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Right: partners card ---------- */
+.partners {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  box-shadow: 0 30px 60px -40px rgba(17, 96, 105, .6);
+}
+
+.partnersTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.partnerList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Background: global .tone-*; text colour: programTone.module.css (both set in the TSX). */
+.partner {
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.partnerName {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.partnerDetail {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: .85;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .hero { padding-block: 40px 32px; }
+}
+
+@media (max-width: 480px) {
+  .lead { font-size: 17px; }
+  .stats { gap: 24px; }
+  .statNumber { font-size: 34px; }
+  .partners { padding: 20px; }
+}
+
+@media (max-width: 400px) {
+  .partnerList { grid-template-columns: minmax(0, 1fr); }
+}

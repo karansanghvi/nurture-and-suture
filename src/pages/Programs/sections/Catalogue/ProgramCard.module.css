@@ -1,0 +1,57 @@
+/* The whole card is the button (hover lift: global .lift). It fills its grid cell,
+   so every card in a row is as tall as the tallest. */
+.card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Photo, or (with no photo) the category's pastel with its icon in the middle. */
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* the pill keeps its own width */
+  gap: 6px;
+  padding: 2px 8px 8px;
+}
+
+/* Background: global .tone-*; text colour: programTone.module.css. */
+.pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.title {
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}

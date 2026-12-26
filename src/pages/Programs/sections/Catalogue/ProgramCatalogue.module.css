@@ -1,0 +1,56 @@
+/* Width and side padding come from the global .container. The hero above ends with
+   its own bottom padding, so this section adds none at the top. */
+.section { padding-block: 0; }
+
+/* ---------- Chips + "Showing x of y" ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.count {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Grid (a <ul>) ---------- */
+/* As many 262px+ columns as fit (4 at 1440); min() keeps one column from overflowing
+   very narrow screens. */
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr));
+  gap: 20px;
+}
+
+/* The <li> (a Reveal) is the grid cell; the card button inside fills it. */
+.cell { display: flex; }
+
+/* ---------- Show all ---------- */
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.showAll {
+  padding: 16px 30px;
+  border: 1.5px solid var(--teal);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--teal);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.showAll:hover { background: var(--teal-tint); }
