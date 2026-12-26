@@ -290,20 +290,3 @@ export const PROGRAM_STATS = {
   schools: '10+',
   students: '1,500+',
 } as const;
-
-/** "In partnership with" card on the Programs hero, in display order. */
-export interface Partner {
-  name: string;
-  /** Second line, e.g. the branch */
-  detail: string;
-  tone: ProgramTone;
-}
-
-export const PARTNERS: readonly Partner[] = [
-  { name: 'Indian Academy of Paediatrics', detail: 'Mumbai branch', tone: 'mint' },
-  { name: 'Rotary Club of Bombay', detail: '& Interact club', tone: 'peach' },
-  { name: 'Inner Wheel Club', detail: 'of Bombay', tone: 'blue' },
-  { name: 'Indian Medical Association', detail: 'Mumbai West', tone: 'butter' },
-  { name: 'Cooper Hospital', detail: 'Juhu', tone: 'lavender' },
-  { name: 'Nanavati Super Speciality', detail: 'Hospital', tone: 'green' },
-];

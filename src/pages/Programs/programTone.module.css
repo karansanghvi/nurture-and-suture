@@ -1,7 +1,7 @@
 /*
  * Text colour ("ink") for each Programs tone. Use one class with the matching global
  * .tone-<name> background, e.g. className={`tone-peach ${tone.peach}`}.
- * Used by the category pills, card/dialog fallback panels and the partner tiles.
+ * Used by the category pills and the card/dialog fallback panels.
  * Contrast of each ink on its own pastel: all at least 6.2:1.
  */
 .mint { color: var(--teal); } /* 6.26:1 */

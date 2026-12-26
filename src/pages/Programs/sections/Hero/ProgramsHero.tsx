@@ -1,19 +1,18 @@
 import PillBadge from '../../../../components/ui/PillBadge';
-import { PARTNERS, PROGRAM_STATS, programsCountLabel } from '../../../../data/programs';
-import tone from '../../programTone.module.css';
+import { PROGRAM_STATS, programsCountLabel } from '../../../../data/programs';
 import styles from './ProgramsHero.module.css';
 
 /*
- * Programs page hero: badge, headline, intro and three stats on the left; the
- * "In partnership with" card on the right.
+ * Programs page hero: one centred column (like the About hero) with the badge,
+ * headline, stitch line, intro and three stats.
  * No Reveal: it's the first thing on screen, so fading it in would only delay it.
  */
 export default function ProgramsHero() {
   return (
     <section aria-labelledby="programs-title" className={`container ${styles.hero}`}>
-      <div className={styles.copy}>
+      <div className={styles.inner}>
         <PillBadge tag="Programs" tone="peach" className={styles.badge}>
-          Talks, camps &amp; workshops
+          Free talks, camps &amp; workshops
         </PillBadge>
 
         <h1 id="programs-title" className={`h ${styles.title}`}>
@@ -23,9 +22,15 @@ export default function ProgramsHero() {
           <span className={styles.coral}>.</span>
         </h1>
 
+        {/* Same as the About hero's: 14 + 14 dashes so the global .stitch march (28px)
+            loops without a jump. */}
+        <svg className={styles.stitchLine} width="260" height="14" viewBox="0 0 260 14" aria-hidden="true">
+          <path className="stitch" d="M2 7 H258" strokeWidth="3" strokeLinecap="round" strokeDasharray="14 14" />
+        </svg>
+
         <p className={styles.lead}>
           CPR drives, school health camps and talks for teenagers, parents, nurses and doctors
-          across Mumbai.
+          across Mumbai, always free of charge.
         </p>
 
         {/* Each stat is one <p>, so it reads as a phrase: "29+ programs". */}
@@ -44,22 +49,6 @@ export default function ProgramsHero() {
           </p>
         </div>
       </div>
-
-      {/* A real section of the page (it has its own h2), so screen readers can jump to it. */}
-      <section aria-labelledby="partners-title" className={styles.partners}>
-        <h2 id="partners-title" className={`h ${styles.partnersTitle}`}>
-          In partnership with
-        </h2>
-        {/* role="list": Safari drops list semantics when list-style is none. */}
-        <ul role="list" className={styles.partnerList}>
-          {PARTNERS.map(({ name, detail, tone: partnerTone }) => (
-            <li key={name} className={`tone-${partnerTone} ${tone[partnerTone]} ${styles.partner}`}>
-              <span className={`h ${styles.partnerName}`}>{name}</span>{' '}
-              <span className={styles.partnerDetail}>{detail}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </section>
   );
 }
