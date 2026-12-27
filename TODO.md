@@ -4,6 +4,8 @@ Follow-ups that aren't part of the current stage.
 
 ## Check with the clinic
 
+- **PPE donation numbers** (`DONATIONS` in `src/data/socialWork.ts`): "50 PPE kits" (`kits`, also the Social Work hero stat) and "450 bananas" for HBT Hospital, Jogeshwari. Confirm both.
+- **MR school drives** (`MR_CAMPAIGN.schoolDrives` in `src/data/socialWork.ts`): confirm the three schools (Jamnabai Narsee, Utpal Sanghvi International, Chatrabhuj Narsee Memorial), that both doctors ran the first two, and that the CNMS drive was organised with Dr. Deepak Sawant, then Health Minister of Maharashtra.
 - **Programs hero stats** (`PROGRAM_STATS` in `src/data/programs.ts`): "10+ schools & colleges" and "1,500+ students reached" come from the design and are unverified. Confirm both numbers, or drop them.
 - **Program photos**: every one of the 29 programs has a photo (`src/data/programPhotos.ts`). One match relies on the manifest's old title: "Health Check-up Camp for Children of Juhu–Bandra" uses `health-checkup-camp-slum-children` (old title "Health Checkup Camp For Slum Children"). Confirm it's the same event.
 - **Dr. Jagruti's "Medical associations" chip** (`hospitals` in `src/data/clinic.ts`): replace with the real association names, or remove it.

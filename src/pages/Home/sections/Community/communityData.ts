@@ -1,7 +1,7 @@
-import mrCampaignPhoto from '../../../../nurture-suture-assets/social-work/mr-campaign-nurture-and-suture-clinic.webp';
-import bloodDonationPhoto from '../../../../nurture-suture-assets/social-work/blood-donation-nanavati-hospital.webp';
 import { programPath } from '../../../../data/programs';
 import { PROGRAM_PHOTOS } from '../../../../data/programPhotos';
+import { socialWorkPath } from '../../../../data/socialWork';
+import { SOCIAL_WORK_PHOTOS } from '../../../../data/socialWorkPhotos';
 
 export type EventTone = 'mint' | 'peach' | 'blue' | 'butter';
 
@@ -16,7 +16,13 @@ export interface CommunityEvent {
 }
 
 export const COMMUNITY_EVENTS: ReadonlyArray<CommunityEvent> = [
-  { title: 'MR vaccine campaign at our clinic', to: '/social-work', tone: 'mint', photo: mrCampaignPhoto },
+  // Social work cards link to their section of the Social Work page.
+  {
+    title: 'MR vaccine campaign at our clinic',
+    to: socialWorkPath('vaccines'),
+    tone: 'mint',
+    photo: SOCIAL_WORK_PHOTOS['mr-campaign-clinic']?.src,
+  },
   // Program cards open that program's details on the Programs page (typed slugs).
   {
     title: 'CPR awareness, Chetna College',
@@ -31,5 +37,10 @@ export const COMMUNITY_EVENTS: ReadonlyArray<CommunityEvent> = [
     photo: PROGRAM_PHOTOS['national-deworming-day-at-cooper-hospital']?.src,
   },
   // Listed under social work (donations) on the old site, so it links there.
-  { title: 'Blood donation at Nanavati Hospital', to: '/social-work', tone: 'butter', photo: bloodDonationPhoto },
+  {
+    title: 'Blood donation at Nanavati Hospital',
+    to: socialWorkPath('donations'),
+    tone: 'butter',
+    photo: SOCIAL_WORK_PHOTOS['blood-donation-nanavati']?.src,
+  },
 ];
