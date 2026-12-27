@@ -1,0 +1,67 @@
+/* Fills its grid cell (the <li>), so cards in a row are equally tall. */
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+}
+
+/* Photo, or (with no photo) the tone's pastel with the section icon in the middle. */
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* the tag keeps its own width */
+  gap: 8px;
+  padding: 4px 10px 10px;
+}
+
+/* Tag pill. Background: global .tone-*; text colour per tone below. */
+.tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mint { color: var(--teal); } /* 6.26:1 on mint */
+.peach { color: #8A2E27; }    /* 6.91:1 on peach */
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Donations: a touch tighter title, looser text. */
+.donation .title { line-height: 1.15; }
+.donation .text { line-height: 1.6; }

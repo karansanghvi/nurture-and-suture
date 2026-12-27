@@ -1,0 +1,98 @@
+/* Width and side padding come from the global .container. */
+.section { padding-block: var(--section-space) 0; }
+
+/* Text 440 + channels 380 + gap 40 + padding 96 = 956px: side by side on wide
+   screens, channels below the text under that. */
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  padding: 48px;
+  border-radius: 36px;
+  background: var(--teal);
+  color: #fff;
+}
+
+/* White focus ring: the teal one would vanish on the teal panel. */
+.panel :focus-visible { outline-color: #fff; }
+
+/* ---------- Left ---------- */
+.copy {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* the link keeps its own width */
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--footer-accent); /* 5.01:1 on teal */
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.text {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #D7ECEE; /* 5.90:1 on teal */
+}
+
+.watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--teal); /* 7.24:1 on white */
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.watch:hover { color: var(--teal-dark); }
+
+/* ---------- Right: channels ---------- */
+.channels {
+  flex: 1 1 380px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.channel {
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .1);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .panel { padding: 28px 24px; }
+}
+
+/* Small phones: one channel per row, so names like "Republic Bharat" don't wrap. */
+@media (max-width: 400px) {
+  .channels { grid-template-columns: minmax(0, 1fr); }
+  .channel { padding: 18px 20px; }
+}

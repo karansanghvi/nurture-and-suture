@@ -1,0 +1,4 @@
+/* For a section with an id that's a jump-link target (#vaccines, #donations, #media).
+   The section starts with --section-space of padding, so subtracting it from the usual
+   offset lands the section's heading just under the sticky header (as About's #doctors). */
+.anchor { scroll-margin-top: calc(var(--anchor-offset) - var(--section-space)); }

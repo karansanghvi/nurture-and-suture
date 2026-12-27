@@ -273,6 +273,15 @@ export function HeartIcon(props: IconProps) {
   );
 }
 
+/** Filled play triangle (e.g. a "Watch the clips" link). */
+export function PlayIcon(props: IconProps) {
+  return (
+    <IconBase {...props} filled>
+      <path d="M8 5v14l11-7z" />
+    </IconBase>
+  );
+}
+
 export function CrossIcon(props: IconProps) {
   return (
     <IconBase {...props} filled>

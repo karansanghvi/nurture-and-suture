@@ -1,0 +1,17 @@
+/* Width and side padding come from the global .container. */
+.section { padding-block: var(--section-space) 0; }
+
+.accent { color: var(--coral-deep); }
+
+/* Two side by side on wide screens (each at least 420px), one per row below. */
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+}
+
+/* The <li> (a Reveal) is the grid cell; the card inside fills it. */
+.cell { display: flex; }
