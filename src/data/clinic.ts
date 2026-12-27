@@ -1,6 +1,44 @@
 import parthivPhoto from '../nurture-suture-assets/doctors/dr-parthiv-cutout.webp'
 import jagrutiPhoto from '../nurture-suture-assets/doctors/dr-jagruti-cutout.webp'
 
+/*
+ * Opening hours. Times are 24-hour 'HH:MM' strings in Mumbai time.
+ * The Contact form's time slots (features/booking/slots.ts) and the CLINIC.hours
+ * text are both worked out from this, so change the hours here only.
+ */
+export const CLINIC_HOURS = {
+  /** Days with the morning session: 0 = Sunday, 1 = Monday … 6 = Saturday (keep them consecutive) */
+  openDays: [1, 2, 3, 4, 5, 6],
+  morning: { open: '10:30', close: '13:30' },
+  evenings: 'By appointment',
+  sunday: 'Closed',
+} as const
+
+const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
+
+/** '13:30' → '1:30 pm'. Used for the hours text and the booking time slots. */
+export function formatClockTime(time: string): string {
+  const [hours, minutes] = time.split(':').map(Number)
+  const suffix = hours < 12 ? 'am' : 'pm'
+  const hours12 = hours % 12 === 0 ? 12 : hours % 12
+  return `${hours12}:${String(minutes).padStart(2, '0')} ${suffix}`
+}
+
+// e.g. 'Mon – Sat, 10:30 am – 1:30 pm'
+const { openDays, morning } = CLINIC_HOURS
+const HOURS_TEXT = `${WEEKDAY_SHORT[openDays[0]]} – ${WEEKDAY_SHORT[openDays[openDays.length - 1]]}, ${formatClockTime(morning.open)} – ${formatClockTime(morning.close)}`
+
+const ADDRESS = {
+  line1: '406, D Square, Dadabhai Road',
+  line2: 'Vile Parle (West), Mumbai 400056',
+  /** Short form for badges and one-line mentions */
+  area: 'Vile Parle (W), Mumbai',
+  landmark: 'Opposite CNMS School',
+} as const
+
+// The postal address on one line, e.g. for the map search below.
+const ADDRESS_ONE_LINE = `${ADDRESS.line1}, ${ADDRESS.line2}`
+
 /** Clinic details shown in the footer, contact page, etc. Edit here, not in components. */
 export const CLINIC = {
   name: 'Nurture & Suture',
@@ -13,10 +51,13 @@ export const CLINIC = {
     href: 'tel:+912226204142',
   },
   address: {
-    /** Short form for badges and one-line mentions */
-    area: 'Vile Parle (W), Mumbai',
+    ...ADDRESS,
+    oneLine: ADDRESS_ONE_LINE,
+    /** Opens Google Maps searching for the address (works in the app and the browser) */
+    directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_ONE_LINE)}`,
   },
-  hours: 'Mon – Sat, 10:30 am – 1:30 pm',
+  /** Morning hours as text, e.g. 'Mon – Sat, 10:30 am – 1:30 pm' (structured: CLINIC_HOURS) */
+  hours: HOURS_TEXT,
   certification: 'ISO 9001:2015 Certified Clinic',
 } as const
 
@@ -65,6 +106,9 @@ export interface Doctor {
   photoAlt: string
   /** Colour of the panel behind the photo and of the accents on their card */
   tone: DoctorTone
+  /** WhatsApp Business number for booking requests: country code + number, digits only,
+      e.g. '919820012345'. Undefined = not set up, so the Contact form can't send to them. */
+  whatsapp?: string
 }
 
 // Dr. Parthiv founded the clinic, so his start year is the clinic's (CLINIC_FACTS.since).
@@ -96,6 +140,7 @@ export const DOCTORS: readonly Doctor[] = [
     photo: parthivPhoto,
     photoAlt: 'Portrait of Dr. Parthiv Sanghvi',
     tone: 'mint',
+    whatsapp: undefined, // TODO (TODO.md): the clinic's number for Dr. Parthiv
   },
   {
     slug: 'jagruti-sanghvi',
@@ -119,6 +164,7 @@ export const DOCTORS: readonly Doctor[] = [
     photo: jagrutiPhoto,
     photoAlt: 'Portrait of Dr. Jagruti Sanghvi',
     tone: 'peach',
+    whatsapp: undefined, // TODO (TODO.md): the clinic's number for Dr. Jagruti
   },
 ]
 
@@ -128,6 +174,12 @@ export function doctorByDepartment(department: Doctor['department']): Doctor {
   if (!doctor) throw new Error(`No doctor with department "${department}" in DOCTORS`)
   return doctor
 }
+
+/**
+ * Slug of the doctor who receives Contact form requests marked "Not sure yet"
+ * (e.g. 'parthiv-sanghvi'). Undefined = nobody yet, so those requests can't be sent.
+ */
+export const NOT_SURE_ROUTE: string | undefined = undefined // TODO (TODO.md): ask the clinic
 
 export type SocialNetwork = 'facebook' | 'instagram' | 'whatsapp' | 'youtube'
 
