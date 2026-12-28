@@ -7,7 +7,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
-  padding-block: 64px 40px;
+  padding-block: 20px 40px;
 }
 
 .copy {
