@@ -261,6 +261,45 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+/** Phone handset (Contact page call card) */
+export function PhoneIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+    </IconBase>
+  );
+}
+
+/** Map pin (Contact page address card) */
+export function MapPinIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+      <circle cx="12" cy="9" r="2.5" />
+    </IconBase>
+  );
+}
+
+/** Clock (Contact page hours card) */
+export function ClockIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </IconBase>
+  );
+}
+
+/** Circle with "!" (form error messages) */
+export function AlertIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5v5.5M12 16.5h.01" />
+    </IconBase>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Filled icons                                                        */
 /* ------------------------------------------------------------------ */

@@ -15,6 +15,7 @@ export const CLINIC_HOURS = {
 } as const
 
 const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
+const WEEKDAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const
 
 /** '13:30' → '1:30 pm'. Used for the hours text and the booking time slots. */
 export function formatClockTime(time: string): string {
@@ -27,6 +28,23 @@ export function formatClockTime(time: string): string {
 // e.g. 'Mon – Sat, 10:30 am – 1:30 pm'
 const { openDays, morning } = CLINIC_HOURS
 const HOURS_TEXT = `${WEEKDAY_SHORT[openDays[0]]} – ${WEEKDAY_SHORT[openDays[openDays.length - 1]]}, ${formatClockTime(morning.open)} – ${formatClockTime(morning.close)}`
+
+export interface HoursRow {
+  label: string
+  value: string
+  /** True for a closed day (shown in a warning colour) */
+  closed?: boolean
+}
+
+/** The hours as table rows (Contact page hours card), e.g. 'Monday – Saturday' / '10:30 am – 1:30 pm'. */
+export const CLINIC_HOURS_ROWS: readonly HoursRow[] = [
+  {
+    label: `${WEEKDAY_LONG[openDays[0]]} – ${WEEKDAY_LONG[openDays[openDays.length - 1]]}`,
+    value: `${formatClockTime(morning.open)} – ${formatClockTime(morning.close)}`,
+  },
+  { label: 'Evenings', value: CLINIC_HOURS.evenings },
+  { label: 'Sunday', value: CLINIC_HOURS.sunday, closed: true },
+]
 
 const ADDRESS = {
   line1: '406, D Square, Dadabhai Road',
@@ -55,6 +73,8 @@ export const CLINIC = {
     oneLine: ADDRESS_ONE_LINE,
     /** Opens Google Maps searching for the address (works in the app and the browser) */
     directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_ONE_LINE)}`,
+    /** Google Maps embed for an <iframe> (the classic embed: no API key needed) */
+    mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_ONE_LINE)}&output=embed`,
   },
   /** Morning hours as text, e.g. 'Mon – Sat, 10:30 am – 1:30 pm' (structured: CLINIC_HOURS) */
   hours: HOURS_TEXT,

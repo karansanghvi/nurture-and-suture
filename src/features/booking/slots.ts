@@ -61,3 +61,12 @@ export function availableSlots(date: string, now: Date): readonly Slot[] {
   if (date > today.date) return MORNING_SLOTS
   return MORNING_SLOTS.filter((slot) => slot.minutes > today.minutes)
 }
+
+/**
+ * The slot chips the form shows for a date: today's remaining slots when the date is
+ * today (and the clinic is open), otherwise all of them. With no date, a past date or a
+ * Sunday the patient still sees every time; the date's own error explains the problem.
+ */
+export function slotChoices(date: string, now: Date): readonly Slot[] {
+  return date === clinicNow(now).date && isClinicDay(date) ? availableSlots(date, now) : MORNING_SLOTS
+}

@@ -1,0 +1,394 @@
+/*
+ * Booking form card. Colour contrast (text on its background):
+ *   error text #B4382F on white 5.92:1, on the summary's #FFF4F1 5.49:1
+ *   summary title #8A2E27 on #FFF4F1 7.78:1
+ *   hints / placeholder --ink-soft on white 6.13:1, on the input's #F7FBFB 5.88:1
+ *   chosen slot: white on --teal 7.24:1
+ *   submit: white on #C9403A 4.91:1 (hover #B4382F 5.92:1)
+ *   "For:" pill: --teal on --blob-mint 6.26:1
+ *   error border #C9403A on white 4.91:1 (borders need 3:1)
+ */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -36px rgba(17, 96, 105, .55);
+  /* #book links land here, below the sticky header */
+  scroll-margin-top: var(--anchor-offset);
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* ---------- "For: Childhood Vaccination" ---------- */
+.servicePill {
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--teal);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ---------- Form layout ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Label + control + hint + error. Also a scroll target (error summary links). */
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.optional,
+.legendNote {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* Phone + email side by side; stacked on small phones. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ---------- Inputs and selects ---------- */
+.input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1.5px solid #D6E6E8;
+  border-radius: 14px;
+  background: #F7FBFB;
+  color: var(--ink);
+  font-size: 16px; /* 16px or more: iOS doesn't zoom in on focus */
+  line-height: 1.4;
+  transition: border-color .2s;
+}
+
+.input::placeholder { color: var(--ink-soft); opacity: 1; }
+
+.input:hover { border-color: #B9D3D6; }
+
+.input[aria-invalid='true'] { border-color: #C9403A; }
+
+/* Own chevron, so the select looks the same everywhere (stroke = --ink-soft). */
+.select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2348676B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+
+/* iOS Safari collapses an empty date input and centres its text. */
+.date {
+  min-height: 52px;
+}
+
+.date::-webkit-date-and-time-value { text-align: left; }
+
+.hint {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---------- Errors ---------- */
+.error {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #B4382F;
+}
+
+.errorIcon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.summary {
+  padding: 16px 20px;
+  border: 1.5px solid #C9403A;
+  border-radius: 16px;
+  background: #FFF4F1;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.summaryTitle {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #8A2E27;
+}
+
+.summaryList {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #B4382F;
+}
+
+.summaryList a {
+  color: #B4382F;
+  font-weight: 500;
+}
+
+.summaryList a:hover { color: #8A2E27; }
+
+/* ---------- Time slots ---------- */
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The legend sits in the flex column like a label (padding 0: no fieldset inset). */
+.fieldset legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* The chip is the <label>; the real radio sits invisibly on top of it. */
+.slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 4px;
+  border: 1.5px solid #D6E6E8;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+
+.slot:hover { border-color: var(--teal); }
+
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slot:has(.radio:checked) {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
+/* The ring goes on the chip (the radio itself is invisible). */
+.slot:has(.radio:focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.fieldset[aria-invalid='true'] .slot { border-color: #C9403A; }
+
+.noSlots {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--blob-butter);
+  color: #6B5014; /* 6.89:1 on butter */
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---------- Submit ---------- */
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 17px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #C9403A;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color .2s;
+}
+
+.submit:hover { background: #B4382F; }
+
+.privacy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ---------- Panels (after a valid request) ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  color: var(--teal);
+}
+
+.panelIconPeach { color: #C2453D; }
+
+.panelTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.panelText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.panelSmall {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.panelSmall a { font-weight: 700; }
+
+.whatsappLink {
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.whatsappLink:hover { text-decoration: underline; }
+
+.callButton { align-self: stretch; justify-content: center; }
+
+.requestTitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* The message as it will be sent, line breaks kept. */
+.messageBox {
+  align-self: stretch;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1.5px solid #D6E6E8;
+  border-radius: 14px;
+  background: #F7FBFB;
+  font-size: 14.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.secondaryButton {
+  padding: 11px 20px;
+  border: 1.5px solid var(--teal);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--teal);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color .2s;
+}
+
+.secondaryButton:hover { background: var(--teal-tint); }
+
+.copyNote {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.textButton {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.textButton:hover { color: var(--teal-dark); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Keeps "Request on WhatsApp →" on one line at 320 */
+  .submit { font-size: 16px; padding-inline: 12px; }
+}

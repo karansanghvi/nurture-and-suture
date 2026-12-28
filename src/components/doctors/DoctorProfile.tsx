@@ -1,4 +1,5 @@
 import type { Doctor, DoctorTone } from '../../data/clinic';
+import { bookingFormPath } from '../../data/nav';
 import ButtonLink from '../ui/ButtonLink';
 import FloatCard from '../ui/FloatCard';
 import { HeartIcon, PulseIcon, type IconComponent } from '../ui/icons';
@@ -96,7 +97,7 @@ export default function DoctorProfile({ doctor, reversed = false }: DoctorProfil
           </ul>
         </div>
 
-        <ButtonLink to={`/contact?doctor=${slug}`} variant={button} className={styles.book}>
+        <ButtonLink to={bookingFormPath({ doctor: slug })} variant={button} className={styles.book}>
           Book with {shortName(name)} <span className="arr" aria-hidden="true">→</span>
         </ButtonLink>
       </div>

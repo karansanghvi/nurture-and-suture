@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Reveal from './Reveal';
 import ButtonLink from './ButtonLink';
 import { CLINIC } from '../../data/clinic';
+import { bookingFormPath } from '../../data/nav';
 import styles from './StitchedCta.module.css';
 
 interface StitchedCtaProps {
@@ -12,7 +13,7 @@ interface StitchedCtaProps {
   subline?: ReactNode;
   /** md: the Home banner. lg: bigger panel, heading and buttons (About). */
   size?: 'md' | 'lg';
-  /** Where the Book button goes; default /contact (e.g. a service page's booking link) */
+  /** Where the Book button goes; default the Contact page's form, bookingFormPath() (e.g. a service page's booking link) */
   bookTo?: string;
   /** Text of that button; default "Book appointment" (e.g. "Contact us" on Programs) */
   bookLabel?: string;
@@ -23,7 +24,7 @@ interface StitchedCtaProps {
  * a heading, an optional subline and the Book / Call buttons.
  * The Reveal IS the panel (no extra wrapper).
  */
-export default function StitchedCta({ titleId, heading, subline, size = 'md', bookTo = '/contact', bookLabel = 'Book appointment' }: StitchedCtaProps) {
+export default function StitchedCta({ titleId, heading, subline, size = 'md', bookTo = bookingFormPath(), bookLabel = 'Book appointment' }: StitchedCtaProps) {
   return (
     <section aria-labelledby={titleId} className={`container ${styles.section} ${styles[size]}`}>
       <Reveal className={`tone-mint ${styles.panel}`}>

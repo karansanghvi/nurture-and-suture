@@ -2,6 +2,7 @@ import ButtonLink from '../../../../components/ui/ButtonLink';
 import styles from './Hero.module.css';
 import { ROTATING_WORDS } from './heroData';
 import { CLINIC, CLINIC_FACTS } from '../../../../data/clinic';
+import { bookingFormPath } from '../../../../data/nav';
 import HeroVisual from './HeroVisual';
 import Reveal from '../../../../components/ui/Reveal';
 import { CalendarCheckIcon } from '../../../../components/ui/icons';
@@ -65,7 +66,7 @@ export default function Hero() {
           {/* 4. Buttons */}
           <div className={`button-row ${styles.actions}`}>
             <ButtonLink
-              to="/contact"
+              to={bookingFormPath()}
               variant="primary"
               size="lg"
               icon={<CalendarCheckIcon size={18} />}

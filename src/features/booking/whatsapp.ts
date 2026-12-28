@@ -16,8 +16,9 @@ import { formatPhone, normalisePhone } from './validate'
  * The title of the service the booking came from, e.g. 'Hernia Repair', or undefined.
  * Left out once it no longer fits: when the patient switched to the other doctor
  * (a hernia repair sent to the paediatrician) or to a health-talk invitation.
+ * The form's "For: …" pill uses it too, so the pill and the message always agree.
  */
-function serviceTitle(values: BookingValues): string | undefined {
+export function bookingServiceTitle(values: BookingValues): string | undefined {
   const service = getService(values.service)
   if (!service || values.purpose === 'health-talk') return undefined
   const otherDoctor = values.doctor !== NOT_SURE && values.doctor !== doctorForCategory(service.category).slug
@@ -31,7 +32,7 @@ export function buildBookingMessage(values: BookingValues): string {
   const phone = normalisePhone(values.phone)
   const time = MORNING_SLOTS.find((slot) => slot.value === values.time)?.label ?? values.time
   const email = values.email.trim()
-  const service = serviceTitle(values)
+  const service = bookingServiceTitle(values)
 
   const greeting =
     purpose?.value === 'health-talk'

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { NAV_ITEMS } from '../../data/nav'
+import { bookingFormPath, NAV_ITEMS } from '../../data/nav'
 import { useHeightVar } from '../../hooks/useHeightVar'
 import logo from '../../nurture-suture-assets/brand/nurture-and-suture-logo.png'
 import styles from './Header.module.css'
@@ -90,7 +90,7 @@ export default function Header() {
           </ul>
         </nav>
 
-        <Link to="/contact" className={styles.cta}>
+        <Link to={bookingFormPath()} className={styles.cta}>
           Book appointment <span className="arr" aria-hidden="true">→</span>
         </Link>
 
@@ -125,7 +125,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link to="/contact" className={`${styles.cta} ${styles.panelCta}`} onClick={closeMenu}>
+          <Link to={bookingFormPath()} className={`${styles.cta} ${styles.panelCta}`} onClick={closeMenu}>
             Book appointment <span className="arr" aria-hidden="true">→</span>
           </Link>
         </nav>

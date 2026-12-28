@@ -1,0 +1,202 @@
+/* Cards (min 520px) + form (min 420px) + 24px gap = 964px of content: side by side
+   from ~1030px of window, the form below the cards under that. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 24px;
+  padding-block: 20px 40px;
+}
+
+.cards {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+/* ---------- 1. Call card ---------- */
+.call {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+}
+
+.call:hover { color: #fff; }
+
+/* The usual ring sits outside the element, on the pale page, where a white ring
+   wouldn't show; so on this teal card it's drawn inside, white on teal (7.24:1). */
+.call:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -8px;
+}
+
+.callTile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .14);
+}
+
+.callText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* --footer-accent on teal: 5.01:1 */
+.callEyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--footer-accent);
+}
+
+.number {
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.callArr { font-size: 22px; }
+
+/* ---------- 2 + 3. White cards ---------- */
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+}
+
+.peachTile { color: #C2453D; }
+.butterTile { color: #8A5A00; }
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Small uppercase heading of each card (an h2, so the cards show up in the outline). */
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* On white: #C2453D 4.99:1, #8A5A00 5.93:1 */
+.peachText { color: #C2453D; }
+.butterText { color: #8A5A00; }
+
+.address {
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* #8A2E27 on #FFF4F1: 7.78:1 */
+.landmark {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: #FFF4F1;
+  color: #8A2E27;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.directions {
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.directions:hover { text-decoration: underline; }
+
+/* Hours: one row per line, label left, value right, dashed rule between rows. */
+.hours {
+  align-self: stretch;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-block: 10px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 16px;
+}
+
+.row:first-child { padding-top: 0; }
+.row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.row dt { color: var(--ink-soft); }
+
+.row dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* #C2453D on white: 4.99:1 */
+.row dd.closed { color: #C2453D; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .call,
+  .card {
+    padding: 22px 20px;
+    gap: 16px;
+  }
+
+  .callTile,
+  .tile {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+}
+
+/* Small phones: the number needs the room more than the arrow does. */
+@media (max-width: 360px) {
+  .callArr { display: none; }
+  .number { font-size: 22px; }
+}

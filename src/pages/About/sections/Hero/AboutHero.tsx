@@ -1,6 +1,7 @@
 import ButtonLink from '../../../../components/ui/ButtonLink';
 import PillBadge from '../../../../components/ui/PillBadge';
 import { CLINIC, DOCTORS } from '../../../../data/clinic';
+import { bookingFormPath } from '../../../../data/nav';
 import styles from './AboutHero.module.css';
 
 const [surgeon, paediatrician] = DOCTORS;
@@ -41,7 +42,7 @@ export default function AboutHero() {
       </p>
 
       <div className={`button-row ${styles.actions}`}>
-        <ButtonLink to="/contact" variant="primary" size="lg" className="pulse">
+        <ButtonLink to={bookingFormPath()} variant="primary" size="lg" className="pulse">
           Book appointment
         </ButtonLink>
         {/* `to`, not href: goes through the router, so Layout scrolls smoothly to #doctors */}

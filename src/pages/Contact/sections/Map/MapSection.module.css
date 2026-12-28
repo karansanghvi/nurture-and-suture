@@ -1,0 +1,59 @@
+.section {
+  padding-block: 20px var(--section-space);
+}
+
+.panel {
+  position: relative;
+  height: 440px;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--teal-tint); /* shows while the map loads */
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.overlay {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  max-width: min(360px, calc(100% - 40px));
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+}
+
+.name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.line {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 768px) {
+  .panel {
+    height: 320px;
+    border-radius: 24px;
+  }
+
+  .overlay {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+}

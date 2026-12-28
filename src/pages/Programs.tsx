@@ -1,5 +1,6 @@
 import StitchedCta from '../components/ui/StitchedCta'
 import { CLINIC } from '../data/clinic'
+import { bookingFormPath } from '../data/nav'
 import { usePageTitle } from '../hooks/usePageTitle'
 import ProgramCatalogue from './Programs/sections/Catalogue/ProgramCatalogue'
 import ProgramsHero from './Programs/sections/Hero/ProgramsHero'
@@ -24,7 +25,7 @@ export default function Programs() {
             <span>Get in touch with&nbsp;us.</span>
           </>
         }
-        bookTo="/contact?topic=talk"
+        bookTo={bookingFormPath({ topic: 'talk' })}
         bookLabel="Contact us"
       />
     </>
