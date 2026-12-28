@@ -15,7 +15,8 @@ export default function MapSection() {
           src={CLINIC.address.mapEmbedUrl}
           title={`Map showing ${CLINIC.name} Clinic`}
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
         />
         {/* Clicks pass through the card (pointer-events: none), so the map under it still works. */}
         <div className={styles.overlay}>
