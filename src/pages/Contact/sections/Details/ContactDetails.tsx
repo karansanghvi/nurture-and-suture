@@ -38,11 +38,6 @@ export default function ContactDetails() {
               <br />
               {CLINIC.address.line2}
             </address>
-            <p className={styles.landmark}>{CLINIC.address.landmark}</p>
-            <a href={CLINIC.address.directionsUrl} target="_blank" rel="noopener noreferrer" className={styles.directions}>
-              Get directions<span className="sr-only"> (opens in a new tab)</span>{' '}
-              <span className="arr" aria-hidden="true">→</span>
-            </a>
           </div>
         </Reveal>
 

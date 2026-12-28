@@ -47,8 +47,8 @@ export const CLINIC_HOURS_ROWS: readonly HoursRow[] = [
 ]
 
 const ADDRESS = {
-  line1: '406, D Square, Dadabhai Road',
-  line2: 'Vile Parle (West), Mumbai 400056',
+  line1: '406, D Square, Dadabhai Road, Opposite CNMS School, Vile Parle (West), Mumbai 400056',
+  line2: '',
   /** Short form for badges and one-line mentions */
   area: 'Vile Parle (W), Mumbai',
   landmark: 'Opposite CNMS School',
