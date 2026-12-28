@@ -19,6 +19,11 @@ export interface BookingValues {
   date: string
   /** A slot's value, 'HH:MM' in 24-hour time, e.g. '13:15' */
   time: string
+  /**
+   * The service the patient came from (a ServiceSlug, from ?service= on the URL), or ''.
+   * Not a form field: it only adds the service's name to the WhatsApp message.
+   */
+  service: string
 }
 
 /** A blank form. */
@@ -30,6 +35,7 @@ export const EMPTY_BOOKING: BookingValues = {
   purpose: '',
   date: '',
   time: '',
+  service: '',
 }
 
 /** One message per field that has a problem; a field with no key is fine. */

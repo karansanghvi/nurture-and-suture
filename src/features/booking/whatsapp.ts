@@ -1,4 +1,5 @@
 import { CLINIC, DOCTORS, NOT_SURE_ROUTE } from '../../data/clinic'
+import { doctorForCategory, getService } from '../../data/services'
 import { getDoctorOption, getPurpose, NOT_SURE } from './bookingOptions'
 import { formatReadableDate } from './dates'
 import { MORNING_SLOTS } from './slots'
@@ -11,6 +12,18 @@ import { formatPhone, normalisePhone } from './validate'
  * a server. Call these only after validate() has found no errors.
  */
 
+/**
+ * The title of the service the booking came from, e.g. 'Hernia Repair', or undefined.
+ * Left out once it no longer fits: when the patient switched to the other doctor
+ * (a hernia repair sent to the paediatrician) or to a health-talk invitation.
+ */
+function serviceTitle(values: BookingValues): string | undefined {
+  const service = getService(values.service)
+  if (!service || values.purpose === 'health-talk') return undefined
+  const otherDoctor = values.doctor !== NOT_SURE && values.doctor !== doctorForCategory(service.category).slug
+  return otherDoctor ? undefined : service.title
+}
+
 /** The message the patient sends, one detail per line. */
 export function buildBookingMessage(values: BookingValues): string {
   const doctor = getDoctorOption(values.doctor)?.label ?? values.doctor
@@ -18,6 +31,7 @@ export function buildBookingMessage(values: BookingValues): string {
   const phone = normalisePhone(values.phone)
   const time = MORNING_SLOTS.find((slot) => slot.value === values.time)?.label ?? values.time
   const email = values.email.trim()
+  const service = serviceTitle(values)
 
   const greeting =
     purpose?.value === 'health-talk'
@@ -31,7 +45,8 @@ export function buildBookingMessage(values: BookingValues): string {
     `Phone: ${phone ? formatPhone(phone) : values.phone.trim()}`,
     ...(email ? [`Email: ${email}`] : []),
     `Doctor: ${doctor}`,
-    `Purpose: ${purpose?.label ?? values.purpose}`,
+    // e.g. 'Purpose: Consultation (Hernia Repair)' when booked from a service page
+    `Purpose: ${purpose?.label ?? values.purpose}${service ? ` (${service})` : ''}`,
     `Preferred date: ${formatReadableDate(values.date)}`,
     `Preferred time: ${time}`,
     '',

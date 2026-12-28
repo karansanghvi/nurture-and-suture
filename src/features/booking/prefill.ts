@@ -22,6 +22,7 @@ export function parseBookingParams(searchParams: URLSearchParams): BookingValues
   // ?service=<slug>: that service's doctor, and a purpose that fits it.
   const service = getService(param('service'))
   if (service) {
+    values.service = service.slug
     values.doctor = doctorForCategory(service.category).slug
     const purpose: PurposeValue = VACCINATION_SERVICES.has(service.slug) ? 'vaccination' : 'consultation'
     values.purpose = purpose
